@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-
+import { Poppins } from "next/font/google";
 
 // === Data menu dinamis ===
 const NAV_LINKS = [
@@ -28,13 +28,24 @@ const NAV_LINKS = [
     { title: "REGULASI", href: "#regulasi" },
 ];
 
+const poppins = Poppins({
+    weight: "300",
+    subsets: ["latin"],
+    style: "normal",
+})
+
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
     return (
-        <header className="bg-linear-to-r from-blue-900 to-blue-700 text-white shadow-md">
-            <div className="max-w-6xl container mx-auto px-4">
+        <header className={`${poppins.className}max-w-7xl sticky top-0 z-50 tracking-wider primary text-white shadow-md`} >
+            <div className="overflow-hidden sm:py-2 whitespace-nowrap bg-white py-2">
+                <p className="animate-marquee text-black text-sm font-semibold">
+                    🌾 Selamat Datang di Website Desa Tatung — Bersama Membangun Desa yang Maju, Aman, dan Sejahtera 🌿
+                </p>
+            </div>
+            <div className="max-w-6xl container mx-auto sm:px-2 px-4">
                 {/* Header atas */}
                 <div className="flex items-center justify-between py-4">
                     <div className="flex items-center gap-3">
@@ -54,12 +65,12 @@ const Navbar = () => {
                         </div>
                         <div>
                             <h1 className="text-xl font-bold">Website Resmi Desa Tatung</h1>
-                            <p className="text-sm text-blue-200">Kec. Balung Kab. Jember</p>
+                            <p className="text-sm text-blue-200 ">Kec.Balong Kab.Ponorogo</p>
                         </div>
                     </div>
 
                     {/* Search */}
-                    <div className="hidden md:flex items-center gap-4">
+                    <div className="hidden md:flex items-center bg-white rounded-2xl gap-4">
                         <div className="relative">
                             <input
                                 type="text"
@@ -111,7 +122,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Navigasi */}
-                <nav className={`${isMenuOpen ? "block" : "hidden"} md:block pb-4`}>
+                <nav className={`${isMenuOpen ? "flex" : "hidden"} justify-between md:flex pb-4`}>
                     <ul className="flex flex-col md:flex-row gap-2 md:gap-6 text-sm relative">
                         {NAV_LINKS.map((item) =>
                             item.dropdown ? (
@@ -175,6 +186,14 @@ const Navbar = () => {
                                 </li>
                             )
                         )}
+                    </ul>
+                    <ul className="flex flex-col md:flex-row gap-2 md:gap-6 text-sm ">
+                        <li>
+                            <Link href="/login" className="block py-2 hover:text-blue-200">Login</Link>
+                        </li>
+                        <li>
+                            <Link href="/register" className="block py-2 hover:text-blue-200">Register</Link>
+                        </li>
                     </ul>
                 </nav>
             </div>

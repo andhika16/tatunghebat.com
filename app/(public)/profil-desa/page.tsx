@@ -1,8 +1,10 @@
-import React from 'react'
 
 const page = () => {
   return (
-    <div className='text-2xl'>INI HALAMAN PROFIL</div>
+    <div className='bg-black'>
+      <div className='text-2xl'>ini halaman profil desa</div>
+    
+    </div>
   )
 }
 

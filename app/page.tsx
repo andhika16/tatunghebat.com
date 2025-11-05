@@ -1,27 +1,91 @@
+import Image from 'next/image'
 import React from 'react'
+import BeritaCard from '@/components/BeritaCard';
 
 const page = () => {
+
+
+  const beritaData = [
+    {
+      id: 1,
+      date: "15 Agustus 2025",
+      title: "Perayaan Kemerdekaan RI ke-80 di Desa",
+      excerpt: "Warga desa mengadakan berbagai lomba dan kegiatan menarik dalam rangka memeriahkan HUT RI ke-80 dengan penuh antusias dan semangat.",
+      link: "#berita-1"
+    },
+    {
+      id: 2,
+      date: "10 Agustus 2025",
+      title: "Pembangunan Jalan Desa Tahap II Selesai",
+      excerpt: "Proyek pembangunan jalan desa sepanjang 2 km telah selesai dilaksanakan dan siap digunakan oleh masyarakat untuk memudahkan akses transportasi.",
+      link: "#berita-2"
+    },
+    {
+      id: 3,
+      date: "5 Agustus 2025",
+      title: "Musyawarah Desa Membahas APBDes 2026",
+      excerpt: "Kepala desa bersama BPD dan masyarakat menggelar musyawarah untuk membahas rencana anggaran pendapatan dan belanja desa tahun depan.",
+      link: "#berita-3"
+    },
+    {
+      id: 4,
+      date: "5 Agustus 2025",
+      title: "Musyawarah Desa Membahas APBDes 2026",
+      excerpt: "Kepala desa bersama BPD dan masyarakat menggelar musyawarah untuk membahas rencana anggaran pendapatan dan belanja desa tahun depan.",
+      link: "#berita-3"
+    },
+    {
+      id: 5,
+      date: "5 Agustus 2025",
+      title: "Musyawarah Desa Membahas APBDes 2026",
+      excerpt: "Kepala desa bersama BPD dan masyarakat menggelar musyawarah untuk membahas rencana anggaran pendapatan dan belanja desa tahun depan.",
+      link: "#berita-3"
+    },
+  ];
+
   return (
-    <div>
-      <section className="relative h-96 hero-bg overflow-hidden">
-        <div className="absolute inset-0 bg-black opacity-40"></div>
+    <div className='tracking-wider'>
+      <section
+        className="relative h-[500px] bg-[url('/images/jumbotron.jpg')] bg-cover bg-center overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-black opacity-70"></div>
         <div className="absolute inset-0 flex items-center justify-center text-white text-center z-10">
           <div className="px-4">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">SELAMAT DATANG</h2>
-            <p className="text-xl md:text-2xl">WEBSITE RESMI PEMERINTAH DESA TATUNG</p>
+            <p className="font-poppins text-xl md:text-2xl">
+              WEBSITE RESMI PEMERINTAH DESA TATUNG
+            </p>
           </div>
         </div>
       </section>
 
+
       <section className="container mx-auto px-4 -mt-20 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="h-48 bg-linear-to-br from-blue-400 to-blue-600 rounded-lg shadow-lg hover:shadow-xl transition"></div>
-          <div className="h-48 bg-linear-to-br from-orange-400 to-orange-600 rounded-lg shadow-lg hover:shadow-xl transition"></div>
-          <div className="h-48 bg-linear-to-br from-green-400 to-green-600 rounded-lg shadow-lg hover:shadow-xl transition"></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="shadow-lg hover:shadow-xl transition rounded-xl overflow-hidden">
+            <Image
+              src="/images/SnapInsta.to_315862432_494817482623285_4773791494567302958_n.jpg"
+              alt="berita"
+              width={1000}
+              height={600}
+              className="w-full h-auto object-cover"
+            />
+          </div>
+          <div className="shadow-lg hover:shadow-xl transition rounded-xl overflow-hidden">
+            <Image
+              src="/images/SnapInsta.to_316002942_126881736859024_3656151483480131743_n.jpg"
+              alt="berita"
+              width={1000}
+              height={600}
+              className="w-full h-auto object-cover"
+            />
+          </div>
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-12">
+
+
+      <section className="container mx-auto px-4 py-8 sm:py-6 ">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-6">
           <a href="#surat" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg cursor-pointer transition">
             <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-blue-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -75,7 +139,7 @@ const page = () => {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-12" id="data">
+      <section className="container mx-auto px-4 py-8 sm:py-6" id="data">
         <h3 className="text-2xl font-bold text-gray-800 mb-8">Infografis</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white p-6 rounded-lg shadow-md">
@@ -124,7 +188,7 @@ const page = () => {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-12" id="berita">
+      <section className="container mx-auto px-4 py-8 sm:py-10" id="berita">
         <h3 className="text-2xl font-bold text-gray-800 mb-8">Portal</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
@@ -151,41 +215,22 @@ const page = () => {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-12">
+      <section className="container mx-auto px-4 py-8 sm:py-10">
         <h3 className="text-2xl font-bold text-gray-800 mb-8">Artikel Desa</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
-            <div className="h-48 bg-linear-to-br from-blue-400 to-blue-600 my-2"></div>
-            <p className="text-xs text-gray-500 mb-2">15 Agustus 2025</p>
-            <h4 className="font-semibold text-gray-800 mb-3">Indahnya warga desa dalam rangka 17 Agustus</h4>
-            <p className="text-sm text-gray-600 mb-4">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Selengkapnya →</a>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
-            <div className="h-48 bg-linear-to-br from-blue-400 to-blue-600 my-2"></div>
-            <p className="text-xs text-gray-500 mb-2">12 Agustus 2025</p>
-            <h4 className="font-semibold text-gray-800 mb-3">Program pembangunan infrastruktur desa tahun 2025</h4>
-            <p className="text-sm text-gray-600 mb-4">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Selengkapnya →</a>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
-            <div className="h-48 bg-linear-to-br from-blue-400 to-blue-600 my-2"></div>
-            <p className="text-xs text-gray-500 mb-2">10 Agustus 2025</p>
-            <h4 className="font-semibold text-gray-800 mb-3">Pelaksanaan program kampung KB di Desa Tatung</h4>
-            <p className="text-sm text-gray-600 mb-4">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Selengkapnya →</a>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
-            <div className="h-48 bg-linear-to-br from-blue-400 to-blue-600 my-2"></div>
-            <p className="text-xs text-gray-500 mb-2">08 Agustus 2025</p>
-            <h4 className="font-semibold text-gray-800 mb-3">Kegiatan posyandu dan kesehatan masyarakat</h4>
-            <p className="text-sm text-gray-600 mb-4">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Selengkapnya →</a>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {beritaData.map((berita) => (
+            <BeritaCard
+              key={berita.id}
+              date={berita.date}
+              title={berita.title}
+              excerpt={berita.excerpt}
+              link={berita.link}
+            />
+          ))}
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-12" id="aparatur">
+      <section className="container mx-auto px-4 py-8 sm:py-10" id="aparatur">
         <h3 className="text-2xl font-bold text-gray-800 mb-8">Aparatur Desa</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
