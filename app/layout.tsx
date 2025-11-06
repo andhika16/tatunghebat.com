@@ -1,5 +1,4 @@
-import Navbar from "@/components/Navbar"
-import Footer from "@/components/Footer"
+
 import './globals.css'
 import { Poppins } from 'next/font/google';
 
@@ -14,9 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <html lang="en" >
 
             <body cz-shortcut-listen="true" >
-                <Navbar />
                 <main className={poppins.className} > {children}</main>
-                <Footer />
             </body >
         </html >
 

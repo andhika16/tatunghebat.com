@@ -25,3 +25,11 @@ model Article {
   updatedAt DateTime @updatedAt
   published Boolean  @default(false)
 }
+
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+}

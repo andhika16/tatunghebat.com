@@ -9,3 +9,9 @@ export interface ArticlesType {
         published:boolean
 
 }
+
+export interface UserTypes {
+        id : number
+        email:string
+        name:string
+}

@@ -49,3 +49,8 @@ path.join(process.cwd(), "src/generated/query_engine-windows.dll.node")
  * 
  */
 export type Article = Prisma.ArticleModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
