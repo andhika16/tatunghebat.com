@@ -9,7 +9,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             </main>
 
             <div className="lg:col-span-1 order-2">
-                <Sidebar />
+                {/* <Sidebar /> */}
             </div>
 
         </div>
