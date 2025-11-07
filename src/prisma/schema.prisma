@@ -15,21 +15,89 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-model Article {
-  id        Int      @id @default(autoincrement())
-  title     String
-  slug      String   @unique
-  content   String
-  image     String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  published Boolean  @default(false)
+model Artikel {
+  id          Int      @id @default(autoincrement())
+  judul       String   @db.VarChar(255)
+  slug        String   @unique
+  isi         String
+  gambar      String? // bisa null jika belum upload
+  penulis     String? // optional
+  tanggalBuat DateTime @default(now())
+  tanggalUbah DateTime @updatedAt
+  diterbitkan Boolean  @default(false)
+  adminId     Int?
+  admin       Admin?   @relation(fields: [adminId], references: [id])
 }
 
+model Admin {
+  id          Int       @id @default(autoincrement())
+  nama_user   String
+  password    String
+  role        Role      @default(USER)
+  artikel     Artikel[]
+  tanggalBuat DateTime  @default(now())
+  tanggalUbah DateTime  @updatedAt
+  layanans    Layanan[]
+}
 
-model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
+model Penduduk {
+  id               Int          @id @default(autoincrement())
+  nik              String       @unique
+  nama             String
+  tempatLahir      String
+  tanggalLahir     DateTime
+  jenisKelamin     JenisKelamin
+  alamat           String
+  rt               String?
+  rw               String?
+  agama            String?
+  statusPerkawinan String?
+  pekerjaan        String?
+  pendidikan       String?
+  noHp             String?
+  email            String?      @unique
+  password         String? // untuk login ke layanan mandiri
+  tanggalDaftar    DateTime     @default(now())
+  layanan          Layanan[] // relasi ke tabel layanan
+}
+
+model Layanan {
+  id               Int           @id @default(autoincrement())
+  jenisLayanan     JenisLayanan
+  keterangan       String?
+  status           StatusLayanan @default(MENUNGGU)
+  tanggalPengajuan DateTime      @default(now())
+  tanggalProses    DateTime?
+  tanggalSelesai   DateTime?
+  fileLampiran     String? // misalnya KTP, KK dalam bentuk file upload
+  pendudukId       Int
+  penduduk         Penduduk      @relation(fields: [pendudukId], references: [id])
+  adminId          Int? // siapa yang memproses
+  admin            Admin?        @relation(fields: [adminId], references: [id])
+}
+
+enum JenisLayanan {
+  SURAT_KETERANGAN_DOMISILI
+  SURAT_KETERANGAN_TIDAK_MAMPU
+  SURAT_PENGANTAR_NIKAH
+  SURAT_KETERANGAN_KELAHIRAN
+  SURAT_KETERANGAN_KEMATIAN
+  SURAT_PINDAH_DOMISILI
+}
+
+enum StatusLayanan {
+  MENUNGGU
+  DIPROSES
+  SELESAI
+  DITOLAK
+}
+
+enum JenisKelamin {
+  LAKI_LAKI
+  PEREMPUAN
+}
+
+enum Role {
+  ADMIN
+  USER
 }
