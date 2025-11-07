@@ -1,0 +1,14 @@
+POST http://localhost:3000/api/artikel
+Content-Type: application/json
+
+{
+  "judul": "Anjay mabar nih hapy gendeng wkwkwkw",
+  "slug":"gotong-royong-hapy-gendeng",
+  "isi": "Kegiatan gotong royong membersihkan selokan dilakukan setiap hari Minggu pagi oleh warga RT 03 RW 02.",
+  "gambar": "https://example.com/images/gotongroyong.jpg",
+  "penulis": "ADMIN",
+  "diterbitkan": false,
+  "adminId": 7
+}
+###
+GET http://localhost:3000/api/artikel

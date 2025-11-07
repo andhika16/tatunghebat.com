@@ -49,8 +49,10 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 
 
 export const ModelName = {
-  Article: 'Article',
-  User: 'User'
+  Artikel: 'Artikel',
+  Admin: 'Admin',
+  Penduduk: 'Penduduk',
+  Layanan: 'Layanan'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -69,28 +71,71 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const ArticleScalarFieldEnum = {
+export const ArtikelScalarFieldEnum = {
   id: 'id',
-  title: 'title',
+  judul: 'judul',
   slug: 'slug',
-  content: 'content',
-  image: 'image',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  published: 'published'
+  isi: 'isi',
+  gambar: 'gambar',
+  penulis: 'penulis',
+  tanggalBuat: 'tanggalBuat',
+  tanggalUbah: 'tanggalUbah',
+  diterbitkan: 'diterbitkan',
+  adminId: 'adminId'
 } as const
 
-export type ArticleScalarFieldEnum = (typeof ArticleScalarFieldEnum)[keyof typeof ArticleScalarFieldEnum]
+export type ArtikelScalarFieldEnum = (typeof ArtikelScalarFieldEnum)[keyof typeof ArtikelScalarFieldEnum]
 
 
-export const UserScalarFieldEnum = {
+export const AdminScalarFieldEnum = {
   id: 'id',
-  email: 'email',
-  name: 'name',
-  createdAt: 'createdAt'
+  nama_user: 'nama_user',
+  password: 'password',
+  role: 'role',
+  tanggalBuat: 'tanggalBuat',
+  tanggalUbah: 'tanggalUbah'
 } as const
 
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
+
+
+export const PendudukScalarFieldEnum = {
+  id: 'id',
+  nik: 'nik',
+  nama: 'nama',
+  tempatLahir: 'tempatLahir',
+  tanggalLahir: 'tanggalLahir',
+  jenisKelamin: 'jenisKelamin',
+  alamat: 'alamat',
+  rt: 'rt',
+  rw: 'rw',
+  agama: 'agama',
+  statusPerkawinan: 'statusPerkawinan',
+  pekerjaan: 'pekerjaan',
+  pendidikan: 'pendidikan',
+  noHp: 'noHp',
+  email: 'email',
+  password: 'password',
+  tanggalDaftar: 'tanggalDaftar'
+} as const
+
+export type PendudukScalarFieldEnum = (typeof PendudukScalarFieldEnum)[keyof typeof PendudukScalarFieldEnum]
+
+
+export const LayananScalarFieldEnum = {
+  id: 'id',
+  jenisLayanan: 'jenisLayanan',
+  keterangan: 'keterangan',
+  status: 'status',
+  tanggalPengajuan: 'tanggalPengajuan',
+  tanggalProses: 'tanggalProses',
+  tanggalSelesai: 'tanggalSelesai',
+  fileLampiran: 'fileLampiran',
+  pendudukId: 'pendudukId',
+  adminId: 'adminId'
+} as const
+
+export type LayananScalarFieldEnum = (typeof LayananScalarFieldEnum)[keyof typeof LayananScalarFieldEnum]
 
 
 export const SortOrder = {

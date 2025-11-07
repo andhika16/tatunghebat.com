@@ -71,6 +71,17 @@ export type BoolFilter<$PrismaModel = never> = {
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
 }
 
+export type IntNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
+}
+
 export type SortOrderInput = {
   sort: Prisma.SortOrder
   nulls?: Prisma.NullsOrder
@@ -150,6 +161,115 @@ export type BoolWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
+export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type EnumRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
+}
+
+export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+}
+
+export type EnumJenisKelaminFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisKelamin | Prisma.EnumJenisKelaminFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisKelaminFilter<$PrismaModel> | $Enums.JenisKelamin
+}
+
+export type EnumJenisKelaminWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisKelamin | Prisma.EnumJenisKelaminFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisKelaminWithAggregatesFilter<$PrismaModel> | $Enums.JenisKelamin
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumJenisKelaminFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumJenisKelaminFilter<$PrismaModel>
+}
+
+export type EnumJenisLayananFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisLayanan | Prisma.EnumJenisLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisLayananFilter<$PrismaModel> | $Enums.JenisLayanan
+}
+
+export type EnumStatusLayananFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusLayanan | Prisma.EnumStatusLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusLayananFilter<$PrismaModel> | $Enums.StatusLayanan
+}
+
+export type DateTimeNullableFilter<$PrismaModel = never> = {
+  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
+  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+}
+
+export type EnumJenisLayananWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisLayanan | Prisma.EnumJenisLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisLayananWithAggregatesFilter<$PrismaModel> | $Enums.JenisLayanan
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumJenisLayananFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumJenisLayananFilter<$PrismaModel>
+}
+
+export type EnumStatusLayananWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusLayanan | Prisma.EnumStatusLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusLayananWithAggregatesFilter<$PrismaModel> | $Enums.StatusLayanan
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusLayananFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusLayananFilter<$PrismaModel>
+}
+
+export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
+  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -203,6 +323,17 @@ export type NestedDateTimeFilter<$PrismaModel = never> = {
 export type NestedBoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type NestedIntNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
 export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -266,17 +397,6 @@ export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
 }
 
-export type NestedIntNullableFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
-  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
-  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
-  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
-}
-
 export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel>
@@ -297,6 +417,126 @@ export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedBoolFilter<$PrismaModel>
   _max?: Prisma.NestedBoolFilter<$PrismaModel>
+}
+
+export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type NestedFloatNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
+}
+
+export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumJenisKelaminFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisKelamin | Prisma.EnumJenisKelaminFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisKelaminFilter<$PrismaModel> | $Enums.JenisKelamin
+}
+
+export type NestedEnumJenisKelaminWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisKelamin | Prisma.EnumJenisKelaminFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisKelamin[] | Prisma.ListEnumJenisKelaminFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisKelaminWithAggregatesFilter<$PrismaModel> | $Enums.JenisKelamin
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumJenisKelaminFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumJenisKelaminFilter<$PrismaModel>
+}
+
+export type NestedEnumJenisLayananFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisLayanan | Prisma.EnumJenisLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisLayananFilter<$PrismaModel> | $Enums.JenisLayanan
+}
+
+export type NestedEnumStatusLayananFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusLayanan | Prisma.EnumStatusLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusLayananFilter<$PrismaModel> | $Enums.StatusLayanan
+}
+
+export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
+  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+}
+
+export type NestedEnumJenisLayananWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.JenisLayanan | Prisma.EnumJenisLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.JenisLayanan[] | Prisma.ListEnumJenisLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumJenisLayananWithAggregatesFilter<$PrismaModel> | $Enums.JenisLayanan
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumJenisLayananFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumJenisLayananFilter<$PrismaModel>
+}
+
+export type NestedEnumStatusLayananWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusLayanan | Prisma.EnumStatusLayananFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusLayanan[] | Prisma.ListEnumStatusLayananFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusLayananWithAggregatesFilter<$PrismaModel> | $Enums.StatusLayanan
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusLayananFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusLayananFilter<$PrismaModel>
+}
+
+export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
+  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
 

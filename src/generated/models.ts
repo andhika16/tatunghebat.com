@@ -8,6 +8,8 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Article'
-export type * from './models/User'
+export type * from './models/Artikel'
+export type * from './models/Admin'
+export type * from './models/Penduduk'
+export type * from './models/Layanan'
 export type * from './commonInputTypes'

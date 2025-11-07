@@ -18,12 +18,22 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
- * Model Article
+ * Model Artikel
  * 
  */
-export type Article = Prisma.ArticleModel
+export type Artikel = Prisma.ArtikelModel
 /**
- * Model User
+ * Model Admin
  * 
  */
-export type User = Prisma.UserModel
+export type Admin = Prisma.AdminModel
+/**
+ * Model Penduduk
+ * 
+ */
+export type Penduduk = Prisma.PendudukModel
+/**
+ * Model Layanan
+ * 
+ */
+export type Layanan = Prisma.LayananModel

@@ -1,12 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated"
+  output   = "../generated"
 }
 
 datasource db {
@@ -20,8 +14,8 @@ model Artikel {
   judul       String   @db.VarChar(255)
   slug        String   @unique
   isi         String
-  gambar      String? // bisa null jika belum upload
-  penulis     String? // optional
+  gambar      String?
+  penulis     String?
   tanggalBuat DateTime @default(now())
   tanggalUbah DateTime @updatedAt
   diterbitkan Boolean  @default(false)
@@ -34,9 +28,9 @@ model Admin {
   nama_user   String
   password    String
   role        Role      @default(USER)
-  artikel     Artikel[]
   tanggalBuat DateTime  @default(now())
   tanggalUbah DateTime  @updatedAt
+  artikel     Artikel[]
   layanans    Layanan[]
 }
 
@@ -56,9 +50,9 @@ model Penduduk {
   pendidikan       String?
   noHp             String?
   email            String?      @unique
-  password         String? // untuk login ke layanan mandiri
+  password         String?
   tanggalDaftar    DateTime     @default(now())
-  layanan          Layanan[] // relasi ke tabel layanan
+  layanan          Layanan[]
 }
 
 model Layanan {
@@ -69,11 +63,11 @@ model Layanan {
   tanggalPengajuan DateTime      @default(now())
   tanggalProses    DateTime?
   tanggalSelesai   DateTime?
-  fileLampiran     String? // misalnya KTP, KK dalam bentuk file upload
+  fileLampiran     String?
   pendudukId       Int
-  penduduk         Penduduk      @relation(fields: [pendudukId], references: [id])
-  adminId          Int? // siapa yang memproses
+  adminId          Int?
   admin            Admin?        @relation(fields: [adminId], references: [id])
+  penduduk         Penduduk      @relation(fields: [pendudukId], references: [id])
 }
 
 enum JenisLayanan {

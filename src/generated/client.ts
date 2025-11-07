@@ -29,8 +29,8 @@ export * from "./enums"
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Articles
- * const articles = await prisma.article.findMany()
+ * // Fetch zero or more Artikels
+ * const artikels = await prisma.artikel.findMany()
  * ```
  * 
  * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
@@ -42,15 +42,25 @@ export { Prisma }
 
 // file annotations for bundling tools to include these files
 path.join(__dirname, "query_engine-windows.dll.node")
-path.join(process.cwd(), "src/generated/query_engine-windows.dll.node")
+path.join(process.cwd(), "generated/query_engine-windows.dll.node")
 
 /**
- * Model Article
+ * Model Artikel
  * 
  */
-export type Article = Prisma.ArticleModel
+export type Artikel = Prisma.ArtikelModel
 /**
- * Model User
+ * Model Admin
  * 
  */
-export type User = Prisma.UserModel
+export type Admin = Prisma.AdminModel
+/**
+ * Model Penduduk
+ * 
+ */
+export type Penduduk = Prisma.PendudukModel
+/**
+ * Model Layanan
+ * 
+ */
+export type Layanan = Prisma.LayananModel

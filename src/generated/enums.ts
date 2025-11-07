@@ -9,7 +9,39 @@
 * 🟢 You can import this file directly.
 */
 
+export const JenisLayanan = {
+  SURAT_KETERANGAN_DOMISILI: 'SURAT_KETERANGAN_DOMISILI',
+  SURAT_KETERANGAN_TIDAK_MAMPU: 'SURAT_KETERANGAN_TIDAK_MAMPU',
+  SURAT_PENGANTAR_NIKAH: 'SURAT_PENGANTAR_NIKAH',
+  SURAT_KETERANGAN_KELAHIRAN: 'SURAT_KETERANGAN_KELAHIRAN',
+  SURAT_KETERANGAN_KEMATIAN: 'SURAT_KETERANGAN_KEMATIAN',
+  SURAT_PINDAH_DOMISILI: 'SURAT_PINDAH_DOMISILI'
+} as const
+
+export type JenisLayanan = (typeof JenisLayanan)[keyof typeof JenisLayanan]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const StatusLayanan = {
+  MENUNGGU: 'MENUNGGU',
+  DIPROSES: 'DIPROSES',
+  SELESAI: 'SELESAI',
+  DITOLAK: 'DITOLAK'
+} as const
+
+export type StatusLayanan = (typeof StatusLayanan)[keyof typeof StatusLayanan]
+
+
+export const JenisKelamin = {
+  LAKI_LAKI: 'LAKI_LAKI',
+  PEREMPUAN: 'PEREMPUAN'
+} as const
+
+export type JenisKelamin = (typeof JenisKelamin)[keyof typeof JenisKelamin]
+
+
+export const Role = {
+  ADMIN: 'ADMIN',
+  USER: 'USER'
+} as const
+
+export type Role = (typeof Role)[keyof typeof Role]
