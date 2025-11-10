@@ -1,14 +1,94 @@
+
+
+
+### ARTRIKEL
 POST http://localhost:3000/api/artikel
 Content-Type: application/json
 
 {
-  "judul": "Anjay mabar nih hapy gendeng wkwkwkw",
-  "slug":"gotong-royong-hapy-gendeng",
-  "isi": "Kegiatan gotong royong membersihkan selokan dilakukan setiap hari Minggu pagi oleh warga RT 03 RW 02.",
-  "gambar": "https://example.com/images/gotongroyong.jpg",
+  "judul": "test ",
+  "slug":"test-ada-slug",
+  "isi": "Kegiatan.",
+  "gambar": "htt://example.com/images/gotongroyong.jpg",
   "penulis": "ADMIN",
-  "diterbitkan": false,
-  "adminId": 7
+  "diterbitkan": true,
+  "adminId": 1
 }
 ###
 GET http://localhost:3000/api/artikel
+
+
+
+
+
+
+
+
+
+### ADMIN 
+GET http://localhost:3000/api/admin
+
+
+###
+POST http://localhost:3000/api/admin
+Content-Type: application/json
+
+{
+  "nama_user":"happy marsya prayitno",
+  "password":"admin123",
+  "role":"USER"
+}
+
+
+### PENDUDUK
+
+POST http://localhost:3000/api/penduduk
+Content-Type: application/json
+
+{
+  "nik": "5506010209901800",
+  "nama": "Andhika Zulkifli",
+  "rt":"20",
+  "rw":"23",
+  "tempatLahir": "Ponorogo",
+  "tanggalLahir": "2001-01-02",
+  "jenisKelamin": "LAKI_LAKI",
+  "alamat": "Ds. Tatung",
+  "email": "haee222@yahoo.com",
+  "password": "123456"
+}
+
+###
+PUT http://localhost:3000/api/penduduk/1
+Content-Type: application/json
+
+{
+  "nik": "5506010209901000",
+  "nama": "Andhika Zulkifli",
+  "rt":"24",
+  "rw":"23",
+  "tempatLahir": "Ponorogo",
+  "tanggalLahir": "2001-01-02",
+  "jenisKelamin": "LAKI_LAKI",
+  "alamat": "Ds. Tatung",
+  "email": "haee222@yahoo.com",
+  "password": "123456"
+}
+
+###
+GET http://localhost:3000/api/penduduk
+
+
+###
+GET http://localhost:3000/api/penduduk/2
+###
+DELETE http://localhost:3000/api/penduduk/9
+
+###
+POST http://localhost:3000/api/penduduk/login
+Content-Type: application/json
+
+{
+  "email": "andhika@gmail.com",
+  "password": "123456"
+}

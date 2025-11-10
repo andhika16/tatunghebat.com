@@ -1,10 +1,8 @@
 import { prisma } from "@/src/generated/prisma";
 import { ArtikelSchema } from "./artikel.validation";
-import {z} from "zod"
+import { z } from "zod";
 
 type ArtikelInput = z.infer<typeof ArtikelSchema>;
-
-
 
 export const ArtikelService = {
   // Ambil semua artikel
@@ -25,20 +23,35 @@ export const ArtikelService = {
 
   // Buat artikel baru
   async create(data: Partial<ArtikelInput>) {
-    
-    const validated = ArtikelSchema.parse(data);
+    // Validasi data
+    const validated = ArtikelSchema.safeParse(data);
+
+    // Jika validasi gagal, lempar error
+    if (!validated.success) {
+      const messages = validated.error.errors.map((e) => e.message).join(", ");
+      throw new Error(`Validasi gagal: ${messages}`);
+    }
+
+    // Gunakan validated.data, bukan validated
     return prisma.artikel.create({
-      data: validated,
+      data: validated.data,
       include: { admin: true },
     });
   },
 
   // Update artikel berdasarkan ID
   async update(id: number, data: Partial<ArtikelInput>) {
-    const validated = ArtikelSchema.partial().parse(data);
+    // partial() → biar bisa update sebagian field
+    const validated = ArtikelSchema.partial().safeParse(data);
+
+    if (!validated.success) {
+      const messages = validated.error.errors.map((e) => e.message).join(", ");
+      throw new Error(`Validasi gagal: ${messages}`);
+    }
+
     return prisma.artikel.update({
       where: { id },
-      data: validated,
+      data: validated.data,
       include: { admin: true },
     });
   },

@@ -1,0 +1,73 @@
+import {prisma} from "@/src/generated/prisma";
+import bcrypt from "bcryptjs";
+import { PendudukSchema, PendudukInput } from "./penduduk.validation";
+
+export const PendudukService = {
+  // 🟢 Create / Register
+ async create(data: Partial<PendudukInput>) {
+  // Gunakan schema yang async dan pakai parseAsync
+  const validated = await PendudukSchema.parseAsync(data);
+
+  const hashedPassword = validated.password
+    ? await bcrypt.hash(validated.password, 10)
+    : undefined;
+
+  const tanggalLahir = new Date(validated.tanggalLahir);
+
+  return prisma.penduduk.create({
+    data: {
+      ...validated,
+      tanggalLahir,
+      password: hashedPassword,
+    },
+  });
+}
+,
+
+  // 🔵 Get all penduduk
+  async findAll() {
+    return prisma.penduduk.findMany({
+      include: {
+        layanan: true,
+      },
+    });
+  },
+
+  // 🔵 Get by id
+  async findById(id: number) {
+    return prisma.penduduk.findUnique({
+      where: { id },
+      include: { layanan: true },
+    });
+  },
+
+  // 🟠 Update data penduduk
+  async update(id: number, data: Partial<PendudukInput>) {
+    const validated = PendudukSchema.parse(data);
+
+    if (validated.password) {
+      validated.password = await bcrypt.hash(validated.password, 10);
+    }
+
+    return prisma.penduduk.update({
+      where: { id },
+      data: validated,
+    });
+  },
+
+  // 🔴 Delete penduduk
+  async delete(id: number) {
+    return prisma.penduduk.delete({ where: { id } });
+  },
+
+  // 🟡 Login
+  async login(email: string, password: string) {
+    const user = await prisma.penduduk.findUnique({ where: { email } });
+    if (!user) throw new Error("Email tidak ditemukan");
+
+    const isValid = await bcrypt.compare(password, user.password || "");
+    if (!isValid) throw new Error("Password salah");
+
+    return user;
+  },
+};

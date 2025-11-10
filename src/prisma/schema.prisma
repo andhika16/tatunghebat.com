@@ -40,15 +40,15 @@ model Penduduk {
   nama             String
   tempatLahir      String
   tanggalLahir     DateTime
-  jenisKelamin     JenisKelamin
+  jenisKelamin     JenisKelamin 
   alamat           String
-  rt               String?
-  rw               String?
-  agama            String?
-  statusPerkawinan String?
-  pekerjaan        String?
-  pendidikan       String?
-  noHp             String?
+  rt               String?      @default("")
+  rw               String?      @default("")
+  agama            String?      @default("")
+  statusPerkawinan String?      @default("")
+  pekerjaan        String?      @default("")
+  pendidikan       String?      @default("")
+  noHp             String?      @default("")
   email            String?      @unique
   password         String?
   tanggalDaftar    DateTime     @default(now())
