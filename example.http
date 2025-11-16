@@ -1,28 +1,54 @@
 
 
 
+
 ### ARTRIKEL
 POST http://localhost:3000/api/artikel
 Content-Type: application/json
 
 {
-  "judul": "test ",
-  "slug":"test-ada-slug",
-  "isi": "Kegiatan.",
-  "gambar": "htt://example.com/images/gotongroyong.jpg",
-  "penulis": "ADMIN",
+  "id": 1,
+  "judul": "G",
+  "slug": "gotong-royong-gggggg",
+  "isi": "Kegiatan ",
+  "gambar": "https://example.com/images/gotongroyong.jpg",
+  "penulis": "Admin Desa",
+  "tanggalBuat": "2025-11-07T09:00:00.000Z",
+  "tanggalUbah": "2025-11-07T09:00:00.000Z",
   "diterbitkan": true,
-  "adminId": 1
+  "adminId": 2
 }
+
 ###
+
 GET http://localhost:3000/api/artikel
 
+###
+PUT http://localhost:3000/api/artikel/15
+Content-Type: application/json
 
-
-
-
-
-
+{
+    "id": 15,
+    "judul": "test ",
+    "slug": "test-ada-slug",
+    "isi": ".",
+    "gambar": "htt://example.com/images/gotongroyong.jpg",
+    "penulis": "ADMIN",
+    "tanggalBuat": "2025-11-10T07:27:01.818Z",
+    "tanggalUbah": "2025-11-10T07:27:01.818Z",
+    "diterbitkan": true,
+    "adminId": 1,
+    "admin": {
+      "id": 1,
+      "nama_user": "dian kris",
+      "password": "$2b$10$k0P52MAU/g8s/JPVzzgCHOl2k70PAfJKjIlxDrIGS.Al/uhMM4W5C",
+      "role": "ADMIN",
+      "tanggalBuat": "2025-11-08T05:24:43.834Z",
+      "tanggalUbah": "2025-11-08T05:24:43.834Z"
+}
+}
+###
+DELETE  http://localhost:3000/api/artikel/3
 
 
 ### ADMIN 
@@ -46,15 +72,15 @@ POST http://localhost:3000/api/penduduk
 Content-Type: application/json
 
 {
-  "nik": "5506010209901800",
-  "nama": "Andhika Zulkifli",
+  "nik": "2209300129991200",
+  "nama": "mohammad irwan ahmadi",
   "rt":"20",
   "rw":"23",
-  "tempatLahir": "Ponorogo",
+  "tempatLahir": "Sendang Bulus 2001-20-12",
   "tanggalLahir": "2001-01-02",
   "jenisKelamin": "LAKI_LAKI",
   "alamat": "Ds. Tatung",
-  "email": "haee222@yahoo.com",
+  "email": "irwan_ahmad@yahoo.com",
   "password": "123456"
 }
 
@@ -63,8 +89,8 @@ PUT http://localhost:3000/api/penduduk/1
 Content-Type: application/json
 
 {
-  "nik": "5506010209901000",
-  "nama": "Andhika Zulkifli",
+  "nik": "55060209901000",
+  "nama": "And",
   "rt":"24",
   "rw":"23",
   "tempatLahir": "Ponorogo",
@@ -82,13 +108,48 @@ GET http://localhost:3000/api/penduduk
 ###
 GET http://localhost:3000/api/penduduk/2
 ###
-DELETE http://localhost:3000/api/penduduk/9
+DELETE http://localhost:3000/api/penduduk/4
 
 ###
-POST http://localhost:3000/api/penduduk/login
+POST http://localhost:3000/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "andhika@gmail.com",
+  "email": "haee222@yahoo.com",
   "password": "123456"
+}
+
+
+### LAYANAN
+
+###
+GET http://localhost:3000/api/layanan
+###
+GET http://localhost:3000/api/layanan/2
+
+
+###
+POST http://localhost:3000/api/layanan
+Content-Type: application/json
+
+{
+  "jenisLayanan": "SURAT_KETERANGAN_KELAHIRAN",
+  "keterangan": "Untuk keperluan kelahiran",
+  "fileLampiran": "https://example.com/file.pdf",
+  "pendudukId": 26,
+  "adminId" : 1
+}
+
+
+
+
+###
+PATCH http://localhost:3000/api/layanan/3/status
+Content-Type: application/json 
+
+{
+  "pendudukId":26,
+  "adminId" : 1,
+  "status":"DIPROSES",
+  "fileLampiran":"https://example.com/fileJadi.pdf"
 }

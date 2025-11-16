@@ -46,16 +46,14 @@ export async function POST(req: Request, res: Response) {
       data: serialized
     }, { status: 201 });
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({
-        success: false,
-        message: 'Validation error',
-        errors: error.errors.map(err => ({
-          field: err.path.join('.'),
-          message: err.message
-        }))
-      }, { status: 400 });
+     if (error instanceof z.ZodError) {
+      // Gunakan `issues` bukan `errors`
+      return Response.json(
+        { message: "Validasi gagal", errors: error.issues },
+        { status: 400 }
+      );
     }
+
 
     // ✅ Handle error lainnya
     console.error('Error creating penduduk:', error);

@@ -1,6 +1,6 @@
 import { PendudukService } from "@/src/modules/penduduk/penduduk.service";
 import { NextResponse } from "next/server";
-
+import { z } from "zod";
 // ✅ GET /api/penduduk/[id]
 export async function GET(
   req: Request,
@@ -9,7 +9,6 @@ export async function GET(
   try {
     const { id } = await context.params; // ✅ harus di-await
     const numId = Number(id);
-    console.log("ID dari params:", numId);
 
     if (isNaN(numId)) {
       return NextResponse.json(
@@ -50,7 +49,7 @@ export async function PUT(
   try {
     const { id } = await context.params;
     const body = await req.json();
-    console.log("PUT Body:", body);
+
 
     // ✅ Lakukan update ke database
     const updated = await PendudukService.update(Number(id), body);
@@ -58,11 +57,22 @@ export async function PUT(
     // ✅ Kembalikan hasil update
     return NextResponse.json(updated);
   } catch (error: any) {
-    console.error("Error PUT:", error);
-    return NextResponse.json(
-      { error: error.message },
-      { status: 500 }
-    );
+      if (error instanceof z.ZodError) {
+          // Gunakan `issues` bukan `errors`
+          return Response.json(
+            { message: "Validasi gagal", errors: error.issues },
+            { status: 400 }
+          );
+        }
+    
+    
+        // ✅ Handle error lainnya
+        console.error('Error creating penduduk:', error);
+        
+        return NextResponse.json({
+          success: false,
+          message: error instanceof Error ? error.message : 'Internal server error'
+        }, { status: 500 });
   }
 }
 

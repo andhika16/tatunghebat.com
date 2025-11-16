@@ -12,7 +12,7 @@ export const PendudukSchema = z.object({
     .max(50, "Nama maksimal 50 karakter"),
   tempatLahir: z
     .string()
-    .min(3, "Tempat lahir minimal 3 karakter")
+    .min(10, "Tempat lahir minimal 3 karakter")
     .max(50, "Tempat lahir maksimal 50 karakter"),
   tanggalLahir: z
     .coerce.date()

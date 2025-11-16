@@ -71,3 +71,5 @@ export const PendudukService = {
     return user;
   },
 };
+
+
