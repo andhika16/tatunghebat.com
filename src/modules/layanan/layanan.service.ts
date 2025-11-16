@@ -5,7 +5,12 @@ export const LayananService = {
   async getAll() {
     return prisma.layanan.findMany({
       orderBy: { tanggalPengajuan: "desc" },
-      include: { penduduk: true, admin: true },
+      include : {
+        penduduk: {
+          select: { id: true, nama: true, nik: true }
+        }
+      }
+      
     });
   },
 
@@ -13,13 +18,13 @@ export const LayananService = {
 
     return prisma.layanan.findMany({
       where: { status: "MENUNGGU" },
-      include: { penduduk: true, admin: true },
+    
     });
   },
   async getById(id: number) {
     return prisma.layanan.findUnique({
       where: { id },
-      include: { penduduk: true, admin: true },
+    
     });
   },
 

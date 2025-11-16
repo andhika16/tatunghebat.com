@@ -8,14 +8,14 @@ export const ArtikelService = {
   async getAll() {
     return prisma.artikel.findMany({
       orderBy: { tanggalBuat: "desc" },
-      include: { admin: true },
+      include: { admin :{select: {id:true,nama_user:true,role:true}} },
     });
   },
 
   async getBySlug(slug: string) {
     return prisma.artikel.findUnique({
       where: { slug },
-      include: { admin: true },
+      
     });
   },
 
@@ -31,7 +31,7 @@ async create(data: ArtikelInput) {
 
     return prisma.artikel.create({
       data: validated.data, // ✅ gunakan hasil validasi
-      include: { admin: true },
+      
     });
   },  
 

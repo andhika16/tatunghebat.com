@@ -106,7 +106,7 @@ GET http://localhost:3000/api/penduduk
 
 
 ###
-GET http://localhost:3000/api/penduduk/2
+GET http://localhost:3000/api/penduduk/26
 ###
 DELETE http://localhost:3000/api/penduduk/4
 

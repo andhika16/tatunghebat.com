@@ -26,18 +26,13 @@ export const PendudukService = {
 
   // 🔵 Get all penduduk
   async findAll() {
-    return prisma.penduduk.findMany({
-      include: {
-        layanan: true,
-      },
-    });
+    return prisma.penduduk.findMany();
   },
 
   // 🔵 Get by id
   async findById(id: number) {
     return prisma.penduduk.findUnique({
-      where: { id },
-      include: { layanan: true },
+      where: { id }
     });
   },
 
