@@ -1,6 +1,7 @@
 import {prisma} from "@/src/generated/prisma";
 import bcrypt from "bcryptjs";
 import { PendudukSchema, PendudukInput } from "./penduduk.validation";
+import { includes } from "zod";
 
 export const PendudukService = {
   // 🟢 Create / Register
@@ -26,7 +27,7 @@ export const PendudukService = {
 
   // 🔵 Get all penduduk
   async findAll() {
-    return prisma.penduduk.findMany();
+    return prisma.penduduk.findMany({select: {id: true, nama: true, nik: true,layanan: {select : {status: true,jenisLayanan: true,keterangan:true}}}, orderBy: { tanggalDaftar: "desc" }});
   },
 
   // 🔵 Get by id

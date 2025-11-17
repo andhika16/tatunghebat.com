@@ -1,8 +1,7 @@
 import { prisma } from "@/src/generated/prisma";
-import { ArtikelSchema } from "./artikel.validation";
+import { ArtikelSchema,ArtikelInput } from "./artikel.validation";
 import { z } from "zod";
 
-type ArtikelInput = z.infer<typeof ArtikelSchema>;
 
 export const ArtikelService = {
   async getAll() {
@@ -20,20 +19,31 @@ export const ArtikelService = {
   },
 
 async create(data: ArtikelInput) {
-    const validated = ArtikelSchema.safeParse(data);
+    // Validasi input
+    const validation = ArtikelSchema.safeParse(data);
 
-    if (!validated.success) {
-      const messages = validated.error.issues
+    if (!validation.success) {
+      const messages = validation.error.issues
         .map((e) => `${e.path.join(".")}: ${e.message}`)
         .join(", ");
       throw new Error(`Validasi gagal: ${messages}`);
     }
 
+    const validated = validation.data;
+
     return prisma.artikel.create({
-      data: validated.data, // ✅ gunakan hasil validasi
-      
+      data: {
+        judul: validated.judul,
+        slug: validated.slug,
+        isi: validated.isi,
+        penulis: validated.penulis ?? null,
+        gambar: validated.gambar ?? null,
+        adminId: validated.adminId ?? null,
+        diterbitkan: validated.diterbitkan ?? false,
+        // tanggalBuat dan tanggalUbah otomatis oleh Prisma
+      },
     });
-  },  
+  }, 
 
   async update(id: number, data: Partial<ArtikelInput>) {
     // partial() → biar bisa update sebagian field

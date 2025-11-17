@@ -1,5 +1,8 @@
 import { prisma } from "@/src/generated/prisma";
 import { LayananSchema, LayananInput } from "./layanan.validation";
+import { StatusLayanan } from "@/src/generated/enums";
+import {supabase } from "@/src/lib/supabase";
+
 
 export const LayananService = {
   async getAll() {
@@ -14,13 +17,13 @@ export const LayananService = {
     });
   },
 
-  async layananMenunggu() {
-
-    return prisma.layanan.findMany({
-      where: { status: "MENUNGGU" },
-    
-    });
-  },
+ async getByStatus(status: string) {
+  return prisma.layanan.findMany({
+    where: { status: status as StatusLayanan },
+    orderBy: { tanggalPengajuan: "desc" },
+  });
+}
+,
   async getById(id: number) {
     return prisma.layanan.findUnique({
       where: { id },
@@ -28,21 +31,44 @@ export const LayananService = {
     });
   },
 
-  async create(data: Partial<LayananInput>) {
+  async create(data: Partial<LayananInput>,file? : File) {
     const validated = LayananSchema.safeParse(data);
 
     if (!validated.success) {
       const message = validated.error.errors.map((e) => e.message).join(", ");
       throw new Error(`Validasi gagal: ${message}`);
     }
+    let fileUrl:string | null = null;
+
+    if (file) {
+      const ext = file.name.split(".").pop();
+      const fileName = `${Date.now()}.${ext}`;
+      const storagePath = `lampiran/${fileName}`;
+
+      const {error: uploadError} = await supabase.storage
+        .from("file-lampiran")
+        .upload(storagePath, file, {
+          cacheControl: "3600",
+          upsert : true
+        });
+      if (uploadError) {
+        throw new Error("Gagal mengunggah file");
+      }
+     const { data } = await supabase.storage
+        .from("file-lampiran")
+        .getPublicUrl(storagePath);
+      fileUrl = data.publicUrl;
+    }
+
 
     return prisma.layanan.create({
       data: {
         ...validated.data,
         tanggalPengajuan: new Date(),
         status: validated.data.status || "MENUNGGU",
+        fileLampiran: fileUrl ?? null
       },
-      include: { penduduk: true },
+      include: { penduduk: {select: { id: true, nama: true, nik: true }} },
     });
   },
 

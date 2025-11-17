@@ -1,7 +1,7 @@
 import { prisma } from "@/src/generated/prisma";
 import { AdminSchema, AdminSchemaType } from "./admin.schema";
 import bcrypt from "bcryptjs";
-import { AdminInput } from "./admin.type";
+
 
 
 
@@ -45,10 +45,12 @@ export const AdminService = {
     });
   },
 
-  async update(id: number, data: Partial<AdminInput>) {
+  // TODO:baru saja menggantu Partial<AdminInput> ke Partial<AdminSchemaType> jika error gunakan kembali Partial<AdminInput>
+
+  async update(id: number, data: Partial<AdminSchemaType>) {
     const validated = AdminSchema.partial().parse(data);
 
-    const updateData: Partial<AdminInput> = {
+    const updateData: Partial<AdminSchemaType> = {
       nama_user: validated.nama_user,
       role: validated.role,
     };
