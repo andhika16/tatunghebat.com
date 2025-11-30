@@ -1,7 +1,9 @@
 import { z } from "zod";
-
+import { JenisLayanan } from "@/src/generated/enums"; 
 export const LayananSchema = z.object({
-  jenisLayanan: z.string().min(3, "Jenis layanan wajib diisi dan minimal 3 karakter"),
+  jenisLayanan: z.enum(JenisLayanan).refine((val) => val !== undefined && val !== null, {
+    message: "Jenis layanan wajib diisi",
+  }),
   keterangan: z.string().optional().nullable(),
   status: z.enum(["MENUNGGU", "DIPROSES", "SELESAI"]).optional(),
   tanggalPengajuan: z.date().optional(),

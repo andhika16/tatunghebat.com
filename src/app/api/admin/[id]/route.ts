@@ -1,18 +1,43 @@
 import { NextResponse } from "next/server";
 import { AdminService } from "@/src/modules/admin/admin.service";
+import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
 
 export async function GET(_: Request, { params }: { params: { id: string } }) {
-  const admin = await AdminService.findById(Number(params.id));
-  return NextResponse.json(admin);
+  try {
+    const admin = await AdminService.findById(Number(params.id));
+
+    if (!admin) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Admin tidak ditemukan",
+          timestamp: new Date().toISOString(),
+        },
+        { status: 404 }
+      );
+    }
+
+    return createSuccessResponse(admin);
+  } catch (error) {
+    return handleApiError(error);
+  }
 }
 
 export async function PUT(req: Request, { params }: { params: { id: string } }) {
-  const data = await req.json();
-  const updated = await AdminService.update(Number(params.id), data);
-  return NextResponse.json(updated);
+  try {
+    const data = await req.json();
+    const updated = await AdminService.update(Number(params.id), data);
+    return createSuccessResponse(updated, "Admin berhasil diperbarui");
+  } catch (error) {
+    return handleApiError(error);
+  }
 }
 
 export async function DELETE(_: Request, { params }: { params: { id: string } }) {
-  await AdminService.delete(Number(params.id));
-  return NextResponse.json({ message: "Admin berhasil dihapus" });
+  try {
+    await AdminService.delete(Number(params.id));
+    return createSuccessResponse(null, "Admin berhasil dihapus");
+  } catch (error) {
+    return handleApiError(error);
+  }
 }

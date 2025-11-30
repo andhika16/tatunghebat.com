@@ -1,33 +1,33 @@
-import {prisma} from "@/src/generated/prisma";
+import { prisma } from "@/src/generated/prisma";
 import bcrypt from "bcryptjs";
 import { PendudukSchema, PendudukInput } from "./penduduk.validation";
-import { includes } from "zod";
+import { sanitizeUser } from "@/src/utils/utils";
 
 export const PendudukService = {
   // 🟢 Create / Register
- async create(data: Partial<PendudukInput>) {
-  // Gunakan schema yang async dan pakai parseAsync
-  const validated = await PendudukSchema.parseAsync(data);
+  async create(data: Partial<PendudukInput>) {
+    // Gunakan schema yang async dan pakai parseAsync
+    const validated = await PendudukSchema.parseAsync(data);
 
-  const hashedPassword = validated.password
-    ? await bcrypt.hash(validated.password, 10)
-    : undefined;
+    const hashedPassword = validated.password
+      ? await bcrypt.hash(validated.password, 10)
+      : undefined;
 
-  const tanggalLahir = new Date(validated.tanggalLahir);
+    const tanggalLahir = new Date(validated.tanggalLahir);
 
-  return prisma.penduduk.create({
-    data: {
-      ...validated,
-      tanggalLahir,
-      password: hashedPassword,
-    },
-  });
-}
-,
+    return prisma.penduduk.create({
+      data: {
+        ...validated,
+        tanggalLahir,
+        password: hashedPassword,
+      },
+    });
+  }
+  ,
 
   // 🔵 Get all penduduk
   async findAll() {
-    return prisma.penduduk.findMany({select: {id: true, nama: true, nik: true,layanan: {select : {status: true,jenisLayanan: true,keterangan:true}}}, orderBy: { tanggalDaftar: "desc" }});
+    return prisma.penduduk.findMany({ select: { id: true, nama: true, nik: true, layanan: { select: { status: true, jenisLayanan: true, keterangan: true } } }, orderBy: { tanggalDaftar: "desc" } });
   },
 
   // 🔵 Get by id
@@ -59,12 +59,19 @@ export const PendudukService = {
   // 🟡 Login
   async login(email: string, password: string) {
     const user = await prisma.penduduk.findUnique({ where: { email } });
-    if (!user) throw new Error("Email tidak ditemukan");
+
+    if (!user) {
+      throw new Error("Email tidak ditemukan");
+    }
 
     const isValid = await bcrypt.compare(password, user.password || "");
-    if (!isValid) throw new Error("Password salah");
 
-    return user;
+    if (!isValid) {
+      throw new Error("Password salah");
+    }
+
+    // Remove password from response
+    return sanitizeUser(user, ["password"]);
   },
 };
 

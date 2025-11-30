@@ -1,19 +1,18 @@
 import { PendudukService } from "@/src/modules/penduduk/penduduk.service";
-import { PendudukSchema } from "@/src/modules/penduduk/penduduk.validation";
-import { NextResponse } from "next/server";
-import { z } from "zod";
+import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
 
-
-// 🟢 GET semua penduduk
+// 🟢 GET all penduduk
 export async function GET() {
+  try {
     const data = await PendudukService.findAll();
-  return NextResponse.json(data)
+    return createSuccessResponse(data);
+  } catch (error) {
+    return handleApiError(error);
+  }
 }
 
-
-
-
-export async function POST(req: Request, res: Response) {
+// 🟢 POST create new penduduk
+export async function POST(req: Request) {
   try {
     const body = await req.json();
 
@@ -21,49 +20,18 @@ export async function POST(req: Request, res: Response) {
       nik: body.nik,
       nama: body.nama,
       tempatLahir: body.tempatLahir,
-      tanggalLahir: new Date(body.tanggalLahir), // pastikan valid date
+      tanggalLahir: new Date(body.tanggalLahir),
       jenisKelamin: body.jenisKelamin,
       alamat: body.alamat,
       email: body.email,
       password: body.password,
     };
- const validatedData = PendudukSchema.parse(penduduk);
-    // Simpan ke database
-    const created = await PendudukService.create(validatedData);
 
-    // ✅ Serialize semua Date agar bisa dikirim via JSON
-    const serialized = JSON.parse(
-      JSON.stringify(created, (key, value) =>
-        value instanceof Date ? value.toISOString() : value
-      )
-    );
+    // Service will validate using PendudukSchema
+    const created = await PendudukService.create(penduduk);
 
-
-
-      return NextResponse.json({
-      success: true,
-      message: 'Penduduk berhasil dibuat',
-      data: serialized
-    }, { status: 201 });
+    return createSuccessResponse(created, "Penduduk berhasil dibuat", 201);
   } catch (error) {
-     if (error instanceof z.ZodError) {
-      // Gunakan `issues` bukan `errors`
-      return Response.json(
-        { message: "Validasi gagal", errors: error.issues },
-        { status: 400 }
-      );
-    }
-
-
-    // ✅ Handle error lainnya
-    console.error('Error creating penduduk:', error);
-    
-    return NextResponse.json({
-      success: false,
-      message: error instanceof Error ? error.message : 'Internal server error'
-    }, { status: 500 });
+    return handleApiError(error);
   }
 }
-
-
-

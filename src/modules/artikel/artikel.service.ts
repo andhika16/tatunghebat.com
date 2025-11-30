@@ -1,5 +1,5 @@
 import { prisma } from "@/src/generated/prisma";
-import { ArtikelSchema,ArtikelInput } from "./artikel.validation";
+import { ArtikelSchema, ArtikelInput } from "./artikel.validation";
 import { z } from "zod";
 
 
@@ -7,18 +7,18 @@ export const ArtikelService = {
   async getAll() {
     return prisma.artikel.findMany({
       orderBy: { tanggalBuat: "desc" },
-      include: { admin :{select: {id:true,nama_user:true,role:true}} },
+      include: { admin: { select: { id: true, nama_user: true, role: true } } },
     });
   },
 
   async getBySlug(slug: string) {
     return prisma.artikel.findUnique({
       where: { slug },
-      
+
     });
   },
 
-async create(data: ArtikelInput) {
+  async create(data: ArtikelInput) {
     // Validasi input
     const validation = ArtikelSchema.safeParse(data);
 
@@ -43,18 +43,16 @@ async create(data: ArtikelInput) {
         // tanggalBuat dan tanggalUbah otomatis oleh Prisma
       },
     });
-  }, 
+  },
 
   async update(id: number, data: Partial<ArtikelInput>) {
-    // partial() → biar bisa update sebagian field
-    
-     const validated = ArtikelSchema.parse(data);
-   
-   
-       return prisma.penduduk.update({
-         where: { id },
-         data: validated,
-       });
+    // Use partial() to allow updating only specific fields
+    const validated = ArtikelSchema.partial().parse(data);
+
+    return prisma.artikel.update({
+      where: { id },
+      data: validated,
+    });
   },
 
   async delete(id: number) {

@@ -1,47 +1,50 @@
 import { NextResponse } from "next/server";
 import { ArtikelService } from "@/src/modules/artikel/artikel.service";
-import { z } from "zod";
-import { ArtikelSchema } from "@/src/modules/artikel/artikel.validation";
+import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
 
-export async function GET( { params }: { params: { id: string } }) {
-  const data = await ArtikelService.getBySlug(params.id);
-  return NextResponse.json(data);
-}
-
-export async function PUT(req: Request,
-  context: { params: { id: string } }) {
-   try {
-    const { id } = await context.params;
-    const body = await req.json();
- 
-     // lanjutkan simpan ke DB, misalnya prisma.artikel.create({ data })
-     const simpan = await ArtikelService.update(Number(id), body);
-     return Response.json({ message: "Artikel berhasil dibuat", simpan });
-   } catch (error:any) {
-     if (error instanceof z.ZodError) {
-       // Gunakan `issues` bukan `errors`
-       return Response.json(
-         { message: "Validasi gagal", errors: error.issues },
-         { status: 400 }
-       );
-     }
- 
-     return Response.json(  { error: error.message || "Internal server error" }, { status: 500 });
-   }
-}
-
-export async function DELETE( req: Request,
-  context: { params: Promise<{ id: string }> } ) {
+export async function GET(_: Request, { params }: { params: { id: string } }) {
   try {
-     const { id } = await context.params;
-     await ArtikelService.delete(Number(id));
- 
-     return NextResponse.json({ message: "Penduduk berhasil dihapus" });
-   } catch (error: any) {
-     console.error("Error DELETE:", error);
-     return NextResponse.json(
-       { error: error.message || "Internal server error" },
-       { status: 500 }
-     );
-   }
+    const data = await ArtikelService.getBySlug(params.id);
+
+    if (!data) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Artikel tidak ditemukan",
+          timestamp: new Date().toISOString(),
+        },
+        { status: 404 }
+      );
+    }
+
+    return createSuccessResponse(data);
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+export async function PUT(
+  req: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const body = await req.json();
+    const artikel = await ArtikelService.update(Number(params.id), body);
+
+    return createSuccessResponse(artikel, "Artikel berhasil diperbarui");
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+export async function DELETE(
+  _: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    await ArtikelService.delete(Number(params.id));
+    return createSuccessResponse(null, "Artikel berhasil dihapus");
+  } catch (error) {
+    return handleApiError(error);
+  }
 }

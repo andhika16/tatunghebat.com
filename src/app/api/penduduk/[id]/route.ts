@@ -1,18 +1,21 @@
 import { PendudukService } from "@/src/modules/penduduk/penduduk.service";
 import { NextResponse } from "next/server";
-import { z } from "zod";
-// ✅ GET /api/penduduk/[id]
+import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
+
 export async function GET(
-  req: Request,
-  context: { params: Promise<{ id: string }> } // ✅ params bisa Promise di runtime baru
+  _: Request,
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { id } = await context.params; // ✅ harus di-await
-    const numId = Number(id);
+    const numId = Number(params.id);
 
     if (isNaN(numId)) {
       return NextResponse.json(
-        { error: "ID tidak valid" },
+        {
+          success: false,
+          error: "ID tidak valid",
+          timestamp: new Date().toISOString(),
+        },
         { status: 400 }
       );
     }
@@ -21,77 +24,43 @@ export async function GET(
 
     if (!data) {
       return NextResponse.json(
-        { error: "Penduduk tidak ditemukan" },
+        {
+          success: false,
+          error: "Penduduk tidak ditemukan",
+          timestamp: new Date().toISOString(),
+        },
         { status: 404 }
       );
     }
 
-    const serialized = {
-      ...data,
-      tanggalLahir: data.tanggalLahir?.toISOString?.() ?? null,
-    };
-
-    return NextResponse.json(serialized);
-  } catch (error: any) {
-    console.error("Error GET:", error);
-    return NextResponse.json(
-      { error: error.message || "Internal server error" },
-      { status: 500 }
-    );
+    return createSuccessResponse(data);
+  } catch (error) {
+    return handleApiError(error);
   }
 }
 
-// ✅ PUT /api/penduduk/[id]
 export async function PUT(
   req: Request,
-  context: { params: { id: string } }
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { id } = await context.params;
     const body = await req.json();
+    const updated = await PendudukService.update(Number(params.id), body);
 
-
-    // ✅ Lakukan update ke database
-    const updated = await PendudukService.update(Number(id), body);
-
-    // ✅ Kembalikan hasil update
-    return NextResponse.json(updated);
-  } catch (error: any) {
-      if (error instanceof z.ZodError) {
-          // Gunakan `issues` bukan `errors`
-          return Response.json(
-            { message: "Validasi gagal", errors: error.issues },
-            { status: 400 }
-          );
-        }
-    
-    
-        // ✅ Handle error lainnya
-        console.error('Error creating penduduk:', error);
-        
-        return NextResponse.json({
-          success: false,
-          message: error instanceof Error ? error.message : 'Internal server error'
-        }, { status: 500 });
+    return createSuccessResponse(updated, "Penduduk berhasil diperbarui");
+  } catch (error) {
+    return handleApiError(error);
   }
 }
 
-
-// ✅ DELETE /api/penduduk/[id]
 export async function DELETE(
-  req: Request,
-  context: { params: Promise<{ id: string }> }
+  _: Request,
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { id } = await context.params;
-    await PendudukService.delete(Number(id));
-
-    return NextResponse.json({ message: "Penduduk berhasil dihapus" });
-  } catch (error: any) {
-    console.error("Error DELETE:", error);
-    return NextResponse.json(
-      { error: error.message || "Internal server error" },
-      { status: 500 }
-    );
+    await PendudukService.delete(Number(params.id));
+    return createSuccessResponse(null, "Penduduk berhasil dihapus");
+  } catch (error) {
+    return handleApiError(error);
   }
 }
