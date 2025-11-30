@@ -4,10 +4,11 @@ import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = Number(params.id);
+    const { id: idParam } = await params;
+    const id = Number(idParam);
 
     if (isNaN(id)) {
       return NextResponse.json(

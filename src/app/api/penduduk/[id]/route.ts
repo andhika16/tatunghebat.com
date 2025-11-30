@@ -4,10 +4,11 @@ import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler
 
 export async function GET(
   _: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const numId = Number(params.id);
+    const { id } = await params;
+    const numId = Number(id);
 
     if (isNaN(numId)) {
       return NextResponse.json(
@@ -41,11 +42,12 @@ export async function GET(
 
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const body = await req.json();
-    const updated = await PendudukService.update(Number(params.id), body);
+    const updated = await PendudukService.update(Number(id), body);
 
     return createSuccessResponse(updated, "Penduduk berhasil diperbarui");
   } catch (error) {
@@ -55,10 +57,11 @@ export async function PUT(
 
 export async function DELETE(
   _: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    await PendudukService.delete(Number(params.id));
+    const { id } = await params;
+    await PendudukService.delete(Number(id));
     return createSuccessResponse(null, "Penduduk berhasil dihapus");
   } catch (error) {
     return handleApiError(error);

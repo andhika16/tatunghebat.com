@@ -4,10 +4,11 @@ import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler
 
 export async function GET(
   _: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const numId = Number(params.id);
+    const { id } = await params;
+    const numId = Number(id);
 
     if (isNaN(numId)) {
       return NextResponse.json(
@@ -41,13 +42,14 @@ export async function GET(
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const { status, adminId } = await req.json();
 
     const result = await LayananService.updateStatus(
-      Number(params.id),
+      Number(id),
       status,
       adminId
     );
@@ -60,10 +62,11 @@ export async function PATCH(
 
 export async function DELETE(
   _: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    await LayananService.delete(Number(params.id));
+    const { id } = await params;
+    await LayananService.delete(Number(id));
     return createSuccessResponse(null, "Layanan berhasil dihapus");
   } catch (error) {
     return handleApiError(error);

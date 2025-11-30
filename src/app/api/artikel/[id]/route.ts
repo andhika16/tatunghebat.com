@@ -2,9 +2,13 @@ import { NextResponse } from "next/server";
 import { ArtikelService } from "@/src/modules/artikel/artikel.service";
 import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
 
-export async function GET(_: Request, { params }: { params: { id: string } }) {
+export async function GET(
+  _: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
-    const data = await ArtikelService.getBySlug(params.id);
+    const { id } = await params;
+    const data = await ArtikelService.getBySlug(id);
 
     if (!data) {
       return NextResponse.json(
@@ -25,11 +29,12 @@ export async function GET(_: Request, { params }: { params: { id: string } }) {
 
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const body = await req.json();
-    const artikel = await ArtikelService.update(Number(params.id), body);
+    const artikel = await ArtikelService.update(Number(id), body);
 
     return createSuccessResponse(artikel, "Artikel berhasil diperbarui");
   } catch (error) {
@@ -39,10 +44,11 @@ export async function PUT(
 
 export async function DELETE(
   _: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    await ArtikelService.delete(Number(params.id));
+    const { id } = await params;
+    await ArtikelService.delete(Number(id));
     return createSuccessResponse(null, "Artikel berhasil dihapus");
   } catch (error) {
     return handleApiError(error);
