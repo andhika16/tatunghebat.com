@@ -1,19 +1,43 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Menu, X, Home, Building2, Newspaper, FileText, Users, Phone } from 'lucide-react'
+import { Menu, X, Home, Building2, Newspaper, FileText, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import logo from '@/public/images/images.png'
+
 export default function PublicHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
 
   const navItems = [
     { href: '/', label: 'Beranda', icon: Home },
-    { href: '/profil-desa', label: 'Profil', icon: Building2 },
-    { href: '/pengumuman', label: 'Pengumuman', icon: Newspaper },
+    {
+      href: '/profil-desa',
+      label: 'Profil',
+      icon: Building2,
+      children: [
+        { href: '/profil-desa/visi-misi', label: 'Visi & Misi' },
+        { href: '/profil-desa/sejarah', label: 'Sejarah Desa' },
+        { href: '/profil-desa/struktur', label: 'Struktur Organisasi' },
+        { href: '/profil-desa/perangkat', label: 'Perangkat Desa' },
+      ]
+    },
+    {
+      href: '/pengumuman',
+      label: 'Pengumuman',
+      icon: Newspaper,
+      children: [
+        { href: '/pengumuman', label: 'Pengumuman' },
+        { href: '/anggaran', label: 'Anggaran' },
+      ]
+    },
     { href: '/artikel', label: 'Artikel', icon: FileText },
     { href: '/layanan', label: 'Layanan', icon: FileText },
   ]
+
+  const toggleDropdown = (label: string) => {
+    setActiveDropdown(activeDropdown === label ? null : label)
+  }
 
   return (
     <header className="bg-white/95 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-100 shadow-sm">
@@ -31,16 +55,44 @@ export default function PublicHeader() {
           </Link>
 
           {/* Desktop Nav - Compact */}
-          <nav className="hidden lg:flex items-center space-x-6">
-            {navItems.map(({ href, label, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="flex items-center space-x-1.5 px-3 py-1.5 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all duration-200"
-              >
-                <Icon className="w-4 h-4" />
-                <span>{label}</span>
-              </Link>
+          <nav className="hidden lg:flex items-center space-x-1">
+            {navItems.map((item) => (
+              <div key={item.label} className="relative group">
+                {item.children ? (
+                  <button
+                    className="flex items-center space-x-1.5 px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all duration-200 group-hover:bg-indigo-50"
+                  >
+                    <item.icon className="w-4 h-4" />
+                    <span>{item.label}</span>
+                    <ChevronDown className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity" />
+                  </button>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="flex items-center space-x-1.5 px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all duration-200"
+                  >
+                    <item.icon className="w-4 h-4" />
+                    <span>{item.label}</span>
+                  </Link>
+                )}
+
+                {/* Dropdown Menu */}
+                {item.children && (
+                  <div className="absolute top-full left-0 w-56 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                    <div className="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden p-1">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className="block px-3 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition-colors"
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -66,18 +118,49 @@ export default function PublicHeader() {
 
       {/* Mobile Menu - Clean Cards */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-100 bg-white shadow-lg">
+        <div className="lg:hidden border-t border-gray-100 bg-white shadow-lg h-[calc(100vh-3.5rem)] overflow-y-auto">
           <div className="max-w-6xl mx-auto px-4 py-4 space-y-1">
-            {navItems.map(({ href, label, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center space-x-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group"
-              >
-                <Icon className="w-5 h-5 text-gray-600 group-hover:text-indigo-600" />
-                <span className="font-medium text-gray-900">{label}</span>
-              </Link>
+            {navItems.map((item) => (
+              <div key={item.label}>
+                {item.children ? (
+                  <div className="space-y-1">
+                    <button
+                      onClick={() => toggleDropdown(item.label)}
+                      className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 transition-colors text-gray-900 font-medium"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <item.icon className="w-5 h-5 text-gray-600" />
+                        <span>{item.label}</span>
+                      </div>
+                      <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${activeDropdown === item.label ? 'rotate-180' : ''}`} />
+                    </button>
+
+                    {activeDropdown === item.label && (
+                      <div className="pl-11 pr-3 space-y-1 pb-2">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="block py-2 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center space-x-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group"
+                  >
+                    <item.icon className="w-5 h-5 text-gray-600 group-hover:text-indigo-600" />
+                    <span className="font-medium text-gray-900">{item.label}</span>
+                  </Link>
+                )}
+              </div>
             ))}
             <div className="h-px bg-gray-100 my-2" />
             <Link

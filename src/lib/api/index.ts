@@ -38,6 +38,30 @@ export const authApi = {
 };
 
 // ================================================================
+// Admin Authentication API
+// ================================================================
+
+interface AdminLoginCredentials {
+    nama_user: string;
+    password: string;
+}
+
+interface AdminLoginResponse {
+    user: Admin;
+    token?: string;
+}
+
+export const adminAuthApi = {
+    /**
+     * Login admin
+     */
+    login: async (credentials: AdminLoginCredentials): Promise<AdminLoginResponse> => {
+        return apiClient.post<AdminLoginResponse>('/api/auth/admin/login', credentials);
+    },
+};
+
+
+// ================================================================
 // Penduduk API
 // ================================================================
 

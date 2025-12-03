@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useToast, type Toast } from '@/src/contexts/ToastContext';
+import { useToastStore, type Toast } from '@/src/stores/toastStore';
 import { CheckCircle2, XCircle, AlertTriangle, Info, X } from 'lucide-react';
 
 // ================================================================
@@ -13,7 +13,7 @@ interface ToastItemProps {
 }
 
 function ToastItem({ toast }: ToastItemProps) {
-    const { hideToast } = useToast();
+    const { hideToast } = useToastStore();
 
     const icons = {
         success: <CheckCircle2 className="w-5 h-5" />,
@@ -65,7 +65,7 @@ function ToastItem({ toast }: ToastItemProps) {
 // ================================================================
 
 export default function ToastContainer() {
-    const { toasts } = useToast();
+    const { toasts } = useToastStore();
 
     if (toasts.length === 0) return null;
 

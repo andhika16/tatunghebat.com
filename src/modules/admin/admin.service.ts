@@ -20,6 +20,35 @@ export const AdminService = {
     });
   },
 
+  async login(nama_user: string, password: string) {
+    const admin = await prisma.admin.findFirst({
+      where: { nama_user },
+      select: {
+        id: true,
+        nama_user: true,
+        password: true,
+        role: true,
+        tanggalBuat: true,
+        tanggalUbah: true,
+      }
+    });
+
+    if (!admin) {
+      throw new Error("Nama user tidak ditemukan");
+    }
+
+    const isValid = await bcrypt.compare(password, admin.password || "");
+
+    if (!isValid) {
+      throw new Error("Password salah");
+    }
+
+    // Remove password from response
+    const { password: _, ...adminWithoutPassword } = admin;
+    return adminWithoutPassword;
+  },
+
+
   async findAll() {
     return prisma.admin.findMany({
       select: {

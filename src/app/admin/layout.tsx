@@ -1,18 +1,32 @@
-import Sidebar from '@/src/components/admin/SideBar'
-import DashboardHeader from '@/src/components/admin/DashboardHeader'
+'use client';
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+import { ReactNode } from 'react';
+import Sidebar from '@/src/components/admin/Sidebar';
+import Header from '@/src/components/admin/Header';
+import AdminAuthGuard from '@/src/components/admin/AdminAuthGuard';
+
+interface AdminLayoutProps {
+  children: ReactNode;
+}
+
+export default function AdminLayout({ children }: AdminLayoutProps) {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Sidebar />
-      <div className="md:ml-64">
-        <DashboardHeader toggleSidebar={() => {}} />
-        <main className="p-8">{children}</main>
+    <AdminAuthGuard>
+      <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+        {/* Sidebar */}
+        <Sidebar />
+
+        {/* Main Content Area */}
+        <div className="flex-1 flex flex-col min-h-screen lg:ml-0">
+          {/* Header */}
+          <Header />
+
+          {/* Page Content */}
+          <main className="flex-1 p-6 lg:p-8">
+            {children}
+          </main>
+        </div>
       </div>
-    </div>
-  )
+    </AdminAuthGuard>
+  );
 }

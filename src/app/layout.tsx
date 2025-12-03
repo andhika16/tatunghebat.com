@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import { Inter,Poppins  } from 'next/font/google'
+import { Inter, Poppins } from 'next/font/google'
 import './globals.css'
-import { AuthProvider } from '@/src/contexts/AuthContext'
-import { ToastProvider } from '@/src/contexts/ToastContext'
 import ToastContainer from '@/src/components/shared/ToastContainer'
+import AuthInitializer from '@/src/components/shared/AuthInitializer'
 
 const inter = Inter({ subsets: ['latin'] })
 const poppins = Poppins({ weight: ['400', '500', '600', '700'] })
@@ -24,12 +23,9 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <body className={poppins.className}>
-        <ToastProvider>
-          <AuthProvider>
-            {children}
-            <ToastContainer />
-          </AuthProvider>
-        </ToastProvider>
+        <AuthInitializer />
+        {children}
+        <ToastContainer />
       </body>
     </html>
   )
