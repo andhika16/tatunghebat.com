@@ -21,7 +21,7 @@ export default function ArtikelPage() {
             const data = await artikelApi.getAll();
 
             // Filter only published articles for public view
-            const publishedArtikel = data.filter(artikel => artikel.diterbitkan);
+            const publishedArtikel = data.filter(artikel => artikel);
             setArtikelList(publishedArtikel);
         } catch (err) {
             console.error('Error fetching artikel:', err);
@@ -125,7 +125,7 @@ export default function ArtikelPage() {
                                             </div>
                                         )}
                                         <div className="absolute top-4 right-4 bg-white bg-opacity-90 px-3 py-1 rounded-full text-xs font-semibold text-blue-600">
-                                            {formatDate(artikel.tanggalPublikasi)}
+                                            {formatDate(artikel.tanggalBuat)}
                                         </div>
                                     </div>
 

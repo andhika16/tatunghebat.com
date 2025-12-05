@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { Inter, Poppins } from 'next/font/google'
+
 import './globals.css'
 import ToastContainer from '@/src/components/shared/ToastContainer'
 import AuthInitializer from '@/src/components/shared/AuthInitializer'
 
-const inter = Inter({ subsets: ['latin'] })
-const poppins = Poppins({ weight: ['400', '500', '600', '700'] })
+
+
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body className={poppins.className}>
+      <body >
         <AuthInitializer />
         {children}
         <ToastContainer />

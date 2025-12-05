@@ -1,9 +1,7 @@
-import { NextResponse } from "next/server";
 import { ArtikelService } from "@/src/modules/artikel/artikel.service";
 import { ArtikelSchema } from "@/src/modules/artikel/artikel.validation";
 import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
 import { slugify } from "@/src/utils/utils";
-import { uploadImage } from "@/src/utils/upload";
 
 export async function GET() {
   try {
@@ -16,43 +14,27 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const formData = await req.formData();
-
-    const file = formData.get("gambar") as File | null;
-
-    // Extract and format data
-    const rawBody = {
-      judul: formData.get("judul") as string,
-      isi: formData.get("isi") as string,
-      penulis: formData.get("penulis") as string | null,
-      adminId: formData.get("adminId") ? Number(formData.get("adminId")) : undefined,
-      diterbitkan: formData.get("diterbitkan") === "true",
-    };
+    const body = await req.json();
 
     // Generate slug from title
-    const slug = slugify(rawBody.judul);
+    const slug = slugify(body.judul);
 
-    const bodyWithSlug = {
-      ...rawBody,
+    // Build the data object
+    const rawData = {
+      judul: body.judul,
       slug,
+      isi: body.isi,
+      gambar: body.gambar || null,
+      penulis: body.penulis || null,
+      adminId: body.adminId ? Number(body.adminId) : undefined,
+      diterbitkan: Boolean(body.diterbitkan),
     };
 
     // Validate data
-    const data = ArtikelSchema.parse(bodyWithSlug);
-
-    // Upload image if provided
-    let gambarUrl: string | null = null;
-
-    if (file) {
-      const uploadResult = await uploadImage(file, "file-gambar", "artikel");
-      gambarUrl = uploadResult.url;
-    }
+    const data = ArtikelSchema.parse(rawData);
 
     // Save to database
-    const artikel = await ArtikelService.create({
-      ...data,
-      gambar: gambarUrl,
-    });
+    const artikel = await ArtikelService.create(data);
 
     return createSuccessResponse(artikel, "Artikel berhasil dibuat", 201);
   } catch (error) {

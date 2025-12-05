@@ -37,6 +37,13 @@ export const PendudukService = {
     });
   },
 
+  // 🔵 Get by email (for login)
+  async getByEmail(email: string) {
+    return prisma.penduduk.findUnique({
+      where: { email }
+    });
+  },
+
   // 🟠 Update data penduduk
   async update(id: number, data: Partial<PendudukInput>) {
     const validated = PendudukSchema.parse(data);

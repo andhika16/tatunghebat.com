@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { artikelApi } from '@/src/lib/api';
 import { Artikel } from '@/src/types/api';
-
+import { ApiError } from "@/src/lib/api-client";
 export default function ArtikelDetailPage() {
     const params = useParams();
     const router = useRouter();
@@ -34,9 +34,13 @@ export default function ArtikelDetailPage() {
             }
 
             setArtikel(data);
-        } catch (err: any) {
-            console.error('Error fetching artikel:', err);
-            setError(err.message || 'Artikel tidak ditemukan.');
+        } catch (err) {
+            let errorMessage = 'tidak bisa memuat artikel';
+            if (err instanceof ApiError) {
+                errorMessage = err.message;
+            } else if (err instanceof Error) {
+                errorMessage = err.message;
+            }
         } finally {
             setLoading(false);
         }
@@ -55,7 +59,7 @@ export default function ArtikelDetailPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
+            <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
                 <div className="text-center">
                     <div className="inline-block animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-600"></div>
                     <p className="mt-4 text-gray-600 text-lg">Memuat artikel...</p>
@@ -66,7 +70,7 @@ export default function ArtikelDetailPage() {
 
     if (error || !artikel) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
+            <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
                 <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md text-center">
                     <div className="text-red-500 text-5xl mb-4">⚠️</div>
                     <h2 className="text-2xl font-bold text-gray-800 mb-2">Artikel Tidak Ditemukan</h2>
@@ -83,7 +87,7 @@ export default function ArtikelDetailPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+        <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-purple-50">
             {/* Header */}
             <header className="bg-white shadow-lg sticky top-0 z-50 backdrop-blur-lg bg-opacity-90">
                 <div className="container mx-auto px-4 py-6">
@@ -97,13 +101,13 @@ export default function ArtikelDetailPage() {
                             </svg>
                         </button>
                         <div className="flex-1">
-                            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            <h1 className="text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                                 Detail Artikel
                             </h1>
                         </div>
                         <Link
                             href="/artikel"
-                            className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105"
+                            className="px-6 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105"
                         >
                             Lihat Semua Artikel
                         </Link>
@@ -116,13 +120,13 @@ export default function ArtikelDetailPage() {
                 <article className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
                     {/* Article Header Image */}
                     {artikel.gambar && (
-                        <div className="relative h-96 bg-gradient-to-br from-blue-400 to-purple-500">
+                        <div className="relative h-96 bg-linear-to-br from-blue-400 to-purple-500">
                             <img
                                 src={artikel.gambar}
                                 alt={artikel.judul}
                                 className="w-full h-full object-cover"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                            <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div>
                         </div>
                     )}
 
@@ -155,7 +159,7 @@ export default function ArtikelDetailPage() {
                                 </div>
                                 <div>
                                     <p className="text-xs text-gray-500">Tanggal Publikasi</p>
-                                    <p className="text-sm font-semibold text-gray-800">{formatDate(artikel.tanggalPublikasi)}</p>
+                                    <p className="text-sm font-semibold text-gray-800">{formatDate(artikel.tanggalBuat)}</p>
                                 </div>
                             </div>
 
@@ -168,9 +172,10 @@ export default function ArtikelDetailPage() {
 
                         {/* Article Body */}
                         <div className="prose prose-lg max-w-none">
-                            <div className="text-gray-700 leading-relaxed whitespace-pre-line">
-                                {artikel.isi}
-                            </div>
+                            <div
+                                className="text-gray-700 leading-relaxed"
+                                dangerouslySetInnerHTML={{ __html: artikel.isi }}
+                            />
                         </div>
 
                         {/* Article Footer */}
@@ -197,7 +202,7 @@ export default function ArtikelDetailPage() {
                                     </button>
                                     <Link
                                         href="/artikel"
-                                        className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105"
+                                        className="px-6 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105"
                                     >
                                         Lihat Artikel Lain
                                     </Link>
@@ -233,3 +238,4 @@ export default function ArtikelDetailPage() {
         </div>
     );
 }
+

@@ -4,7 +4,7 @@ import { Bell, Search, Menu, User } from 'lucide-react'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useAdminStore } from '@/src/stores/adminStore'
-import { useAuthStore } from '@/src/stores/authStore'
+
 
 // Page titles mapping
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
@@ -33,7 +33,7 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
 export default function Header() {
   const pathname = usePathname()
   const { toggleSidebar, notifications, clearNotifications } = useAdminStore()
-  const { user } = useAuthStore()
+  const { user } = useAdminStore()
   const [searchQuery, setSearchQuery] = useState('')
   const [showNotifications, setShowNotifications] = useState(false)
 
@@ -136,12 +136,12 @@ export default function Header() {
             <div className="hidden sm:flex items-center space-x-2 px-3 py-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer">
               <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
                 <span className="text-xs font-bold text-white">
-                  {user?.nama?.slice(0, 2).toUpperCase() || <User className="w-4 h-4" />}
+                  {user?.nama_user?.slice(0, 2).toUpperCase() || <User className="w-4 h-4" />}
                 </span>
               </div>
               <div className="hidden lg:block min-w-0">
                 <div className="text-sm font-semibold text-gray-900 truncate max-w-[120px]">
-                  {user?.nama || 'Admin'}
+                  {user?.nama_user || 'Admin'}
                 </div>
               </div>
             </div>

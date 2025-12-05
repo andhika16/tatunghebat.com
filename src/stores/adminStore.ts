@@ -167,7 +167,14 @@ export const useAdminStore = create<AdminState>()(
       name: 'admin-storage',
       partialize: (state) => ({
         user: state.user,
+        isAuthenticated: state.isAuthenticated,
       }),
+      onRehydrateStorage: () => (state) => {
+        // After rehydration, set loading to false
+        if (state) {
+          state.isLoading = false;
+        }
+      },
     }
   )
 );

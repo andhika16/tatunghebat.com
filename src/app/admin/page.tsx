@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { artikelApi, pendudukApi, layananApi } from '@/src/lib/api'
-import { Users, FileText, Clock, CheckCircle2, Activity } from 'lucide-react'
+import { Users, FileText, Clock, CheckCircle2, Activity, LucideIcon } from 'lucide-react'
 import StatCard from '@/src/components/admin/StatCard'
 import ActivityItem from '@/src/components/admin/ActivityItem'
 import LoadingSpinner from '@/src/components/admin/LoadingSpinner'
@@ -14,7 +14,7 @@ interface Stat {
   value: string
   change: string
   trend: 'up' | 'down'
-  icon: any
+  icon: LucideIcon
   color: string
 }
 
@@ -93,10 +93,42 @@ export default function AdminDashboard() {
         }
       ])
 
-      // Fetch recent activities
-      const activitiesRes = await fetch('/api/admin/activities')
-      const activitiesData = await activitiesRes.json()
-      setRecentActivities(activitiesData.slice(0, 5) || [])
+      // Transform layanan data into activities
+      const formatTimeAgo = (dateString: string) => {
+        const date = new Date(dateString)
+        const now = new Date()
+        const diffMs = now.getTime() - date.getTime()
+        const diffMins = Math.floor(diffMs / 60000)
+        const diffHours = Math.floor(diffMins / 60)
+        const diffDays = Math.floor(diffHours / 24)
+
+        if (diffMins < 1) return 'Baru saja'
+        if (diffMins < 60) return `${diffMins} menit lalu`
+        if (diffHours < 24) return `${diffHours} jam lalu`
+        if (diffDays < 7) return `${diffDays} hari lalu`
+        return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })
+      }
+
+      const formatJenisLayanan = (jenis: string) => {
+        return jenis.replace(/_/g, ' ').toLowerCase()
+          .split(' ')
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' ')
+      }
+
+      // Get recent layanan sorted by date, take 5 most recent
+      const recentLayanan = [...layananData]
+        .sort((a, b) => new Date(b.tanggalPengajuan).getTime() - new Date(a.tanggalPengajuan).getTime())
+        .slice(0, 5)
+        .map(layanan => ({
+          id: layanan.id,
+          title: formatJenisLayanan(layanan.jenisLayanan),
+          user: layanan.penduduk?.nama || 'Penduduk',
+          time: formatTimeAgo(layanan.tanggalPengajuan),
+          status: layanan.status.toLowerCase() as 'menunggu' | 'diproses' | 'selesai' | 'ditolak'
+        }))
+
+      setRecentActivities(recentLayanan)
 
     } catch (err) {
       console.error('Error fetching dashboard:', err)

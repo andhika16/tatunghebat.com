@@ -19,12 +19,23 @@
 
 ### 1. Login Penduduk
 # @name login
-POST {{baseUrl}}/api/auth/login
+POST {{baseUrl}}/api/auth/admin/login
 Content-Type: {{contentType}}
 
 {
-  "email": "haee222@yahoo.com",
-  "password": "123456"
+  "email": "Testadmin",
+  "password": "admin123"
+}
+
+
+### 1. Login Admin
+# @name login
+POST {{baseUrl}}/api/auth/admin/login
+Content-Type: {{contentType}}
+
+{
+  "nama_user": "andhika zulkifli",
+  "password": "admin123"
 }
 
 ### 2. Login dengan Email Salah (Test Error Handling)
@@ -69,11 +80,12 @@ Content-Type: {{contentType}}
 
 {
   "nama_user": "andhika zulkifli",
+  "password" : "admin123",
   "role": "ADMIN"
 }
 
 ### 7. Delete Admin
-DELETE {{baseUrl}}/api/admin/4
+DELETE {{baseUrl}}/api/admin/6
 
 # ================================================================
 # 👥 PENDUDUK MANAGEMENT

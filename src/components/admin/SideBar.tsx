@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { LogOut, LayoutDashboard, FileText, X, Users, BarChart3, Settings } from 'lucide-react'
 import { useAdminStore } from '@/src/stores/adminStore'
-import { useAuthStore } from '@/src/stores/authStore'
+
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/admin' },
@@ -17,8 +17,8 @@ const menuItems = [
 export default function Sidebar() {
   const router = useRouter()
   const pathname = usePathname()
-  const { sidebarOpen, setSidebarOpen } = useAdminStore()
-  const { user, logout } = useAuthStore()
+  const { sidebarOpen, setSidebarOpen,user, logout } = useAdminStore()
+
 
   const isActive = (href: string) => {
     if (href === '/admin') {
@@ -74,15 +74,15 @@ export default function Sidebar() {
             <div className="flex items-center space-x-4 mb-4">
               <div className="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg border-2 border-white/20">
                 <span className="text-xl font-bold text-white">
-                  {user?.nama?.slice(0, 2).toUpperCase() || 'AD'}
+                  {user?.nama_user?.slice(0, 2).toUpperCase() || 'AD'}
                 </span>
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-semibold text-gray-900 text-sm truncate">
-                  {user?.nama || 'Admin Desa'}
+                  {user?.nama_user || 'Admin Desa'}
                 </div>
                 <div className="text-xs text-gray-500 truncate">
-                  {user?.email || 'admin@desadigital.id'}
+                  {user?.role || 'admin@desadigital.id'}
                 </div>
               </div>
             </div>

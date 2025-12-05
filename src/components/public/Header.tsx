@@ -49,8 +49,8 @@ export default function PublicHeader() {
               <Image src={logo} alt="Logo Desa Tatung" width={40} height={40} className="object-cover" />
             </div>
             <div className="flex flex-col">
-              <span className="hidden lg:block text-xl font-bold text-gray-900">Desa tatung</span>
-              <span className="hidden lg:block text-sm font-bold text-gray-900">kecamatan balong kabupaten ponorogo</span>
+              <span className=" text-xl font-bold text-gray-900">Desa tatung</span>
+              <span className=" text-sm font-bold text-gray-900">kecamatan balong kabupaten ponorogo</span>
             </div>
           </Link>
 

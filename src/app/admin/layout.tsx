@@ -12,7 +12,7 @@ interface AdminLayoutProps {
 export default function AdminLayout({ children }: AdminLayoutProps) {
   return (
     <AdminAuthGuard>
-      <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+      <div className="flex min-h-screen bg-linear-to-br from-slate-50 via-blue-50 to-indigo-50">
         {/* Sidebar */}
         <Sidebar />
 

@@ -20,7 +20,7 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
     useEffect(() => {
         // Only check authentication after loading is complete
         if (!isLoading && !isAuthenticated) {
-            router.replace('/admin/login');
+            router.replace('/login');
         }
     }, [isAuthenticated, isLoading, router]);
 

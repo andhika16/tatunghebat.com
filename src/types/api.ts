@@ -120,10 +120,11 @@ export interface Artikel {
     slug: string;
     isi: string;
     gambar?: string | null;
-    penulis: string;
-    tanggalPublikasi: string; // ISO date string
+    penulis?: string | null;
+    tanggalBuat: string; // ISO date string
+    tanggalUbah: string; // ISO date string
     diterbitkan: boolean;
-    adminId: number;
+    adminId?: number | null;
     admin?: Admin;
 }
 
