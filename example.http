@@ -30,7 +30,7 @@ Content-Type: {{contentType}}
 
 ### 1. Login Admin
 # @name login
-POST {{baseUrl}}/api/auth/admin/login
+POST {{baseUrl}}/api/login
 Content-Type: {{contentType}}
 
 {
@@ -39,7 +39,7 @@ Content-Type: {{contentType}}
 }
 
 ### 2. Login dengan Email Salah (Test Error Handling)
-POST {{baseUrl}}/api/auth/login
+POST {{baseUrl}}/api/login
 Content-Type: {{contentType}}
 
 {
