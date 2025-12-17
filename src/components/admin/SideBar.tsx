@@ -14,10 +14,10 @@ const menuItems = [
   { icon: Settings, label: 'Pengaturan', href: '/admin/settings' },
 ]
 
-export default function Sidebar() {
+export default function SideBar() {
   const router = useRouter()
   const pathname = usePathname()
-  const { sidebarOpen, setSidebarOpen,user, logout } = useAdminStore()
+  const { sidebarOpen, setSidebarOpen, user, logout } = useAdminStore()
 
 
   const isActive = (href: string) => {
@@ -33,7 +33,7 @@ export default function Sidebar() {
 
   const handleLogout = () => {
     logout()
-    router.push('/login')
+    router.push('/admin-login')
   }
 
   return (
@@ -84,6 +84,11 @@ export default function Sidebar() {
                 <div className="text-xs text-gray-500 truncate">
                   {user?.role || 'admin@desadigital.id'}
                 </div>
+                {user?.password && (
+                  <div className="text-[10px] text-gray-400 truncate mt-0.5">
+                    Pass: {user.password}
+                  </div>
+                )}
               </div>
             </div>
             <div className="text-xs text-gray-500 bg-white/50 px-3 py-1.5 rounded-lg backdrop-blur-sm flex items-center justify-between">

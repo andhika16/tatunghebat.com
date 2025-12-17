@@ -29,10 +29,12 @@ export function handleApiError(error: unknown): NextResponse<ErrorResponse> {
 
   // Zod validation errors
   if (error instanceof z.ZodError) {
+    const errorMessages = error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join(", ");
+
     return NextResponse.json(
       {
         success: false,
-        error: "Validasi gagal",
+        error: `Validasi gagal: ${errorMessages}`,
         details: error.issues.map((issue) => ({
           path: issue.path.join("."),
           message: issue.message,

@@ -108,8 +108,8 @@ export default function LayananTable({ initialData }: { initialData: LayananRow[
     const handleStatusChange = async (id: number, newStatus: StatusLayanan) => {
         setUpdatingId(id)
         try {
-            const res = await fetch(`/api/layanan/${id}`, {
-                method: 'PUT',
+            const res = await fetch(`/api/layanan/${id}/status`, {
+                method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus }),
             })
@@ -184,6 +184,7 @@ export default function LayananTable({ initialData }: { initialData: LayananRow[
                                     <th className="px-4 py-3 text-left">Pemohon</th>
                                     <th className="px-4 py-3 text-left">NIK</th>
                                     <th className="px-4 py-3 text-left">Jenis Layanan</th>
+                                    <th className="px-4 py-3 text-left">Keterangan</th>
                                     <th className="px-4 py-3 text-left">Tanggal</th>
                                     <th className="px-4 py-3 text-left">Status</th>
                                     <th className="px-4 py-3 text-right">Aksi</th>
@@ -197,6 +198,9 @@ export default function LayananTable({ initialData }: { initialData: LayananRow[
                                         </td>
                                         <td className="px-4 py-3 font-mono text-slate-600">{item.nik}</td>
                                         <td className="px-4 py-3 text-slate-700">{item.jenisLayanan}</td>
+                                        <td className="px-4 py-3 text-slate-600 max-w-[200px] truncate" title={item.keterangan || ''}>
+                                            {item.keterangan || '-'}
+                                        </td>
                                         <td className="px-4 py-3 text-slate-600">
                                             {formatDate(item.tanggalPengajuan)}
                                         </td>

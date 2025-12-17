@@ -22,6 +22,13 @@ export const LayananService = {
     });
   },
 
+  async getByPendudukId(pendudukId: number) {
+    return prisma.layanan.findMany({
+      where: { pendudukId },
+      orderBy: { tanggalPengajuan: "desc" },
+    });
+  },
+
   async getById(id: number) {
     return prisma.layanan.findUnique({
       where: { id },

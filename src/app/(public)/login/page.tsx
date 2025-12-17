@@ -1,17 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { usePendudukStore } from '@/src/stores/pendudukStore';
 import { Eye, EyeOff, Loader2, ArrowLeft } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { login } = usePendudukStore();
 
   const [formData, setFormData] = useState({
-    email: '',
+    nik: '',
     password: '',
   });
   const [showPassword, setShowPassword] = useState(false);
@@ -25,9 +26,10 @@ export default function LoginPage() {
 
     try {
       await login(formData);
-      router.push('/layanan'); // Redirect to layanan page after login
+      const redirectUrl = searchParams.get('redirect') || '/layanan';
+      router.push(redirectUrl);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Gagal login. Periksa email dan password Anda.');
+      setError(err.response?.data?.error || 'Gagal login. Periksa NIK dan password Anda.');
     } finally {
       setIsLoading(false);
     }
@@ -59,20 +61,25 @@ export default function LoginPage() {
 
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                Email
+              <label htmlFor="nik" className="block text-sm font-medium text-gray-700">
+                NIK (Nomor Induk Kependudukan)
               </label>
               <div className="mt-1">
                 <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
+                  id="nik"
+                  name="nik"
+                  type="text"
+                  autoComplete="username"
                   required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  value={formData.nik}
+                  onChange={(e) => {
+                    // Only allow numbers
+                    const val = e.target.value.replace(/\D/g, '');
+                    setFormData({ ...formData, nik: val });
+                  }}
+                  maxLength={16}
                   className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                  placeholder="contoh@email.com"
+                  placeholder="16 digit NIK"
                 />
               </div>
             </div>

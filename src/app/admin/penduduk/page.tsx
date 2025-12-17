@@ -19,6 +19,7 @@ export default async function AdminPendudukPage() {
         agama: p.agama ?? '',
         pekerjaan: p.pekerjaan ?? '',
         noHp: p.noHp ?? '',
+        password: p.password ?? '',
     }))
 
     return (

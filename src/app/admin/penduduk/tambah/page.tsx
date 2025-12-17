@@ -33,7 +33,7 @@ export default function TambahPendudukPage() {
     const router = useRouter()
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
-
+    const [details, setDetails] = useState<any>('')
     const [form, setForm] = useState<FormData>({
         nik: '',
         nama: '',
@@ -72,6 +72,8 @@ export default function TambahPendudukPage() {
             const data = await res.json()
 
             if (!res.ok) {
+                setError(data.error || 'Gagal menyimpan data')
+                setDetails(data.details || '')
                 throw new Error(data.error || 'Gagal menyimpan data')
             }
 
@@ -104,6 +106,11 @@ export default function TambahPendudukPage() {
                 {error && (
                     <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         {error}
+                    </div>
+                )}
+                {details && (
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        {typeof details === 'string' ? details : JSON.stringify(details, null, 2)}
                     </div>
                 )}
 

@@ -10,7 +10,7 @@ import type { Penduduk } from '@/src/types/api';
 // ================================================================
 
 interface PendudukLoginCredentials {
-    email: string;
+    nik: string;
     password: string;
 }
 

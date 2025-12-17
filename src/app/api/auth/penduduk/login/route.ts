@@ -5,31 +5,31 @@ import bcrypt from "bcryptjs";
 
 export async function POST(req: Request) {
     try {
-        const { email, password } = await req.json();
+        const { nik, password } = await req.json();
 
-        if (!email || !password) {
+        if (!nik || !password) {
             return NextResponse.json(
-                { success: false, error: "Email dan password wajib diisi" },
+                { success: false, error: "NIK dan password wajib diisi" },
                 { status: 400 }
             );
         }
 
-        // Find penduduk by email
-        const penduduk = await PendudukService.getByEmail(email);
+        // Find penduduk by nik
+        const penduduk = await PendudukService.getByNik(nik);
 
         if (!penduduk) {
             return NextResponse.json(
-                { success: false, error: "Email atau password salah" },
+                { success: false, error: "NIK atau password salah" },
                 { status: 401 }
             );
         }
 
         // Verify password
-        const isValidPassword = await bcrypt.compare(password, penduduk.password);
+        const isValidPassword = password === (penduduk.password || "");
 
         if (!isValidPassword) {
             return NextResponse.json(
-                { success: false, error: "Email atau password salah" },
+                { success: false, error: "NIK atau password salah" },
                 { status: 401 }
             );
         }

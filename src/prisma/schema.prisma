@@ -64,6 +64,7 @@ model Layanan {
   tanggalProses    DateTime?
   tanggalSelesai   DateTime?
   fileLampiran     String?
+  fileSurat        String?
   pendudukId       Int
   adminId          Int?
   admin            Admin?        @relation(fields: [adminId], references: [id])

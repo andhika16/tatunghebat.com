@@ -38,30 +38,32 @@ export default async function HomePage() {
                     <div className="grid md:grid-cols-3 gap-4">
                         {articles.map((article) => (
                             <article key={article.id} className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100 flex flex-col">
-                                <div className="h-32 bg-gradient-to-br from-blue-500 to-indigo-600 relative">
-                                    {article.gambar && (
-                                        <img src={article.gambar} alt={article.judul} className="w-full h-full object-cover absolute inset-0" />
-                                    )}
-                                </div>
-                                <div className="p-4 flex-1 flex flex-col">
-                                    <div className="flex items-center text-xs text-gray-500 mb-2">
-                                        <Clock className="w-3 h-3 mr-1" />
-                                        <span>{new Date(article.tanggalBuat).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                                <Link
+                                    href={`/artikel/${article.slug}`}
+                                    key={article.id}
+                                    className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100 flex flex-col"
+                                >
+                                    <div className="h-32 bg-gradient-to-br from-blue-500 to-indigo-600 relative">
+                                        {article.gambar && (
+                                            <img src={article.gambar} alt={article.judul} className="w-full h-full object-cover absolute inset-0" />
+                                        )}
                                     </div>
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-indigo-600 transition-colors">
-                                        {article.judul}
-                                    </h3>
-                                    <p className="text-xs text-gray-600 mb-3 line-clamp-2 flex-1">
-                                        {stripHtml(article.isi).substring(0, 100)}...
-                                    </p>
-                                    <Link
-                                        href={`/artikel/${article.slug}`}
-                                        className="inline-flex items-center gap-1 text-indigo-600 font-medium text-xs hover:text-indigo-700"
-                                    >
+                                    <div className="p-4 flex-1 flex flex-col">
+                                        <div className="flex items-center text-xs text-gray-500 mb-2">
+                                            <Clock className="w-3 h-3 mr-1" />
+                                            <span>{new Date(article.tanggalBuat).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                                        </div>
+                                        <h3 className="text-sm font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-indigo-600 transition-colors">
+                                            {article.judul}
+                                        </h3>
+                                        <p className="text-xs text-gray-600 mb-3 line-clamp-2 flex-1">
+                                            {stripHtml(article.isi).substring(0, 100)}...
+                                        </p>
+
                                         Baca Selengkapnya
                                         <ArrowRight className="w-3 h-3" />
-                                    </Link>
-                                </div>
+                                    </div>
+                                </Link>
                             </article>
                         ))}
 

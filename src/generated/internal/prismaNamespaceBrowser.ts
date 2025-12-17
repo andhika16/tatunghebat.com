@@ -131,6 +131,7 @@ export const LayananScalarFieldEnum = {
   tanggalProses: 'tanggalProses',
   tanggalSelesai: 'tanggalSelesai',
   fileLampiran: 'fileLampiran',
+  fileSurat: 'fileSurat',
   pendudukId: 'pendudukId',
   adminId: 'adminId'
 } as const

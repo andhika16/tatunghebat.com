@@ -1,25 +1,52 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Menu, X, Home, Building2, Newspaper, FileText, ChevronDown } from 'lucide-react'
-import { useState } from 'react'
+import { Menu, X, Home, Building2, Newspaper, FileText, ChevronDown, LogOut } from 'lucide-react'
+import { useState, useEffect } from 'react'
 import logo from '@/public/images/images.png'
+import { useAuthStore } from '@/src/stores/authStore'
 
 export default function PublicHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const user = useAuthStore((state) => state.user)
+  const logout = useAuthStore((state) => state.logout)
+  const isLoading = useAuthStore((state) => state.isLoading)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // Prevent hydration mismatch
+  if (!mounted) {
+    return (
+      <header className="bg-white/95 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-14 lg:h-16">
+            {/* Logo Placeholder */}
+            <div className="flex items-center space-x-2">
+              <div className="w-9 h-9 lg:w-10 lg:h-10 bg-gray-200 rounded-xl animate-pulse" />
+              <div className="flex flex-col space-y-1">
+                <div className="w-24 h-4 bg-gray-200 rounded animate-pulse" />
+                <div className="w-32 h-3 bg-gray-200 rounded animate-pulse" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+    )
+  }
 
   const navItems = [
     { href: '/', label: 'Beranda', icon: Home },
     {
-      href: '/profil-desa',
+      href: '/profil',
       label: 'Profil',
       icon: Building2,
       children: [
-        { href: '/profil-desa/visi-misi', label: 'Visi & Misi' },
-        { href: '/profil-desa/sejarah', label: 'Sejarah Desa' },
-        { href: '/profil-desa/struktur', label: 'Struktur Organisasi' },
-        { href: '/profil-desa/perangkat', label: 'Perangkat Desa' },
+        { href: '/profil', label: 'Profil Desa' },
+        { href: '/sejarah', label: 'Sejarah Desa' },
       ]
     },
     {
@@ -48,9 +75,9 @@ export default function PublicHeader() {
             <div className="w-9 h-9 lg:w-10 lg:h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow overflow-hidden">
               <Image src={logo} alt="Logo Desa Tatung" width={40} height={40} className="object-cover" />
             </div>
-            <div className="flex flex-col">
-              <span className=" text-xl font-bold text-gray-900">Desa tatung</span>
-              <span className=" text-sm font-bold text-gray-900">kecamatan balong kabupaten ponorogo</span>
+            <div className="flex flex-col capitalize">
+              <span className="text-xl font-bold text-gray-900">Desa tatung</span>
+              <span className="text-sm font-bold text-gray-900 tracking-wide">kec.balong kab.ponorogo</span>
             </div>
           </Link>
 
@@ -98,6 +125,34 @@ export default function PublicHeader() {
 
           {/* Actions - Clean CTA */}
           <div className="flex items-center space-x-3">
+            {isLoading ? (
+              <div className="hidden lg:flex items-center space-x-2 px-3 py-2">
+                <div className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                <span className="text-sm text-gray-500">Memuat...</span>
+              </div>
+            ) : user ? (
+              <div className="hidden lg:flex items-center gap-3 pl-3 border-l border-gray-200">
+                <div className="flex flex-col items-end">
+                  <span className="text-sm font-semibold text-gray-900">{user.nama}</span>
+                  <span className="text-xs text-gray-500">Penduduk</span>
+                </div>
+                <button
+                  onClick={logout}
+                  className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  title="Keluar"
+                >
+                  <LogOut className="w-5 h-5" />
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden lg:inline-flex items-center space-x-1.5 text-gray-700 hover:text-indigo-600 font-medium text-sm px-3 py-2 rounded-lg hover:bg-indigo-50 transition-colors"
+              >
+                <span>Masuk</span>
+              </Link>
+            )}
+
             <Link
               href="/layanan"
               className="hidden lg:inline-flex items-center space-x-1.5 bg-indigo-600 text-white px-5 py-2 rounded-lg font-medium text-sm hover:bg-indigo-700 transition-colors shadow-sm hover:shadow-md"

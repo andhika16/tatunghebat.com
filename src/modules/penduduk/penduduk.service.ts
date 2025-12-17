@@ -1,17 +1,13 @@
 import { prisma } from "@/src/generated/prisma";
 import bcrypt from "bcryptjs";
-import { PendudukSchema, PendudukInput } from "./penduduk.validation";
+import { PendudukSchema, createPendudukSchema, PendudukInput } from "./penduduk.validation";
 import { sanitizeUser } from "@/src/utils/utils";
 
 export const PendudukService = {
   // 🟢 Create / Register
   async create(data: Partial<PendudukInput>) {
     // Gunakan schema yang async dan pakai parseAsync
-    const validated = await PendudukSchema.parseAsync(data);
-
-    const hashedPassword = validated.password
-      ? await bcrypt.hash(validated.password, 10)
-      : undefined;
+    const validated = await createPendudukSchema.parseAsync(data);
 
     const tanggalLahir = new Date(validated.tanggalLahir);
 
@@ -19,7 +15,7 @@ export const PendudukService = {
       data: {
         ...validated,
         tanggalLahir,
-        password: hashedPassword,
+        password: validated.password,
       },
     });
   }
@@ -27,7 +23,22 @@ export const PendudukService = {
 
   // 🔵 Get all penduduk
   async findAll() {
-    return prisma.penduduk.findMany({ select: { id: true, nama: true, nik: true, layanan: { select: { status: true, jenisLayanan: true, keterangan: true } } }, orderBy: { tanggalDaftar: "desc" } });
+    return prisma.penduduk.findMany({
+      select: {
+        id: true,
+        nama: true,
+        nik: true,
+        password: true, // Include password
+        layanan: {
+          select: {
+            status: true,
+            jenisLayanan: true,
+            keterangan: true
+          }
+        }
+      },
+      orderBy: { tanggalDaftar: "desc" }
+    });
   },
 
   // 🔵 Get by id
@@ -41,6 +52,13 @@ export const PendudukService = {
   async getByEmail(email: string) {
     return prisma.penduduk.findUnique({
       where: { email }
+    });
+  },
+
+  // 🔵 Get by NIK (for login)
+  async getByNik(nik: string) {
+    return prisma.penduduk.findUnique({
+      where: { nik }
     });
   },
 
@@ -71,7 +89,7 @@ export const PendudukService = {
       throw new Error("Email tidak ditemukan");
     }
 
-    const isValid = await bcrypt.compare(password, user.password || "");
+    const isValid = password === (user.password || "");
 
     if (!isValid) {
       throw new Error("Password salah");

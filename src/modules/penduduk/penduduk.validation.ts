@@ -12,7 +12,7 @@ export const PendudukSchema = z.object({
     .max(50, "Nama maksimal 50 karakter"),
   tempatLahir: z
     .string()
-    .min(10, "Tempat lahir minimal 3 karakter")
+    .min(3, "Tempat lahir minimal 3 karakter")
     .max(50, "Tempat lahir maksimal 50 karakter"),
   tanggalLahir: z
     .coerce.date()
@@ -20,22 +20,34 @@ export const PendudukSchema = z.object({
   jenisKelamin: z.enum(["LAKI_LAKI", "PEREMPUAN"]),
   alamat: z
     .string()
-    .min(5, "Alamat minimal 5 karakter")
+    .min(3, "Alamat minimal 3 karakter")
     .max(100, "Alamat maksimal 100 karakter"),
+  rt: z.string().optional().or(z.literal("")).transform((v) => v === "" ? undefined : v),
+  rw: z.string().optional().or(z.literal("")).transform((v) => v === "" ? undefined : v),
+  agama: z.string().optional().or(z.literal("")).transform((v) => v === "" ? undefined : v),
+  statusPerkawinan: z.string().optional().or(z.literal("")).transform((v) => v === "" ? undefined : v),
+  pekerjaan: z.string().optional().or(z.literal("")).transform((v) => v === "" ? undefined : v),
+  pendidikan: z.string().optional().or(z.literal("")).transform((v) => v === "" ? undefined : v),
+  noHp: z.string().optional().or(z.literal("")).transform((v) => v === "" ? undefined : v),
   email: z
     .string()
     .email("Format email tidak valid")
-    .min(5, "Email minimal 5 karakter")
-    .max(100, "Email maksimal 100 karakter"),
+    .optional()
+    .or(z.literal(""))
+    .transform((e) => (e === "" ? undefined : e)),
   password: z
     .string()
     .min(6, "Password minimal 6 karakter")
-    .max(100, "Password maksimal 100 karakter"),
+    .optional()
+    .or(z.literal(""))
+    .transform((p) => (p === "" ? undefined : p)),
 });
 
 // ✅ Async validation untuk email unik
 export const createPendudukSchema = PendudukSchema.superRefine(
   async (data, ctx) => {
+    if (!data.email) return; // Skip check if email is empty
+
     const existing = await prisma.penduduk.findUnique({
       where: { email: data.email },
     });

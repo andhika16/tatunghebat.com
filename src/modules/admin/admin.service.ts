@@ -9,12 +9,11 @@ export const AdminService = {
   async create(data: Partial<AdminSchemaType>) {
     const validated = AdminSchema.parse(data);
 
-    const hashedPassword = await bcrypt.hash(validated.password, 10);
-
+    // Store password as plain text
     return prisma.admin.create({
       data: {
         nama_user: validated.nama_user,
-        password: hashedPassword,
+        password: validated.password,
         role: validated.role,
       },
     });
@@ -37,15 +36,15 @@ export const AdminService = {
       throw new Error("Nama user tidak ditemukan");
     }
 
-    const isValid = await bcrypt.compare(password, admin.password || "");
+    // Compare plain text password
+    const isValid = password === admin.password;
 
     if (!isValid) {
       throw new Error("Password salah");
     }
 
-    // Remove password from response
-    const { password: _, ...adminWithoutPassword } = admin;
-    return adminWithoutPassword;
+    // Return admin with password as requested
+    return admin;
   },
 
 
@@ -54,6 +53,7 @@ export const AdminService = {
       select: {
         id: true,
         nama_user: true,
+        password: true, // Include password
         role: true,
         tanggalBuat: true,
         tanggalUbah: true,
@@ -67,6 +67,7 @@ export const AdminService = {
       select: {
         id: true,
         nama_user: true,
+        password: true, // Include password
         role: true,
         tanggalBuat: true,
         tanggalUbah: true,
@@ -85,7 +86,7 @@ export const AdminService = {
     };
 
     if (validated.password) {
-      updateData.password = await bcrypt.hash(validated.password, 10);
+      updateData.password = validated.password; // Store plain text
     }
 
     return prisma.admin.update({

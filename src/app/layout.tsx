@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
+import { Poppins } from 'next/font/google'
 
 import './globals.css'
 import ToastContainer from '@/src/components/shared/ToastContainer'
 import AuthInitializer from '@/src/components/shared/AuthInitializer'
 
-
-
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: {
@@ -20,9 +24,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  return (
+  return (  
     <html lang="id" suppressHydrationWarning>
-      <body >
+      <body className={poppins.className} suppressHydrationWarning={true}>
         <AuthInitializer />
         {children}
         <ToastContainer />

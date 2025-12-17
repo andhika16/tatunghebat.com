@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
-import Sidebar from '@/src/components/admin/Sidebar';
+import SideBar from '@/src/components/admin/SideBar';
 import Header from '@/src/components/admin/Header';
 import AdminAuthGuard from '@/src/components/admin/AdminAuthGuard';
 
@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     <AdminAuthGuard>
       <div className="flex min-h-screen bg-linear-to-br from-slate-50 via-blue-50 to-indigo-50">
         {/* Sidebar */}
-        <Sidebar />
+        <SideBar />
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-h-screen lg:ml-0">

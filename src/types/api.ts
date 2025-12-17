@@ -95,6 +95,7 @@ export interface Admin {
     nama_user: string;
     role: Role;
     createdAt: string; // ISO date string
+    password?: string;
     artikel?: Artikel[];
 }
 

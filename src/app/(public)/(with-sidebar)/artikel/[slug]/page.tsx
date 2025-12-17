@@ -89,35 +89,11 @@ export default function ArtikelDetailPage() {
     return (
         <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-purple-50">
             {/* Header */}
-            <header className="bg-white shadow-lg sticky top-0 z-50 backdrop-blur-lg bg-opacity-90">
-                <div className="container mx-auto px-4 py-6">
-                    <div className="flex items-center gap-4">
-                        <button
-                            onClick={() => router.back()}
-                            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-                        >
-                            <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                            </svg>
-                        </button>
-                        <div className="flex-1">
-                            <h1 className="text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                                Detail Artikel
-                            </h1>
-                        </div>
-                        <Link
-                            href="/artikel"
-                            className="px-6 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105"
-                        >
-                            Lihat Semua Artikel
-                        </Link>
-                    </div>
-                </div>
-            </header>
+       
 
             {/* Main Content */}
             <main className="container mx-auto px-4 py-12">
-                <article className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <article className="max-w-4xl mx-auto  overflow-hidden">
                     {/* Article Header Image */}
                     {artikel.gambar && (
                         <div className="relative h-96 bg-linear-to-br from-blue-400 to-purple-500">
