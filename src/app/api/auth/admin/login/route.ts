@@ -1,13 +1,7 @@
 import { NextResponse } from "next/server";
 import { AdminService } from "@/src/modules/admin/admin.service";
+import { AuthService } from "@/src/lib/auth";
 import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
-
-// Simple token generator (in production, use JWT or proper session)
-function generateToken(adminId: number): string {
-    const timestamp = Date.now();
-    const random = Math.random().toString(36).substring(2, 15);
-    return Buffer.from(`${adminId}:${timestamp}:${random}`).toString('base64');
-}
 
 export async function POST(req: Request) {
     try {
@@ -25,11 +19,11 @@ export async function POST(req: Request) {
             );
         }
 
-        // Execute admin login service
+        // Authenticate admin
         const admin = await AdminService.login(nama_user, password);
 
         // Generate session token
-        const token = generateToken(admin.id);
+        const token = AuthService.generateToken(admin.id, 'admin');
 
         return createSuccessResponse(
             {

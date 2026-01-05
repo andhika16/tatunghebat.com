@@ -1,7 +1,7 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
 import { apiClient } from '@/src/lib/api-client';
 import type { Penduduk } from '@/src/types/api';
 
@@ -9,7 +9,7 @@ import type { Penduduk } from '@/src/types/api';
 // Types
 // ================================================================
 
-interface PendudukLoginCredentials {
+export interface PendudukLoginCredentials {
     nik: string;
     password: string;
 }
@@ -22,6 +22,7 @@ interface PendudukLoginResponse {
 interface PendudukState {
     // Authentication
     user: Penduduk | null;
+    token: string | null;
     isLoading: boolean;
     isAuthenticated: boolean;
 
@@ -30,15 +31,7 @@ interface PendudukState {
     logout: () => void;
     setUser: (user: Penduduk | null) => void;
     setLoading: (loading: boolean) => void;
-    initializeAuth: () => void;
 }
-
-// ================================================================
-// Storage Keys
-// ================================================================
-
-const PENDUDUK_USER_STORAGE_KEY = 'desa_digital_penduduk_user';
-const PENDUDUK_TOKEN_STORAGE_KEY = 'desa_digital_penduduk_token';
 
 // ================================================================
 // Store
@@ -49,30 +42,9 @@ export const usePendudukStore = create<PendudukState>()(
         (set) => ({
             // Initial State
             user: null,
-            isLoading: true,
+            token: null,
+            isLoading: false,
             isAuthenticated: false,
-
-            // Initialize authentication from localStorage
-            initializeAuth: () => {
-                try {
-                    const storedUser = localStorage.getItem(PENDUDUK_USER_STORAGE_KEY);
-                    const storedToken = localStorage.getItem(PENDUDUK_TOKEN_STORAGE_KEY);
-
-                    if (storedUser && storedToken) {
-                        set({
-                            user: JSON.parse(storedUser),
-                            isAuthenticated: true,
-                        });
-                        apiClient.setAuthToken(storedToken);
-                    }
-                } catch (error) {
-                    console.error('Failed to load penduduk from storage:', error);
-                    localStorage.removeItem(PENDUDUK_USER_STORAGE_KEY);
-                    localStorage.removeItem(PENDUDUK_TOKEN_STORAGE_KEY);
-                } finally {
-                    set({ isLoading: false });
-                }
-            },
 
             // Set user
             setUser: (user: Penduduk | null) => {
@@ -99,13 +71,11 @@ export const usePendudukStore = create<PendudukState>()(
 
                     set({
                         user: response.user,
+                        token: response.token || null,
                         isAuthenticated: true,
                     });
 
-                    localStorage.setItem(PENDUDUK_USER_STORAGE_KEY, JSON.stringify(response.user));
-
                     if (response.token) {
-                        localStorage.setItem(PENDUDUK_TOKEN_STORAGE_KEY, response.token);
                         apiClient.setAuthToken(response.token);
                     }
                 } finally {
@@ -117,24 +87,36 @@ export const usePendudukStore = create<PendudukState>()(
             logout: () => {
                 set({
                     user: null,
+                    token: null,
                     isAuthenticated: false,
                 });
-                localStorage.removeItem(PENDUDUK_USER_STORAGE_KEY);
-                localStorage.removeItem(PENDUDUK_TOKEN_STORAGE_KEY);
                 apiClient.setAuthToken(null);
             },
         }),
         {
-            name: 'penduduk-storage',
+            name: 'penduduk-auth-storage',
+            storage: createJSONStorage(() => localStorage),
             partialize: (state) => ({
                 user: state.user,
+                token: state.token,
                 isAuthenticated: state.isAuthenticated,
             }),
             onRehydrateStorage: () => (state) => {
-                if (state) {
-                    state.isLoading = false;
+                // Restore token to API client after rehydration
+                if (state?.token) {
+                    apiClient.setAuthToken(state.token);
                 }
             },
         }
     )
 );
+
+// ================================================================
+// Selector Hooks for Performance
+// ================================================================
+
+export const usePendudukUser = () => usePendudukStore((state) => state.user);
+export const usePendudukAuth = () => usePendudukStore((state) => ({
+    isAuthenticated: state.isAuthenticated,
+    isLoading: state.isLoading,
+}));

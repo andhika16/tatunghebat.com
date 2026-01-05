@@ -213,3 +213,46 @@ export interface LayananFilterParams extends PaginationParams {
 export interface ArtikelFilterParams extends PaginationParams {
     diterbitkan?: boolean;
 }
+
+// ================================================================
+// Pengumuman
+// ================================================================
+
+export interface Pengumuman {
+    id: number;
+    judul: string;
+    isi: string;
+    kategori?: string | null;
+    tanggal?: string | null; // ISO date string
+    waktu?: string | null;
+    lokasi?: string | null;
+    penting: boolean;
+    penulis?: string | null;
+    tanggalBuat: string; // ISO date string
+    tanggalUbah: string; // ISO date string
+    adminId?: number | null;
+    admin?: Admin;
+}
+
+export interface PengumumanInput {
+    judul: string;
+    isi: string;
+    kategori?: string;
+    tanggal?: string;
+    waktu?: string;
+    lokasi?: string;
+    penting: boolean;
+    penulis?: string;
+    adminId: number;
+}
+
+export interface PengumumanUpdate {
+    judul?: string;
+    isi?: string;
+    kategori?: string;
+    tanggal?: string;
+    waktu?: string;
+    lokasi?: string;
+    penting?: boolean;
+    penulis?: string;
+}

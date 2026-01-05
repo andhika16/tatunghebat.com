@@ -13,7 +13,7 @@ export default function SejarahPage() {
 
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-indigo-500/20 rounded-xl mb-6 backdrop-blur-sm border border-indigo-500/30">
-                        <ScrollText className="w-6 h-6 text-indigo-300 mr-2" />
+                        <Image src="/images/images.png" alt="Logo" width={50} height={50} />
                         <span className="text-indigo-200 font-medium tracking-wide">Warisan & Budaya</span>
                     </div>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
@@ -44,7 +44,7 @@ export default function SejarahPage() {
                                 <h3 className="text-xl font-bold text-slate-900">Masa Perintisan</h3>
                             </div>
                             <p className="text-slate-600 leading-relaxed mb-6">
-                                Desa Digital bermula dari sebuah pemukiman kecil di lembah yang subur.
+                                Desa Tatung bermula dari sebuah pemukiman kecil di lembah yang subur.
                                 Para pendiri desa, yang dipimpin oleh Tokoh Adat pertama, membuka lahan pertanian
                                 dan membangun sistem irigasi tradisional yang masih berfungsi hingga saat ini.
                                 Semangat gotong royong menjadi pondasi utama dalam membangun infrastruktur dasar desa.
@@ -76,7 +76,7 @@ export default function SejarahPage() {
                             <p className="text-slate-600 leading-relaxed mb-6">
                                 Periode ini ditandai dengan pembangunan fasilitas umum seperti sekolah dasar pertama,
                                 balai desa, dan puskesmas pembantu. Akses jalan mulai diperbaiki, menghubungkan
-                                Desa Digital dengan pusat kota kecamatan, membuka peluang ekonomi baru bagi warga.
+                                Desa Tatung dengan pusat kota kecamatan, membuka peluang ekonomi baru bagi warga.
                             </p>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="h-48 rounded-xl overflow-hidden">
@@ -112,7 +112,7 @@ export default function SejarahPage() {
                                 <h3 className="text-xl font-bold text-slate-900">Era Modern & Digitalisasi</h3>
                             </div>
                             <p className="text-slate-600 leading-relaxed mb-6">
-                                Transformasi menuju Desa Digital dimulai. Penerapan teknologi informasi dalam
+                                Transformasi menuju Desa Tatung digital dimulai. Penerapan teknologi informasi dalam
                                 pelayanan publik, pengembangan BUMDes berbasis potensi lokal, dan peningkatan
                                 kualitas sumber daya manusia menjadi fokus utama. Desa kini terhubung dengan dunia luar,
                                 namun tetap menjaga kearifan lokal.

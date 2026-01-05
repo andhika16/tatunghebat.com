@@ -1,15 +1,15 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import { apiClient, ApiError } from '@/src/lib/api-client';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import { apiClient } from '@/src/lib/api-client';
 import type { Admin } from '@/src/types/api';
 
 // ================================================================
 // Types
 // ================================================================
 
-interface AdminLoginCredentials {
+export interface AdminLoginCredentials {
   nama_user: string;
   password: string;
 }
@@ -22,6 +22,7 @@ interface AdminLoginResponse {
 interface AdminState {
   // Authentication
   user: Admin | null;
+  token: string | null;
   isLoading: boolean;
   isAuthenticated: boolean;
 
@@ -34,7 +35,6 @@ interface AdminState {
   logout: () => void;
   setUser: (user: Admin | null) => void;
   setLoading: (loading: boolean) => void;
-  initializeAuth: () => void;
 
   // UI Methods
   toggleSidebar: () => void;
@@ -42,13 +42,6 @@ interface AdminState {
   incrementNotifications: () => void;
   clearNotifications: () => void;
 }
-
-// ================================================================
-// Storage Keys
-// ================================================================
-
-const ADMIN_USER_STORAGE_KEY = 'desa_digital_admin_user';
-const ADMIN_TOKEN_STORAGE_KEY = 'desa_digital_admin_token';
 
 // ================================================================
 // Store
@@ -59,34 +52,11 @@ export const useAdminStore = create<AdminState>()(
     (set, get) => ({
       // Initial State
       user: null,
-      isLoading: true,
+      token: null,
+      isLoading: false,
       isAuthenticated: false,
       sidebarOpen: false,
       notifications: 0,
-
-      // Initialize authentication from localStorage
-      initializeAuth: () => {
-        try {
-          const storedUser = localStorage.getItem(ADMIN_USER_STORAGE_KEY);
-          const storedToken = localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY);
-
-          if (storedUser && storedToken) {
-            set({
-              user: JSON.parse(storedUser),
-              isAuthenticated: true,
-            });
-            // Set token in API client if needed
-            apiClient.setAuthToken(storedToken);
-          }
-        } catch (error) {
-          console.error('Failed to load admin from storage:', error);
-          // Clear corrupted data
-          localStorage.removeItem(ADMIN_USER_STORAGE_KEY);
-          localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
-        } finally {
-          set({ isLoading: false });
-        }
-      },
 
       // Set user
       setUser: (user: Admin | null) => {
@@ -112,18 +82,15 @@ export const useAdminStore = create<AdminState>()(
             credentials
           );
 
-          // Save admin to state
+          // Update state with user and token
           set({
             user: response.user,
+            token: response.token || null,
             isAuthenticated: true,
           });
 
-          // Save admin to localStorage
-          localStorage.setItem(ADMIN_USER_STORAGE_KEY, JSON.stringify(response.user));
-
-          // Save token if available
+          // Set token in API client for future requests
           if (response.token) {
-            localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, response.token);
             apiClient.setAuthToken(response.token);
           }
         } finally {
@@ -135,11 +102,10 @@ export const useAdminStore = create<AdminState>()(
       logout: () => {
         set({
           user: null,
+          token: null,
           isAuthenticated: false,
           notifications: 0,
         });
-        localStorage.removeItem(ADMIN_USER_STORAGE_KEY);
-        localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
         apiClient.setAuthToken(null);
       },
 
@@ -164,18 +130,34 @@ export const useAdminStore = create<AdminState>()(
       },
     }),
     {
-      name: 'admin-storage',
+      name: 'admin-auth-storage',
+      storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         user: state.user,
+        token: state.token,
         isAuthenticated: state.isAuthenticated,
       }),
       onRehydrateStorage: () => (state) => {
-        // After rehydration, set loading to false
-        if (state) {
-          state.isLoading = false;
+        // Restore token to API client after rehydration
+        if (state?.token) {
+          apiClient.setAuthToken(state.token);
         }
       },
     }
   )
 );
 
+// ================================================================
+// Selector Hooks for Performance
+// ================================================================
+
+export const useAdminUser = () => useAdminStore((state) => state.user);
+export const useAdminAuth = () => useAdminStore((state) => ({
+  isAuthenticated: state.isAuthenticated,
+  isLoading: state.isLoading,
+}));
+export const useAdminSidebar = () => useAdminStore((state) => ({
+  sidebarOpen: state.sidebarOpen,
+  toggleSidebar: state.toggleSidebar,
+  setSidebarOpen: state.setSidebarOpen,
+}));

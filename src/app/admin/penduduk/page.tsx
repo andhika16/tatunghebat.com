@@ -1,12 +1,10 @@
-import { prisma } from '@/src/generated/prisma'
+import { PendudukService } from '@/src/modules/penduduk/penduduk.service'
 import PendudukTable from './PendudukTable'
 
 export default async function AdminPendudukPage() {
-    const data = await prisma.penduduk.findMany({
-        orderBy: { nama: 'asc' },
-    })
+    const data = await PendudukService.getAll()
 
-    const mapped = data.map((p) => ({
+    const mapped = data.map((p: any) => ({
         id: p.id,
         nik: p.nik,
         nama: p.nama,

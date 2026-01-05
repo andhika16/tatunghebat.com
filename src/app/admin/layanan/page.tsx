@@ -1,4 +1,4 @@
-import { prisma } from '@/src/generated/prisma'
+import { LayananService } from '@/src/modules/layanan/layanan.service'
 import LayananTable from './LayananTable'
 
 // Map enum to readable labels
@@ -12,19 +12,9 @@ const JENIS_LAYANAN_LABELS: Record<string, string> = {
 }
 
 export default async function AdminLayananPage() {
-    const data = await prisma.layanan.findMany({
-        orderBy: { tanggalPengajuan: 'desc' },
-        include: {
-            penduduk: {
-                select: {
-                    nama: true,
-                    nik: true,
-                },
-            },
-        },
-    })
+    const data = await LayananService.getAll()
 
-    const mapped = data.map((item) => ({
+    const mapped = data.map((item: any) => ({
         id: item.id,
         jenisLayanan: JENIS_LAYANAN_LABELS[item.jenisLayanan] ?? item.jenisLayanan,
         pemohon: item.penduduk.nama,

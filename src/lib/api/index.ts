@@ -15,6 +15,9 @@ import type {
     LayananInput,
     LayananStatusUpdate,
     LayananFilterParams,
+    Pengumuman,
+    PengumumanInput,
+    PengumumanUpdate,
 } from '@/src/types/api';
 
 // ================================================================
@@ -265,5 +268,46 @@ export const layananApi = {
      */
     delete: async (id: number): Promise<void> => {
         return apiClient.delete<void>(`/api/layanan/${id}`);
+    },
+};
+
+// ================================================================
+// Pengumuman API
+// ================================================================
+
+export const pengumumanApi = {
+    /**
+     * Get all pengumuman
+     */
+    getAll: async (): Promise<Pengumuman[]> => {
+        return apiClient.get<Pengumuman[]>('/api/pengumuman');
+    },
+
+    /**
+     * Get pengumuman by ID
+     */
+    getById: async (id: number): Promise<Pengumuman> => {
+        return apiClient.get<Pengumuman>(`/api/pengumuman/${id}`);
+    },
+
+    /**
+     * Create new pengumuman
+     */
+    create: async (data: PengumumanInput): Promise<Pengumuman> => {
+        return apiClient.post<Pengumuman>('/api/pengumuman', data);
+    },
+
+    /**
+     * Update pengumuman
+     */
+    update: async (id: number, data: PengumumanUpdate): Promise<Pengumuman> => {
+        return apiClient.put<Pengumuman>(`/api/pengumuman/${id}`, data);
+    },
+
+    /**
+     * Delete pengumuman
+     */
+    delete: async (id: number): Promise<void> => {
+        return apiClient.delete<void>(`/api/pengumuman/${id}`);
     },
 };

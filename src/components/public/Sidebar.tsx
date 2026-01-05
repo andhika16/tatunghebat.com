@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { prisma } from "@/src/generated/prisma"
-import { FileText, Calendar, MapPin, Phone, Search } from 'lucide-react'
+import { FileText, Calendar, MapPin, Phone, Search, Newspaper } from 'lucide-react'
 
 export default async function Sidebar() {
     const recentArticles = await prisma.artikel.findMany({
@@ -8,6 +8,12 @@ export default async function Sidebar() {
         take: 5,
         orderBy: { tanggalBuat: 'desc' },
         select: { id: true, judul: true, slug: true, tanggalBuat: true }
+    })
+
+    const recentPengumuman = await prisma.pengumuman.findMany({
+        take: 5,
+        orderBy: { tanggalBuat: 'desc' },
+        select: { id: true, judul: true, tanggalBuat: true }
     })
 
     return (
@@ -51,6 +57,29 @@ export default async function Sidebar() {
                         </Link>
                     </li>
                 </ul>
+            </div>
+
+            {/* Recent Announcements Widget */}
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <Newspaper className="w-5 h-5 text-indigo-600" />
+                    Pengumuman Terbaru
+                </h3>
+                <div className="space-y-4">
+                    {recentPengumuman.map((item) => (
+                        <Link key={item.id} href={`/pengumuman/${item.id}`} className="group block">
+                            <h4 className="text-sm font-medium text-gray-800 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                                {item.judul}
+                            </h4>
+                            <span className="text-xs text-gray-500 mt-1 block">
+                                {new Date(item.tanggalBuat).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                            </span>
+                        </Link>
+                    ))}
+                    {recentPengumuman.length === 0 && (
+                        <p className="text-sm text-gray-500">Belum ada pengumuman.</p>
+                    )}
+                </div>
             </div>
 
             {/* Recent Articles Widget */}

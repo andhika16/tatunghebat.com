@@ -226,6 +226,7 @@ export type AdminWhereInput = {
   tanggalUbah?: Prisma.DateTimeFilter<"Admin"> | Date | string
   artikel?: Prisma.ArtikelListRelationFilter
   layanans?: Prisma.LayananListRelationFilter
+  pengumuman?: Prisma.PengumumanListRelationFilter
 }
 
 export type AdminOrderByWithRelationInput = {
@@ -237,6 +238,7 @@ export type AdminOrderByWithRelationInput = {
   tanggalUbah?: Prisma.SortOrder
   artikel?: Prisma.ArtikelOrderByRelationAggregateInput
   layanans?: Prisma.LayananOrderByRelationAggregateInput
+  pengumuman?: Prisma.PengumumanOrderByRelationAggregateInput
 }
 
 export type AdminWhereUniqueInput = Prisma.AtLeast<{
@@ -251,6 +253,7 @@ export type AdminWhereUniqueInput = Prisma.AtLeast<{
   tanggalUbah?: Prisma.DateTimeFilter<"Admin"> | Date | string
   artikel?: Prisma.ArtikelListRelationFilter
   layanans?: Prisma.LayananListRelationFilter
+  pengumuman?: Prisma.PengumumanListRelationFilter
 }, "id">
 
 export type AdminOrderByWithAggregationInput = {
@@ -287,6 +290,7 @@ export type AdminCreateInput = {
   tanggalUbah?: Date | string
   artikel?: Prisma.ArtikelCreateNestedManyWithoutAdminInput
   layanans?: Prisma.LayananCreateNestedManyWithoutAdminInput
+  pengumuman?: Prisma.PengumumanCreateNestedManyWithoutAdminInput
 }
 
 export type AdminUncheckedCreateInput = {
@@ -298,6 +302,7 @@ export type AdminUncheckedCreateInput = {
   tanggalUbah?: Date | string
   artikel?: Prisma.ArtikelUncheckedCreateNestedManyWithoutAdminInput
   layanans?: Prisma.LayananUncheckedCreateNestedManyWithoutAdminInput
+  pengumuman?: Prisma.PengumumanUncheckedCreateNestedManyWithoutAdminInput
 }
 
 export type AdminUpdateInput = {
@@ -308,6 +313,7 @@ export type AdminUpdateInput = {
   tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   artikel?: Prisma.ArtikelUpdateManyWithoutAdminNestedInput
   layanans?: Prisma.LayananUpdateManyWithoutAdminNestedInput
+  pengumuman?: Prisma.PengumumanUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminUncheckedUpdateInput = {
@@ -319,6 +325,7 @@ export type AdminUncheckedUpdateInput = {
   tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   artikel?: Prisma.ArtikelUncheckedUpdateManyWithoutAdminNestedInput
   layanans?: Prisma.LayananUncheckedUpdateManyWithoutAdminNestedInput
+  pengumuman?: Prisma.PengumumanUncheckedUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminCreateManyInput = {
@@ -407,6 +414,22 @@ export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
 
+export type AdminCreateNestedOneWithoutPengumumanInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutPengumumanInput, Prisma.AdminUncheckedCreateWithoutPengumumanInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutPengumumanInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneWithoutPengumumanNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutPengumumanInput, Prisma.AdminUncheckedCreateWithoutPengumumanInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutPengumumanInput
+  upsert?: Prisma.AdminUpsertWithoutPengumumanInput
+  disconnect?: Prisma.AdminWhereInput | boolean
+  delete?: Prisma.AdminWhereInput | boolean
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutPengumumanInput, Prisma.AdminUpdateWithoutPengumumanInput>, Prisma.AdminUncheckedUpdateWithoutPengumumanInput>
+}
+
 export type AdminCreateNestedOneWithoutLayanansInput = {
   create?: Prisma.XOR<Prisma.AdminCreateWithoutLayanansInput, Prisma.AdminUncheckedCreateWithoutLayanansInput>
   connectOrCreate?: Prisma.AdminCreateOrConnectWithoutLayanansInput
@@ -430,6 +453,7 @@ export type AdminCreateWithoutArtikelInput = {
   tanggalBuat?: Date | string
   tanggalUbah?: Date | string
   layanans?: Prisma.LayananCreateNestedManyWithoutAdminInput
+  pengumuman?: Prisma.PengumumanCreateNestedManyWithoutAdminInput
 }
 
 export type AdminUncheckedCreateWithoutArtikelInput = {
@@ -440,6 +464,7 @@ export type AdminUncheckedCreateWithoutArtikelInput = {
   tanggalBuat?: Date | string
   tanggalUbah?: Date | string
   layanans?: Prisma.LayananUncheckedCreateNestedManyWithoutAdminInput
+  pengumuman?: Prisma.PengumumanUncheckedCreateNestedManyWithoutAdminInput
 }
 
 export type AdminCreateOrConnectWithoutArtikelInput = {
@@ -465,6 +490,7 @@ export type AdminUpdateWithoutArtikelInput = {
   tanggalBuat?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   layanans?: Prisma.LayananUpdateManyWithoutAdminNestedInput
+  pengumuman?: Prisma.PengumumanUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminUncheckedUpdateWithoutArtikelInput = {
@@ -475,6 +501,65 @@ export type AdminUncheckedUpdateWithoutArtikelInput = {
   tanggalBuat?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   layanans?: Prisma.LayananUncheckedUpdateManyWithoutAdminNestedInput
+  pengumuman?: Prisma.PengumumanUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutPengumumanInput = {
+  nama_user: string
+  password: string
+  role?: $Enums.Role
+  tanggalBuat?: Date | string
+  tanggalUbah?: Date | string
+  artikel?: Prisma.ArtikelCreateNestedManyWithoutAdminInput
+  layanans?: Prisma.LayananCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutPengumumanInput = {
+  id?: number
+  nama_user: string
+  password: string
+  role?: $Enums.Role
+  tanggalBuat?: Date | string
+  tanggalUbah?: Date | string
+  artikel?: Prisma.ArtikelUncheckedCreateNestedManyWithoutAdminInput
+  layanans?: Prisma.LayananUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutPengumumanInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutPengumumanInput, Prisma.AdminUncheckedCreateWithoutPengumumanInput>
+}
+
+export type AdminUpsertWithoutPengumumanInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutPengumumanInput, Prisma.AdminUncheckedUpdateWithoutPengumumanInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutPengumumanInput, Prisma.AdminUncheckedCreateWithoutPengumumanInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutPengumumanInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutPengumumanInput, Prisma.AdminUncheckedUpdateWithoutPengumumanInput>
+}
+
+export type AdminUpdateWithoutPengumumanInput = {
+  nama_user?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  tanggalBuat?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  artikel?: Prisma.ArtikelUpdateManyWithoutAdminNestedInput
+  layanans?: Prisma.LayananUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutPengumumanInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nama_user?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  tanggalBuat?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  artikel?: Prisma.ArtikelUncheckedUpdateManyWithoutAdminNestedInput
+  layanans?: Prisma.LayananUncheckedUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminCreateWithoutLayanansInput = {
@@ -484,6 +569,7 @@ export type AdminCreateWithoutLayanansInput = {
   tanggalBuat?: Date | string
   tanggalUbah?: Date | string
   artikel?: Prisma.ArtikelCreateNestedManyWithoutAdminInput
+  pengumuman?: Prisma.PengumumanCreateNestedManyWithoutAdminInput
 }
 
 export type AdminUncheckedCreateWithoutLayanansInput = {
@@ -494,6 +580,7 @@ export type AdminUncheckedCreateWithoutLayanansInput = {
   tanggalBuat?: Date | string
   tanggalUbah?: Date | string
   artikel?: Prisma.ArtikelUncheckedCreateNestedManyWithoutAdminInput
+  pengumuman?: Prisma.PengumumanUncheckedCreateNestedManyWithoutAdminInput
 }
 
 export type AdminCreateOrConnectWithoutLayanansInput = {
@@ -519,6 +606,7 @@ export type AdminUpdateWithoutLayanansInput = {
   tanggalBuat?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   artikel?: Prisma.ArtikelUpdateManyWithoutAdminNestedInput
+  pengumuman?: Prisma.PengumumanUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminUncheckedUpdateWithoutLayanansInput = {
@@ -529,6 +617,7 @@ export type AdminUncheckedUpdateWithoutLayanansInput = {
   tanggalBuat?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalUbah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   artikel?: Prisma.ArtikelUncheckedUpdateManyWithoutAdminNestedInput
+  pengumuman?: Prisma.PengumumanUncheckedUpdateManyWithoutAdminNestedInput
 }
 
 
@@ -539,11 +628,13 @@ export type AdminUncheckedUpdateWithoutLayanansInput = {
 export type AdminCountOutputType = {
   artikel: number
   layanans: number
+  pengumuman: number
 }
 
 export type AdminCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   artikel?: boolean | AdminCountOutputTypeCountArtikelArgs
   layanans?: boolean | AdminCountOutputTypeCountLayanansArgs
+  pengumuman?: boolean | AdminCountOutputTypeCountPengumumanArgs
 }
 
 /**
@@ -570,6 +661,13 @@ export type AdminCountOutputTypeCountLayanansArgs<ExtArgs extends runtime.Types.
   where?: Prisma.LayananWhereInput
 }
 
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountPengumumanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PengumumanWhereInput
+}
+
 
 export type AdminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -580,6 +678,7 @@ export type AdminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   tanggalUbah?: boolean
   artikel?: boolean | Prisma.Admin$artikelArgs<ExtArgs>
   layanans?: boolean | Prisma.Admin$layanansArgs<ExtArgs>
+  pengumuman?: boolean | Prisma.Admin$pengumumanArgs<ExtArgs>
   _count?: boolean | Prisma.AdminCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["admin"]>
 
@@ -614,6 +713,7 @@ export type AdminOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type AdminInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   artikel?: boolean | Prisma.Admin$artikelArgs<ExtArgs>
   layanans?: boolean | Prisma.Admin$layanansArgs<ExtArgs>
+  pengumuman?: boolean | Prisma.Admin$pengumumanArgs<ExtArgs>
   _count?: boolean | Prisma.AdminCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdminIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -624,6 +724,7 @@ export type $AdminPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     artikel: Prisma.$ArtikelPayload<ExtArgs>[]
     layanans: Prisma.$LayananPayload<ExtArgs>[]
+    pengumuman: Prisma.$PengumumanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1028,6 +1129,7 @@ export interface Prisma__AdminClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   artikel<T extends Prisma.Admin$artikelArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$artikelArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArtikelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   layanans<T extends Prisma.Admin$layanansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$layanansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LayananPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pengumuman<T extends Prisma.Admin$pengumumanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$pengumumanArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PengumumanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1496,6 +1598,30 @@ export type Admin$layanansArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.LayananScalarFieldEnum | Prisma.LayananScalarFieldEnum[]
+}
+
+/**
+ * Admin.pengumuman
+ */
+export type Admin$pengumumanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Pengumuman
+   */
+  select?: Prisma.PengumumanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Pengumuman
+   */
+  omit?: Prisma.PengumumanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PengumumanInclude<ExtArgs> | null
+  where?: Prisma.PengumumanWhereInput
+  orderBy?: Prisma.PengumumanOrderByWithRelationInput | Prisma.PengumumanOrderByWithRelationInput[]
+  cursor?: Prisma.PengumumanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PengumumanScalarFieldEnum | Prisma.PengumumanScalarFieldEnum[]
 }
 
 /**

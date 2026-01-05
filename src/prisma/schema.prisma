@@ -24,14 +24,31 @@ model Artikel {
 }
 
 model Admin {
-  id          Int       @id @default(autoincrement())
+  id          Int          @id @default(autoincrement())
   nama_user   String
   password    String
-  role        Role      @default(USER)
-  tanggalBuat DateTime  @default(now())
-  tanggalUbah DateTime  @updatedAt
+  role        Role         @default(USER)
+  tanggalBuat DateTime     @default(now())
+  tanggalUbah DateTime     @updatedAt
   artikel     Artikel[]
   layanans    Layanan[]
+  pengumuman  Pengumuman[]
+}
+
+model Pengumuman {
+  id          Int      @id @default(autoincrement())
+  judul       String   @db.VarChar(255)
+  isi         String
+  kategori    String?
+  tanggal     DateTime?
+  waktu       String?
+  lokasi      String?
+  penting     Boolean  @default(false)
+  penulis     String?
+  tanggalBuat DateTime @default(now())
+  tanggalUbah DateTime @updatedAt
+  adminId     Int?
+  admin       Admin?   @relation(fields: [adminId], references: [id])
 }
 
 model Penduduk {

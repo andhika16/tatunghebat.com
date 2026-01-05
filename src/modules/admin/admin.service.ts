@@ -1,25 +1,46 @@
 import { prisma } from "@/src/generated/prisma";
 import { AdminSchema, AdminSchemaType } from "./admin.schema";
-import bcrypt from "bcryptjs";
+import { AuthService } from "@/src/lib/auth";
 
+// ================================================================
+// Types
+// ================================================================
 
+export interface AdminLoginResult {
+  id: number;
+  nama_user: string;
+  role: string;
+  tanggalBuat: Date;
+  tanggalUbah: Date;
+}
 
+// ================================================================
+// Admin Service
+// ================================================================
 
 export const AdminService = {
+  /**
+   * Create a new admin with hashed password
+   */
   async create(data: Partial<AdminSchemaType>) {
     const validated = AdminSchema.parse(data);
 
-    // Store password as plain text
+    // Hash password before storing
+    const hashedPassword = await AuthService.hashPassword(validated.password);
+
     return prisma.admin.create({
       data: {
         nama_user: validated.nama_user,
-        password: validated.password,
+        password: hashedPassword,
         role: validated.role,
       },
     });
   },
 
-  async login(nama_user: string, password: string) {
+  /**
+   * Authenticate admin with username and password
+   */
+  async login(nama_user: string, password: string): Promise<AdminLoginResult> {
     const admin = await prisma.admin.findFirst({
       where: { nama_user },
       select: {
@@ -36,24 +57,26 @@ export const AdminService = {
       throw new Error("Nama user tidak ditemukan");
     }
 
-    // Compare plain text password
-    const isValid = password === admin.password;
+    // Use AuthService for password comparison (supports both hashed and legacy plain text)
+    const isValid = await AuthService.comparePassword(password, admin.password);
 
     if (!isValid) {
       throw new Error("Password salah");
     }
 
-    // Return admin with password as requested
-    return admin;
+    // Return admin without password
+    const { password: _, ...adminWithoutPassword } = admin;
+    return adminWithoutPassword;
   },
 
-
+  /**
+   * Get all admins
+   */
   async findAll() {
     return prisma.admin.findMany({
       select: {
         id: true,
         nama_user: true,
-        password: true, // Include password
         role: true,
         tanggalBuat: true,
         tanggalUbah: true,
@@ -61,13 +84,15 @@ export const AdminService = {
     });
   },
 
+  /**
+   * Get admin by ID
+   */
   async findById(id: number) {
     return prisma.admin.findUnique({
       where: { id },
       select: {
         id: true,
         nama_user: true,
-        password: true, // Include password
         role: true,
         tanggalBuat: true,
         tanggalUbah: true,
@@ -75,26 +100,38 @@ export const AdminService = {
     });
   },
 
-  // TODO:baru saja menggantu Partial<AdminInput> ke Partial<AdminSchemaType> jika error gunakan kembali Partial<AdminInput>
-
+  /**
+   * Update admin (with optional password hashing)
+   */
   async update(id: number, data: Partial<AdminSchemaType>) {
     const validated = AdminSchema.partial().parse(data);
 
-    const updateData: Partial<AdminSchemaType> = {
+    const updateData: any = {
       nama_user: validated.nama_user,
       role: validated.role,
     };
 
+    // Hash new password if provided
     if (validated.password) {
-      updateData.password = validated.password; // Store plain text
+      updateData.password = await AuthService.hashPassword(validated.password);
     }
 
     return prisma.admin.update({
       where: { id },
       data: updateData,
+      select: {
+        id: true,
+        nama_user: true,
+        role: true,
+        tanggalBuat: true,
+        tanggalUbah: true,
+      },
     });
   },
 
+  /**
+   * Delete admin
+   */
   async delete(id: number) {
     return prisma.admin.delete({ where: { id } });
   },

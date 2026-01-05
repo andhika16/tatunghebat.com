@@ -28,6 +28,11 @@ export type Artikel = Prisma.ArtikelModel
  */
 export type Admin = Prisma.AdminModel
 /**
+ * Model Pengumuman
+ * 
+ */
+export type Pengumuman = Prisma.PengumumanModel
+/**
  * Model Penduduk
  * 
  */

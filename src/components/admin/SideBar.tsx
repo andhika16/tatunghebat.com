@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { LogOut, LayoutDashboard, FileText, X, Users, BarChart3, Settings } from 'lucide-react'
+import { LogOut, LayoutDashboard, FileText, X, Users, BarChart3, Settings, Megaphone } from 'lucide-react'
 import { useAdminStore } from '@/src/stores/adminStore'
 
 
@@ -10,6 +10,7 @@ const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/admin' },
   { icon: Users, label: 'Penduduk', href: '/admin/penduduk' },
   { icon: FileText, label: 'Artikel', href: '/admin/artikel' },
+  { icon: Megaphone, label: 'Pengumuman', href: '/admin/pengumuman' },
   { icon: BarChart3, label: 'Layanan', href: '/admin/layanan' },
   { icon: Settings, label: 'Pengaturan', href: '/admin/settings' },
 ]

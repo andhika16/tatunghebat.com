@@ -1,23 +1,17 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useAuthStore } from '@/src/stores/authStore';
-import { useAdminStore } from '@/src/stores/adminStore';
-
 /**
- * AuthInitializer - Component to initialize auth state from localStorage
- * This component should be mounted once in the root layout
- * Initializes both public user auth and admin auth
+ * AuthInitializer - Component placeholder for auth initialization
+ * 
+ * With zustand persist middleware, auth state is automatically hydrated
+ * from localStorage. This component is no longer needed for manual
+ * initialization but kept for backwards compatibility.
+ * 
+ * The zustand stores (adminStore, pendudukStore) now handle their own
+ * persistence and rehydration automatically via the persist middleware.
  */
 export default function AuthInitializer() {
-    const initializeUserAuth = useAuthStore((state) => state.initializeAuth);
-    const initializeAdminAuth = useAdminStore((state) => state.initializeAuth);
-
-    useEffect(() => {
-        // Initialize both auth stores
-        initializeUserAuth();
-        initializeAdminAuth();
-    }, [initializeUserAuth, initializeAdminAuth]);
-
+    // Zustand persist handles hydration automatically
+    // No manual initialization needed
     return null;
 }

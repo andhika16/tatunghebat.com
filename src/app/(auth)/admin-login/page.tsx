@@ -8,7 +8,7 @@ import { ApiError } from '@/src/lib/api-client';
 import Link from 'next/link';
 import { User, Lock, Loader2, ArrowLeft, ShieldCheck, LayoutDashboard } from 'lucide-react';
 
-const AdminLoginPage = () => {
+export default function AdminLoginPage() {
     const router = useRouter();
     const { login, isLoading, isAuthenticated } = useAdminStore();
     const { success, error: showErrorToast } = useToastStore();
@@ -29,23 +29,18 @@ const AdminLoginPage = () => {
         setError('');
 
         // Validate inputs
-        if (!nama_user || !password) {
-            setError('Nama user dan password wajib diisi');
-            showErrorToast('Nama user dan password wajib diisi');
+        if (!nama_user.trim() || !password.trim()) {
+            const msg = 'Nama user dan password wajib diisi';
+            setError(msg);
+            showErrorToast(msg);
             return;
         }
 
         try {
-            // Use the login method from adminStore
-            await login({ nama_user, password });
-
-            // Show success message
+            await login({ nama_user: nama_user.trim(), password });
             success('Login admin berhasil!');
-
-            // Redirect to admin dashboard
             router.push('/admin');
         } catch (err) {
-            // Handle errors
             let errorMessage = 'Terjadi kesalahan saat login';
 
             if (err instanceof ApiError) {
@@ -56,7 +51,6 @@ const AdminLoginPage = () => {
 
             setError(errorMessage);
             showErrorToast(errorMessage);
-            console.error('Admin login error:', err);
         }
     };
 
@@ -143,7 +137,7 @@ const AdminLoginPage = () => {
                                         type="text"
                                         required
                                         disabled={isLoading}
-                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white"
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white disabled:opacity-50"
                                         placeholder="Masukkan username anda"
                                         value={nama_user}
                                         onChange={(e) => setNamaUser(e.target.value)}
@@ -164,7 +158,7 @@ const AdminLoginPage = () => {
                                         type="password"
                                         required
                                         disabled={isLoading}
-                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white"
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white disabled:opacity-50"
                                         placeholder="••••••••"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
@@ -202,6 +196,4 @@ const AdminLoginPage = () => {
             </div>
         </div>
     );
-};
-
-export default AdminLoginPage;
+}

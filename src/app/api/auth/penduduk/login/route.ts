@@ -1,47 +1,32 @@
 import { NextResponse } from "next/server";
 import { PendudukService } from "@/src/modules/penduduk/penduduk.service";
+import { AuthService } from "@/src/lib/auth";
 import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
-import bcrypt from "bcryptjs";
 
 export async function POST(req: Request) {
     try {
         const { nik, password } = await req.json();
 
+        // Validate required fields
         if (!nik || !password) {
             return NextResponse.json(
-                { success: false, error: "NIK dan password wajib diisi" },
+                {
+                    success: false,
+                    error: "NIK dan password wajib diisi",
+                    timestamp: new Date().toISOString(),
+                },
                 { status: 400 }
             );
         }
 
-        // Find penduduk by nik
-        const penduduk = await PendudukService.getByNik(nik);
+        // Authenticate penduduk by NIK
+        const penduduk = await PendudukService.loginByNik(nik, password);
 
-        if (!penduduk) {
-            return NextResponse.json(
-                { success: false, error: "NIK atau password salah" },
-                { status: 401 }
-            );
-        }
-
-        // Verify password
-        const isValidPassword = password === (penduduk.password || "");
-
-        if (!isValidPassword) {
-            return NextResponse.json(
-                { success: false, error: "NIK atau password salah" },
-                { status: 401 }
-            );
-        }
-
-        // Remove password from response
-        const { password: _, ...pendudukWithoutPassword } = penduduk;
-
-        // Generate simple token (in production, use JWT)
-        const token = Buffer.from(`${penduduk.id}:${Date.now()}`).toString('base64');
+        // Generate session token
+        const token = AuthService.generateToken(penduduk.id as number, 'penduduk');
 
         return createSuccessResponse({
-            user: pendudukWithoutPassword,
+            user: penduduk,
             token,
         }, "Login berhasil");
 

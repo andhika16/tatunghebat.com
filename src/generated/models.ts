@@ -10,6 +10,7 @@
  */
 export type * from './models/Artikel'
 export type * from './models/Admin'
+export type * from './models/Pengumuman'
 export type * from './models/Penduduk'
 export type * from './models/Layanan'
 export type * from './commonInputTypes'

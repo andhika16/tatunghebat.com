@@ -596,10 +596,6 @@ export type EnumStatusLayananFieldUpdateOperationsInput = {
   set?: $Enums.StatusLayanan
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type LayananCreateWithoutAdminInput = {
   jenisLayanan: $Enums.JenisLayanan
   keterangan?: string | null

@@ -51,6 +51,7 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 export const ModelName = {
   Artikel: 'Artikel',
   Admin: 'Admin',
+  Pengumuman: 'Pengumuman',
   Penduduk: 'Penduduk',
   Layanan: 'Layanan'
 } as const
@@ -97,6 +98,24 @@ export const AdminScalarFieldEnum = {
 } as const
 
 export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
+
+
+export const PengumumanScalarFieldEnum = {
+  id: 'id',
+  judul: 'judul',
+  isi: 'isi',
+  kategori: 'kategori',
+  tanggal: 'tanggal',
+  waktu: 'waktu',
+  lokasi: 'lokasi',
+  penting: 'penting',
+  penulis: 'penulis',
+  tanggalBuat: 'tanggalBuat',
+  tanggalUbah: 'tanggalUbah',
+  adminId: 'adminId'
+} as const
+
+export type PengumumanScalarFieldEnum = (typeof PengumumanScalarFieldEnum)[keyof typeof PengumumanScalarFieldEnum]
 
 
 export const PendudukScalarFieldEnum = {

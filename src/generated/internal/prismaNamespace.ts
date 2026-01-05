@@ -392,6 +392,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Artikel: 'Artikel',
   Admin: 'Admin',
+  Pengumuman: 'Pengumuman',
   Penduduk: 'Penduduk',
   Layanan: 'Layanan'
 } as const
@@ -409,7 +410,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "artikel" | "admin" | "penduduk" | "layanan"
+    modelProps: "artikel" | "admin" | "pengumuman" | "penduduk" | "layanan"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -558,6 +559,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AdminCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AdminCountAggregateOutputType> | number
+        }
+      }
+    }
+    Pengumuman: {
+      payload: Prisma.$PengumumanPayload<ExtArgs>
+      fields: Prisma.PengumumanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PengumumanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PengumumanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>
+        }
+        findFirst: {
+          args: Prisma.PengumumanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PengumumanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>
+        }
+        findMany: {
+          args: Prisma.PengumumanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>[]
+        }
+        create: {
+          args: Prisma.PengumumanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>
+        }
+        createMany: {
+          args: Prisma.PengumumanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PengumumanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>[]
+        }
+        delete: {
+          args: Prisma.PengumumanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>
+        }
+        update: {
+          args: Prisma.PengumumanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>
+        }
+        deleteMany: {
+          args: Prisma.PengumumanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PengumumanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PengumumanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>[]
+        }
+        upsert: {
+          args: Prisma.PengumumanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PengumumanPayload>
+        }
+        aggregate: {
+          args: Prisma.PengumumanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePengumuman>
+        }
+        groupBy: {
+          args: Prisma.PengumumanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PengumumanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PengumumanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PengumumanCountAggregateOutputType> | number
         }
       }
     }
@@ -774,6 +849,24 @@ export const AdminScalarFieldEnum = {
 } as const
 
 export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
+
+
+export const PengumumanScalarFieldEnum = {
+  id: 'id',
+  judul: 'judul',
+  isi: 'isi',
+  kategori: 'kategori',
+  tanggal: 'tanggal',
+  waktu: 'waktu',
+  lokasi: 'lokasi',
+  penting: 'penting',
+  penulis: 'penulis',
+  tanggalBuat: 'tanggalBuat',
+  tanggalUbah: 'tanggalUbah',
+  adminId: 'adminId'
+} as const
+
+export type PengumumanScalarFieldEnum = (typeof PengumumanScalarFieldEnum)[keyof typeof PengumumanScalarFieldEnum]
 
 
 export const PendudukScalarFieldEnum = {
@@ -1053,6 +1146,7 @@ export interface PrismaClientOptions {
 export type GlobalOmitConfig = {
   artikel?: Prisma.ArtikelOmit
   admin?: Prisma.AdminOmit
+  pengumuman?: Prisma.PengumumanOmit
   penduduk?: Prisma.PendudukOmit
   layanan?: Prisma.LayananOmit
 }

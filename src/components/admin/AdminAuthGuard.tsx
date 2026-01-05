@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAdminStore } from '@/src/stores/adminStore';
 
@@ -10,22 +10,23 @@ import { useAdminStore } from '@/src/stores/adminStore';
  */
 export default function AdminAuthGuard({ children }: { children: React.ReactNode }) {
     const router = useRouter();
-    const { isAuthenticated, isLoading, initializeAuth } = useAdminStore();
+    const { isAuthenticated } = useAdminStore();
+    const [isHydrated, setIsHydrated] = useState(false);
+
+    // Wait for zustand persist to hydrate
+    useEffect(() => {
+        setIsHydrated(true);
+    }, []);
 
     useEffect(() => {
-        // Initialize auth state from localStorage on mount
-        initializeAuth();
-    }, [initializeAuth]);
-
-    useEffect(() => {
-        // Only check authentication after loading is complete
-        if (!isLoading && !isAuthenticated) {
+        // Only check authentication after hydration is complete
+        if (isHydrated && !isAuthenticated) {
             router.replace('/admin-login');
         }
-    }, [isAuthenticated, isLoading, router]);
+    }, [isAuthenticated, isHydrated, router]);
 
-    // Show loading state while checking authentication
-    if (isLoading) {
+    // Show loading state while hydrating
+    if (!isHydrated) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
                 <div className="text-center">

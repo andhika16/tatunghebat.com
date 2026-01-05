@@ -1,19 +1,10 @@
-import { prisma } from "@/src/generated/prisma"
+import { ArtikelService } from "@/src/modules/artikel/artikel.service"
 import ArtikelTable from './ArtikelTable'
 
 export default async function AdminArtikelPage() {
-    const data = await prisma.artikel.findMany({
-        orderBy: { tanggalBuat: 'desc' },
-        include: {
-            admin: {
-                select: {
-                    nama_user: true,
-                },
-            },
-        },
-    })
+    const data = await ArtikelService.getAll()
 
-    const mapped = data.map((a) => ({
+    const mapped = data.map((a: any) => ({
         id: a.id,
         judul: a.judul,
         slug: a.slug,
