@@ -2,22 +2,25 @@ import { PengumumanService } from "@/src/modules/pengumuman/pengumuman.service";
 import { handleApiError, createSuccessResponse } from "@/src/utils/error-handler";
 
 export async function GET(
-    req: Request,
-    { params }: { params: { id: string } }
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
 ) {
-    try {
-        const id = parseInt(params.id);
-        const data = await PengumumanService.getById(id);
+  try {
+    const { id } = await params
+    const parsedId = Number(id)
 
-        if (!data) {
-            return handleApiError(new Error("Pengumuman tidak ditemukan"));
-        }
+    const data = await PengumumanService.getById(parsedId)
 
-        return createSuccessResponse(data);
-    } catch (error) {
-        return handleApiError(error);
+    if (!data) {
+      return handleApiError(new Error("Pengumuman tidak ditemukan"))
     }
+
+    return createSuccessResponse(data)
+  } catch (error) {
+    return handleApiError(error)
+  }
 }
+
 
 export async function PUT(
     req: Request,

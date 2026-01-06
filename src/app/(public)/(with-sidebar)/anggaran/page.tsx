@@ -31,8 +31,8 @@ export default function AnggaranPage() {
         <div className="space-y-10">
             <div className="border-b border-gray-100 pb-6">
                 <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-emerald-100 rounded-lg">
-                        <Wallet className="w-6 h-6 text-emerald-600" />
+                    <div className="p-2 bg-emerald-100 ">
+                        <Wallet className="w-4 h-4 text-emerald-600" />
                     </div>
                     <h1 className="text-3xl font-bold text-gray-900">Transparansi Anggaran (APBDes)</h1>
                 </div>
@@ -40,34 +40,34 @@ export default function AnggaranPage() {
             </div>
 
             {/* Summary Cards */}
-            <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+            <div className="grid md:grid-cols-2 gap-3">
+                <div className="bg-white p-3  border border-gray-100 shadow-sm">
                     <div className="flex items-center justify-between mb-4">
-                        <div className="p-3 bg-blue-50 rounded-2xl">
-                            <TrendingUp className="w-6 h-6 text-blue-600" />
+                        <div className="p-3 bg-blue-50 ">
+                            <TrendingUp className="w-4 h-4 text-blue-600" />
                         </div>
-                        <span className="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">PENDAPATAN</span>
+                        <span className="text-sm font-bold text-blue-600 bg-blue-50 px-3 py-1 ">PENDAPATAN</span>
                     </div>
                     <div className="text-3xl font-black text-gray-900 mb-1">{formatCurrency(budgetData.totalIncome)}</div>
-                    <p className="text-sm text-gray-500">Total rencana pendapatan desa</p>
+                    <p className="text-base text-gray-500">Total rencana pendapatan desa</p>
                 </div>
 
-                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+                <div className="bg-white p-3  border border-gray-100 shadow-sm">
                     <div className="flex items-center justify-between mb-4">
-                        <div className="p-3 bg-orange-50 rounded-2xl">
-                            <TrendingDown className="w-6 h-6 text-orange-600" />
+                        <div className="p-3 bg-orange-50 ">
+                            <TrendingDown className="w-4 h-4 text-orange-600" />
                         </div>
-                        <span className="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full">BELANJA</span>
+                        <span className="text-sm font-bold text-orange-600 bg-orange-50 px-3 py-1 ">BELANJA</span>
                     </div>
                     <div className="text-3xl font-black text-gray-900 mb-1">{formatCurrency(budgetData.totalExpense)}</div>
-                    <p className="text-sm text-gray-500">Total rencana pengeluaran desa</p>
+                    <p className="text-base text-gray-500">Total rencana pengeluaran desa</p>
                 </div>
             </div>
 
             {/* Income Breakdown */}
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-                <div className="flex items-center gap-3 mb-8">
-                    <PieChart className="w-6 h-6 text-indigo-600" />
+            <div className="bg-white p-4  border border-gray-100 shadow-sm">
+                <div className="flex items-center gap-3 mb-4">
+                    <PieChart className="w-4 h-4 text-indigo-600" />
                     <h2 className="text-xl font-bold text-gray-900">Rincian Pendapatan</h2>
                 </div>
 
@@ -75,10 +75,10 @@ export default function AnggaranPage() {
                     {budgetData.incomeBreakdown.map((item, i) => (
                         <div key={i} className="space-y-2">
                             <div className="flex justify-between items-end">
-                                <span className="text-sm font-semibold text-gray-700">{item.label}</span>
-                                <span className="text-sm font-bold text-gray-900">{formatCurrency(item.value)}</span>
+                                <span className="text-base font-semibold text-gray-700">{item.label}</span>
+                                <span className="text-base font-bold text-gray-900">{formatCurrency(item.value)}</span>
                             </div>
-                            <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                            <div className="h-3 bg-gray-100  overflow-hidden">
                                 <div
                                     className={`h-full ${item.color} transition-all duration-1000`}
                                     style={{ width: `${(item.value / budgetData.totalIncome) * 100}%` }}
@@ -90,22 +90,22 @@ export default function AnggaranPage() {
             </div>
 
             {/* Expense Breakdown */}
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-                <div className="flex items-center gap-3 mb-8">
-                    <TrendingDown className="w-6 h-6 text-orange-600" />
+            <div className="bg-white p-4  border border-gray-100 shadow-sm">
+                <div className="flex items-center gap-3 mb-4">
+                    <TrendingDown className="w-4 h-4 text-orange-600" />
                     <h2 className="text-xl font-bold text-gray-900">Rincian Belanja</h2>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid md:grid-cols-2 gap-4">
                     {budgetData.expenseBreakdown.map((item, i) => (
-                        <div key={i} className="flex gap-4 p-5 rounded-2xl bg-gray-50 border border-gray-100 group hover:bg-white hover:shadow-md transition-all duration-300">
-                            <div className={`w-12 h-12 rounded-xl ${item.color} flex items-center justify-center text-white shrink-0`}>
-                                <ArrowUpRight className="w-6 h-6" />
+                        <div key={i} className="flex gap-4 p-2.5  bg-gray-50 border border-gray-100 group hover:bg-white hover:shadow-md transition-all duration-300">
+                            <div className={`w-8 h-8  ${item.color} flex items-center justify-center text-white shrink-0`}>
+                                <ArrowUpRight className="w-4 h-4" />
                             </div>
                             <div>
-                                <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">{item.label}</div>
+                                <div className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">{item.label}</div>
                                 <div className="text-lg font-bold text-gray-900">{formatCurrency(item.value)}</div>
-                                <div className="text-xs text-gray-500 mt-1">
+                                <div className="text-sm text-gray-500 mt-1">
                                     {((item.value / budgetData.totalExpense) * 100).toFixed(1)}% dari total belanja
                                 </div>
                             </div>
@@ -115,8 +115,8 @@ export default function AnggaranPage() {
             </div>
 
             {/* Info Box */}
-            <div className="bg-indigo-600 p-8 rounded-3xl text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+            <div className="bg-indigo-600 p-4  text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-white/10  blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                 <div className="relative z-10">
                     <h3 className="text-xl font-bold mb-2">Transparansi Adalah Kunci</h3>
                     <p className="text-indigo-100 leading-relaxed">
@@ -128,3 +128,6 @@ export default function AnggaranPage() {
         </div>
     )
 }
+
+
+

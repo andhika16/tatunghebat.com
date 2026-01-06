@@ -19,7 +19,7 @@ export default function LoadingSpinner({
 }: LoadingSpinnerProps) {
     const content = (
         <div className="text-center">
-            <div className={`${sizeClasses[size]} border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-4`} />
+            <div className={`${sizeClasses[size]} border-indigo-200 border-t-indigo-600  animate-spin mx-auto mb-4`} />
             {message && <p className="text-gray-600">{message}</p>}
         </div>
     )
@@ -34,3 +34,4 @@ export default function LoadingSpinner({
 
     return content
 }
+

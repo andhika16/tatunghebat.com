@@ -79,13 +79,13 @@ export default function RiwayatLayanan() {
     if (!isAuthenticated) return null
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">Riwayat Pengajuan Saya</h2>
+        <div className="max-w-screen-xl mx-auto px-2 sm:px-3 lg:px-4 py-6 border-t border-slate-200">
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">Riwayat Pengajuan Saya</h2>
 
             {loading ? (
-                <div className="text-center py-8 text-slate-500">Memuat riwayat...</div>
+                <div className="text-center py-4 text-slate-500">Memuat riwayat...</div>
             ) : riwayat.length === 0 ? (
-                <div className="text-center py-8 rounded-2xl bg-slate-50 border border-slate-100">
+                <div className="text-center py-4  bg-slate-50 border border-slate-100">
                     <p className="text-slate-500">Belum ada riwayat pengajuan layanan.</p>
                 </div>
             ) : (
@@ -95,13 +95,13 @@ export default function RiwayatLayanan() {
                         const StatusIcon = status.icon
 
                         return (
-                            <div key={item.id} className="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow">
+                            <div key={item.id} className="bg-white  border border-slate-200 p-2.5 hover:shadow-md transition-shadow">
                                 <div className="flex justify-between items-start mb-3">
-                                    <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${status.bg} ${status.text}`}>
+                                    <div className={`inline-flex items-center gap-1.5 px-2.5 py-1  text-sm font-medium ${status.bg} ${status.text}`}>
                                         <StatusIcon className={`w-3.5 h-3.5 ${item.status === 'DIPROSES' ? 'animate-spin' : ''}`} />
                                         {status.label}
                                     </div>
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-sm text-slate-500">
                                         {formatDate(item.tanggalPengajuan)}
                                     </span>
                                 </div>
@@ -111,7 +111,7 @@ export default function RiwayatLayanan() {
                                 </h3>
 
                                 {item.keterangan && (
-                                    <p className="text-sm text-slate-600 mb-4 line-clamp-2">
+                                    <p className="text-base text-slate-600 mb-4 line-clamp-2">
                                         {item.keterangan}
                                     </p>
                                 )}
@@ -122,9 +122,9 @@ export default function RiwayatLayanan() {
                                             href={item.fileSurat}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center justify-center gap-2 w-full py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition-colors"
+                                            className="flex items-center justify-center gap-2 w-full py-2 bg-indigo-50 text-indigo-700  text-base font-medium hover:bg-indigo-100 transition-colors"
                                         >
-                                            <Download className="w-4 h-4" />
+                                            <Download className="w-3 h-3" />
                                             Unduh Dokumen
                                         </a>
                                     </div>
@@ -137,3 +137,6 @@ export default function RiwayatLayanan() {
         </div>
     )
 }
+
+
+

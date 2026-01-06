@@ -86,7 +86,7 @@ export default function ArtikelTable({ initialData }: { initialData: ArtikelRow[
             addLabel="Tulis Artikel"
             renderItem={(artikel) => (
                 <div className="flex items-center gap-4 p-4 hover:bg-slate-50/60 transition-colors">
-                    <div className="relative h-16 w-24 flex-shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-indigo-100 to-purple-100">
+                    <div className="relative h-16 w-24 flex-shrink-0 overflow-hidden  bg-gradient-to-br from-indigo-100 to-purple-100">
                         {artikel.gambar ? (
                             <Image
                                 src={artikel.gambar}
@@ -107,11 +107,11 @@ export default function ArtikelTable({ initialData }: { initialData: ArtikelRow[
                                 {artikel.judul}
                             </h3>
                             {artikel.diterbitkan ? (
-                                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
+                                <span className="inline-flex items-center  bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
                                     <Eye className="mr-1 h-3 w-3" /> Live
                                 </span>
                             ) : (
-                                <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 border border-slate-200">
+                                <span className="inline-flex items-center  bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 border border-slate-200">
                                     <EyeOff className="mr-1 h-3 w-3" /> Draft
                                 </span>
                             )}
@@ -130,7 +130,7 @@ export default function ArtikelTable({ initialData }: { initialData: ArtikelRow[
                             <Link
                                 href={`/artikel/${artikel.slug}`}
                                 target="_blank"
-                                className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-indigo-600"
+                                className=" border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-indigo-600"
                                 title="Lihat artikel"
                             >
                                 <ExternalLink className="h-4 w-4" />
@@ -138,7 +138,7 @@ export default function ArtikelTable({ initialData }: { initialData: ArtikelRow[
                         )}
                         <Link
                             href={`/admin/artikel/${artikel.id}/edit`}
-                            className="rounded-lg border border-indigo-200 bg-indigo-50 p-2 text-indigo-600 hover:bg-indigo-100"
+                            className=" border border-indigo-200 bg-indigo-50 p-2 text-indigo-600 hover:bg-indigo-100"
                             title="Edit artikel"
                         >
                             <Edit2 className="h-4 w-4" />
@@ -147,7 +147,7 @@ export default function ArtikelTable({ initialData }: { initialData: ArtikelRow[
                             type="button"
                             onClick={() => handleDelete(artikel.id)}
                             disabled={deletingId === artikel.id}
-                            className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
+                            className=" border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
                             title="Hapus artikel"
                         >
                             <Trash2 className="h-4 w-4" />
@@ -158,3 +158,4 @@ export default function ArtikelTable({ initialData }: { initialData: ArtikelRow[
         />
     )
 }
+

@@ -20,7 +20,7 @@ export default function ActivityItem({ title, user, time, status }: ActivityItem
     const badge = STATUS_BADGES[status]
 
     return (
-        <div className="p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors border border-gray-100 group cursor-pointer">
+        <div className="p-4 bg-gray-50  hover:bg-gray-100 transition-colors border border-gray-100 group cursor-pointer">
             <div className="flex items-start justify-between mb-2">
                 <div className="flex-1 min-w-0">
                     <div className="font-semibold text-gray-900 text-sm truncate mb-1 group-hover:text-indigo-600">
@@ -30,7 +30,7 @@ export default function ActivityItem({ title, user, time, status }: ActivityItem
                         oleh {user}
                     </div>
                 </div>
-                <span className={`px-2.5 py-1 ${badge.bg} ${badge.text} rounded-full text-xs font-semibold`}>
+                <span className={`px-2.5 py-1 ${badge.bg} ${badge.text}  text-xs font-semibold`}>
                     {badge.label}
                 </span>
             </div>
@@ -41,3 +41,4 @@ export default function ActivityItem({ title, user, time, status }: ActivityItem
         </div>
     )
 }
+

@@ -130,7 +130,7 @@ export default function LayananTable({ initialData }: { initialData: LayananRow[
             addLabel="Ajukan Layanan"
             renderItem={(item) => (
                 <div className="flex items-center gap-4 p-4 hover:bg-slate-50/60 transition-colors">
-                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600`}>
+                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center  bg-indigo-100 text-indigo-600`}>
                         <FileText className="h-6 w-6" />
                     </div>
 
@@ -166,7 +166,7 @@ export default function LayananTable({ initialData }: { initialData: LayananRow[
                             value={item.status}
                             onChange={(e) => handleStatusChange(item.id, e.target.value as StatusLayanan)}
                             disabled={updatingId === item.id}
-                            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold outline-none transition-colors cursor-pointer disabled:opacity-50 ${STATUS_BADGE_CONFIG[item.status].bg
+                            className={` border px-3 py-1.5 text-xs font-semibold outline-none transition-colors cursor-pointer disabled:opacity-50 ${STATUS_BADGE_CONFIG[item.status].bg
                                 } ${STATUS_BADGE_CONFIG[item.status].text} ${STATUS_BADGE_CONFIG[item.status].border}`}
                         >
                             <option value="MENUNGGU">Menunggu</option>
@@ -177,7 +177,7 @@ export default function LayananTable({ initialData }: { initialData: LayananRow[
 
                         <Link
                             href={`/admin/layanan/${item.id}`}
-                            className="inline-flex items-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:border-indigo-300 hover:text-indigo-600 transition-colors"
+                            className="inline-flex items-center  border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:border-indigo-300 hover:text-indigo-600 transition-colors"
                         >
                             Detail
                         </Link>
@@ -187,3 +187,4 @@ export default function LayananTable({ initialData }: { initialData: LayananRow[
         />
     )
 }
+

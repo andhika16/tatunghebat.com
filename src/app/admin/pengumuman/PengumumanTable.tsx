@@ -87,7 +87,7 @@ export default function PengumumanTable({ initialData }: { initialData: Pengumum
             addLabel="Buat Pengumuman"
             renderItem={(p) => (
                 <div className="flex items-center gap-4 p-4 hover:bg-slate-50/60 transition-colors">
-                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl ${p.penting ? 'bg-amber-100 text-amber-600' : 'bg-indigo-100 text-indigo-600'
+                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center  ${p.penting ? 'bg-amber-100 text-amber-600' : 'bg-indigo-100 text-indigo-600'
                         }`}>
                         {p.penting ? <AlertCircle className="h-6 w-6" /> : <Calendar className="h-6 w-6" />}
                     </div>
@@ -97,7 +97,7 @@ export default function PengumumanTable({ initialData }: { initialData: Pengumum
                             <h3 className="font-semibold text-slate-900 truncate">
                                 {p.judul}
                             </h3>
-                            <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium border ${p.penting
+                            <span className={`inline-flex items-center  px-2 py-0.5 text-xs font-medium border ${p.penting
                                     ? 'bg-amber-50 text-amber-700 border-amber-200'
                                     : 'bg-slate-100 text-slate-600 border-slate-200'
                                 }`}>
@@ -120,7 +120,7 @@ export default function PengumumanTable({ initialData }: { initialData: Pengumum
                     <div className="flex items-center gap-2">
                         <Link
                             href={`/admin/pengumuman/${p.id}/edit`}
-                            className="rounded-lg border border-indigo-200 bg-indigo-50 p-2 text-indigo-600 hover:bg-indigo-100"
+                            className=" border border-indigo-200 bg-indigo-50 p-2 text-indigo-600 hover:bg-indigo-100"
                             title="Edit pengumuman"
                         >
                             <Edit2 className="h-4 w-4" />
@@ -129,7 +129,7 @@ export default function PengumumanTable({ initialData }: { initialData: Pengumum
                             type="button"
                             onClick={() => handleDelete(p.id)}
                             disabled={deletingId === p.id}
-                            className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
+                            className=" border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
                             title="Hapus pengumuman"
                         >
                             <Trash2 className="h-4 w-4" />
@@ -140,3 +140,4 @@ export default function PengumumanTable({ initialData }: { initialData: Pengumum
         />
     )
 }
+

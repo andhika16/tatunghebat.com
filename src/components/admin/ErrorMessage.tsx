@@ -10,7 +10,7 @@ interface ErrorMessageProps {
 
 export default function ErrorMessage({ message, onRetry, className = '' }: ErrorMessageProps) {
     return (
-        <div className={`bg-red-50 border border-red-200 rounded-2xl p-6 text-center ${className}`}>
+        <div className={`bg-red-50 border border-red-200  p-6 text-center ${className}`}>
             <div className="flex items-center justify-center mb-3">
                 <AlertCircle className="w-8 h-8 text-red-500" />
             </div>
@@ -18,7 +18,7 @@ export default function ErrorMessage({ message, onRetry, className = '' }: Error
             {onRetry && (
                 <button
                     onClick={onRetry}
-                    className="px-6 py-2.5 bg-red-600 text-white rounded-xl text-sm font-medium hover:bg-red-700 transition-colors shadow-lg hover:shadow-xl"
+                    className="px-6 py-2.5 bg-red-600 text-white  text-sm font-medium hover:bg-red-700 transition-colors shadow-lg hover:shadow-xl"
                 >
                     Muat Ulang
                 </button>
@@ -26,3 +26,4 @@ export default function ErrorMessage({ message, onRetry, className = '' }: Error
         </div>
     )
 }
+

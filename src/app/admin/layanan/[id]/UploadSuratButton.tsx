@@ -41,7 +41,7 @@ export default function UploadSuratButton({ id, existingFile }: { id: number, ex
     }
 
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="mb-4 text-lg font-semibold text-slate-900">Dokumen Balasan</h2>
 
             {existingFile ? (
@@ -50,9 +50,9 @@ export default function UploadSuratButton({ id, existingFile }: { id: number, ex
                         href={existingFile}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:bg-slate-50 transition-colors"
+                        className="flex items-center gap-3  border border-slate-200 p-4 hover:bg-slate-50 transition-colors"
                     >
-                        <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
+                        <div className=" bg-emerald-50 p-2 text-emerald-600">
                             <FileText className="h-6 w-6" />
                         </div>
                         <div className="flex-1">
@@ -62,7 +62,7 @@ export default function UploadSuratButton({ id, existingFile }: { id: number, ex
                     </a>
                 </div>
             ) : (
-                <div className="mb-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500 text-center">
+                <div className="mb-4  bg-slate-50 p-4 text-sm text-slate-500 text-center">
                     Belum ada dokumen yang diunggah
                 </div>
             )}
@@ -78,7 +78,7 @@ export default function UploadSuratButton({ id, existingFile }: { id: number, ex
                 <button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploading}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                    className="flex w-full items-center justify-center gap-2  bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
                 >
                     {isUploading ? (
                         <>
@@ -99,3 +99,4 @@ export default function UploadSuratButton({ id, existingFile }: { id: number, ex
         </div>
     )
 }
+

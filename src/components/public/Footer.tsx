@@ -1,10 +1,10 @@
 export default function PublicFooter() {
   return (
-    <footer className="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-12 px-6">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+    <footer className="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-6 px-3">
+      <div className="max-w-screen-xl mx-auto grid md:grid-cols-4 gap-4">
         <div>
           <div className="flex items-center space-x-2 mb-4">
-            <div className="w-10 h-10 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center">
+            <div className="w-7 h-7 bg-gradient-to-r from-indigo-600 to-purple-600  flex items-center justify-center">
               <span className="text-xl font-bold">🏘️</span>
             </div>
             <span className="text-2xl font-bold">Desa Digital</span>
@@ -15,7 +15,7 @@ export default function PublicFooter() {
         </div>
         
         <div>
-          <h3 className="text-lg font-semibold mb-6">Layanan</h3>
+          <h3 className="text-lg font-semibold mb-3">Layanan</h3>
           <ul className="space-y-2 text-gray-400">
             <li><a href="/layanan" className="hover:text-white transition-colors">Surat Domisili</a></li>
             <li><a href="/layanan" className="hover:text-white transition-colors">Surat Tidak Mampu</a></li>
@@ -24,7 +24,7 @@ export default function PublicFooter() {
         </div>
         
         <div>
-          <h3 className="text-lg font-semibold mb-6">Kontak</h3>
+          <h3 className="text-lg font-semibold mb-3">Kontak</h3>
           <div className="space-y-2 text-gray-400">
             <p>📞 (021) 1234-5678</p>
             <p>✉️ desa.digital@gmail.com</p>
@@ -33,7 +33,7 @@ export default function PublicFooter() {
         </div>
         
         <div>
-          <h3 className="text-lg font-semibold mb-6">Jam Operasional</h3>
+          <h3 className="text-lg font-semibold mb-3">Jam Operasional</h3>
           <div className="text-gray-400 space-y-1">
             <p>Senin - Jumat: 08.00 - 16.00</p>
             <p>Sabtu: 08.00 - 12.00</p>
@@ -48,3 +48,6 @@ export default function PublicFooter() {
     </footer>
   )
 }
+
+
+

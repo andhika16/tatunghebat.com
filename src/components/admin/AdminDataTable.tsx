@@ -87,7 +87,7 @@ export default function AdminDataTable<T>({
                     {statsConfig.map((stat, i) => (
                         <div
                             key={i}
-                            className={`rounded-xl border p-4 ${stat.bgClass || 'bg-white'} ${stat.borderClass || 'border-slate-200'}`}
+                            className={` border p-4 ${stat.bgClass || 'bg-white'} ${stat.borderClass || 'border-slate-200'}`}
                         >
                             <div className={`text-2xl font-bold ${stat.colorClass || 'text-slate-900'}`}>
                                 {stat.getValue(items)}
@@ -101,9 +101,9 @@ export default function AdminDataTable<T>({
             )}
 
             {/* Data List Container */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden  border border-slate-200 bg-white shadow-sm">
                 {filteredData.length === 0 ? (
-                    <div className="px-6 py-10 text-center text-sm text-slate-500">
+                    <div className="px-6 py-5 text-center text-sm text-slate-500">
                         {emptyMessage}
                     </div>
                 ) : (
@@ -119,3 +119,5 @@ export default function AdminDataTable<T>({
         </div>
     )
 }
+
+

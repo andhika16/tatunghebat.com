@@ -63,7 +63,7 @@ export default function AdminLoginPage() {
 
                 <div className="relative z-20 flex flex-col justify-between w-full p-12 lg:p-16">
                     <div>
-                        <div className="flex items-center space-x-3 text-indigo-200 mb-8">
+                        <div className="flex items-center space-x-3 text-indigo-200 mb-4">
                             <ShieldCheck className="w-8 h-8" />
                             <span className="text-lg font-semibold tracking-wide uppercase">Secure Admin Portal</span>
                         </div>
@@ -85,16 +85,16 @@ export default function AdminLoginPage() {
                 </div>
 
                 {/* Decorative Circles */}
-                <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob" />
-                <div className="absolute -top-24 -right-24 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000" />
+                <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-500  mix-blend-multiply filter blur-3xl opacity-20 animate-blob" />
+                <div className="absolute -top-24 -right-24 w-96 h-96 bg-purple-500  mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000" />
             </div>
 
             {/* Right Side - Login Form */}
             <div className="flex-1 flex items-center justify-center p-6 lg:p-12 relative">
-                <div className="w-full max-w-md space-y-8">
+                <div className="w-full max-w-md space-y-4">
                     {/* Mobile Header */}
-                    <div className="lg:hidden text-center mb-8">
-                        <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl mb-4">
+                    <div className="lg:hidden text-center mb-4">
+                        <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-100 text-indigo-600  mb-4">
                             <LayoutDashboard className="w-6 h-6" />
                         </div>
                         <h2 className="text-2xl font-bold text-slate-900">Admin Portal</h2>
@@ -110,7 +110,7 @@ export default function AdminLoginPage() {
 
                     {/* Error Alert */}
                     {error && (
-                        <div className="p-4 rounded-lg bg-red-50 border border-red-100 flex items-start space-x-3 animate-in fade-in slide-in-from-top-2">
+                        <div className="p-4  bg-red-50 border border-red-100 flex items-start space-x-3 animate-in fade-in slide-in-from-top-2">
                             <div className="flex-shrink-0 text-red-500 mt-0.5">
                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -137,7 +137,7 @@ export default function AdminLoginPage() {
                                         type="text"
                                         required
                                         disabled={isLoading}
-                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white disabled:opacity-50"
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200  text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white disabled:opacity-50"
                                         placeholder="Masukkan username anda"
                                         value={nama_user}
                                         onChange={(e) => setNamaUser(e.target.value)}
@@ -158,7 +158,7 @@ export default function AdminLoginPage() {
                                         type="password"
                                         required
                                         disabled={isLoading}
-                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white disabled:opacity-50"
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200  text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50 focus:bg-white disabled:opacity-50"
                                         placeholder="••••••••"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
@@ -170,7 +170,7 @@ export default function AdminLoginPage() {
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full flex justify-center items-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-70 disabled:cursor-not-allowed transition-all transform active:scale-[0.98]"
+                            className="w-full flex justify-center items-center py-3.5 px-4 border border-transparent  shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-70 disabled:cursor-not-allowed transition-all transform active:scale-[0.98]"
                         >
                             {isLoading ? (
                                 <>
@@ -183,7 +183,7 @@ export default function AdminLoginPage() {
                         </button>
                     </form>
 
-                    <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+                    <div className="mt-4 pt-6 border-t border-slate-100 text-center">
                         <Link
                             href="/"
                             className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors group"
@@ -197,3 +197,5 @@ export default function AdminLoginPage() {
         </div>
     );
 }
+
+

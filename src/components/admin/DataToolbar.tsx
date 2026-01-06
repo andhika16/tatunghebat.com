@@ -59,7 +59,7 @@ export default function DataToolbar<T extends string>({
                                 key={option.value}
                                 type="button"
                                 onClick={() => onFilterChange(option.value)}
-                                className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-all ${isActive
+                                className={`inline-flex items-center  border px-3 py-1 text-xs font-medium transition-all ${isActive
                                         ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
                                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300'
                                     }`}
@@ -83,7 +83,7 @@ export default function DataToolbar<T extends string>({
                         placeholder={searchPlaceholder}
                         value={searchValue}
                         onChange={(e) => onSearchChange(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        className="w-full  border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                     />
                 </div>
 
@@ -92,7 +92,7 @@ export default function DataToolbar<T extends string>({
                 ) : addHref ? (
                     <Link
                         href={addHref}
-                        className="inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 hover:shadow-md"
+                        className="inline-flex items-center  bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 hover:shadow-md"
                     >
                         <Plus className="mr-1.5 h-4 w-4" />
                         {addLabel}
@@ -117,3 +117,4 @@ export const STATUS_FILTER_OPTIONS: FilterOption<'ALL' | 'MENUNGGU' | 'DIPROSES'
     { value: 'SELESAI', label: 'Selesai' },
     { value: 'DITOLAK', label: 'Ditolak' },
 ]
+

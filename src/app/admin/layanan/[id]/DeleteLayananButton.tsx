@@ -33,7 +33,7 @@ export default function DeleteLayananButton({ id }: { id: number }) {
         <button
             onClick={handleDelete}
             disabled={isDeleting}
-            className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+            className=" border border-red-200 p-2 text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
             title="Hapus Layanan"
         >
             {isDeleting ? (
@@ -44,3 +44,4 @@ export default function DeleteLayananButton({ id }: { id: number }) {
         </button>
     )
 }
+

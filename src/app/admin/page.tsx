@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { artikelApi, pendudukApi, layananApi } from '@/src/lib/api'
-import { Users, FileText, Clock, CheckCircle2, Activity, LucideIcon } from 'lucide-react'
+import { Users, FileText, Clock, CheckCircle2, Activity, LucideIcon, BarChart3 } from 'lucide-react'
 import StatCard from '@/src/components/admin/StatCard'
 import ActivityItem from '@/src/components/admin/ActivityItem'
 import LoadingSpinner from '@/src/components/admin/LoadingSpinner'
@@ -153,27 +153,27 @@ export default function AdminDashboard() {
         <ErrorMessage
           message={error}
           onRetry={fetchDashboardData}
-          className="mb-8"
+          className="mb-4"
         />
       )}
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-4">
         {stats.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
       {/* Charts & Activities */}
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid lg:grid-cols-3 gap-4">
         {/* Recent Activities */}
-        <div className="lg:col-span-1 bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+        <div className="lg:col-span-1 bg-white  p-6 shadow-lg border border-gray-100">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-xl font-bold text-gray-900 mb-1">Aktivitas Terbaru</h3>
               <p className="text-sm text-gray-500">{recentActivities.length} layanan</p>
             </div>
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+            <div className="w-2 h-2 bg-green-500  animate-pulse" />
           </div>
 
           <div className="space-y-4 max-h-96 overflow-y-auto">
@@ -182,7 +182,7 @@ export default function AdminDashboard() {
                 <ActivityItem key={activity.id} {...activity} />
               ))
             ) : (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-4 text-gray-500">
                 Tidak ada aktivitas terbaru
               </div>
             )}
@@ -190,14 +190,14 @@ export default function AdminDashboard() {
 
           <Link
             href="/admin/layanan"
-            className="w-full mt-6 py-3 bg-gray-100 hover:bg-gray-200 rounded-xl font-medium text-gray-700 text-center transition-colors block"
+            className="w-full mt-6 py-3 bg-gray-100 hover:bg-gray-200  font-medium text-gray-700 text-center transition-colors block"
           >
             Lihat Semua Layanan
           </Link>
         </div>
 
         {/* Chart Placeholder */}
-        <div className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+        <div className="lg:col-span-2 bg-white  p-6 shadow-lg border border-gray-100">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-xl font-bold text-gray-900 mb-1">Statistik Layanan</h3>
@@ -205,9 +205,9 @@ export default function AdminDashboard() {
             </div>
             <Activity className="w-8 h-8 text-indigo-500" />
           </div>
-          <div className="h-64 bg-gradient-to-br from-gray-50 to-indigo-50/30 rounded-xl flex items-center justify-center text-gray-500 border-2 border-dashed border-gray-200">
+          <div className="h-64 bg-gradient-to-br from-gray-50 to-indigo-50/30  flex items-center justify-center text-gray-500 border-2 border-dashed border-gray-200">
             <div className="text-center">
-              <div className="text-4xl mb-2">📊</div>
+              <BarChart3 className="w-12 h-12 mx-auto mb-3 text-indigo-300 opacity-50" />
               <div className="font-medium">Chart akan diintegrasikan</div>
               <div className="text-xs text-gray-400 mt-1">Grafik statistik layanan</div>
             </div>
@@ -217,3 +217,5 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
+

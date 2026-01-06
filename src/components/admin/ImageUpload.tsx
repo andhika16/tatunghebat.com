@@ -94,7 +94,7 @@ export default function ImageUpload({ value, onChange, folder = 'artikel', class
 
             {value ? (
                 // Preview with remove button
-                <div className="relative aspect-video overflow-hidden rounded-xl bg-slate-100 group">
+                <div className="relative aspect-video overflow-hidden  bg-slate-100 group">
                     <Image
                         src={value}
                         alt="Preview"
@@ -106,7 +106,7 @@ export default function ImageUpload({ value, onChange, folder = 'artikel', class
                             type="button"
                             onClick={() => inputRef.current?.click()}
                             disabled={isUploading}
-                            className="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+                            className=" bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors"
                         >
                             Ganti
                         </button>
@@ -114,7 +114,7 @@ export default function ImageUpload({ value, onChange, folder = 'artikel', class
                             type="button"
                             onClick={handleRemove}
                             disabled={isUploading}
-                            className="rounded-lg bg-red-500 p-2 text-white hover:bg-red-600 transition-colors"
+                            className=" bg-red-500 p-2 text-white hover:bg-red-600 transition-colors"
                         >
                             <X className="h-4 w-4" />
                         </button>
@@ -133,7 +133,7 @@ export default function ImageUpload({ value, onChange, folder = 'artikel', class
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
                     className={`
-                        relative aspect-video rounded-xl border-2 border-dashed transition-all cursor-pointer
+                        relative aspect-video  border-2 border-dashed transition-all cursor-pointer
                         ${isDragging
                             ? 'border-indigo-500 bg-indigo-50'
                             : 'border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50/50'
@@ -149,7 +149,7 @@ export default function ImageUpload({ value, onChange, folder = 'artikel', class
                             </>
                         ) : (
                             <>
-                                <div className="rounded-full bg-indigo-100 p-3">
+                                <div className=" bg-indigo-100 p-3">
                                     <Upload className="h-6 w-6 text-indigo-600" />
                                 </div>
                                 <p className="mt-3 text-sm font-medium text-slate-700">
@@ -179,9 +179,10 @@ export default function ImageUpload({ value, onChange, folder = 'artikel', class
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     placeholder="https://example.com/gambar.jpg"
-                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-100"
+                    className="w-full  border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-100"
                 />
             </div>
         </div>
     )
 }
+

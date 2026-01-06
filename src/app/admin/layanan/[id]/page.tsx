@@ -77,7 +77,7 @@ export default async function LayananDetailPage({ params }: { params: Promise<{ 
             <div className="flex items-center gap-4">
                 <Link
                     href="/admin/layanan"
-                    className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+                    className=" border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                 >
                     <ArrowLeft className="h-5 w-5" />
                 </Link>
@@ -94,9 +94,9 @@ export default async function LayananDetailPage({ params }: { params: Promise<{ 
                 {/* Main Content */}
                 <div className="space-y-6 lg:col-span-2">
                     {/* Status Card */}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900">Status Pengajuan</h2>
-                        <div className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${statusConfig.bg} ${statusConfig.text}`}>
+                        <div className={`inline-flex items-center gap-2  px-4 py-2 text-sm font-medium ${statusConfig.bg} ${statusConfig.text}`}>
                             <StatusIcon className={`h-4 w-4 ${layanan.status === 'DIPROSES' ? 'animate-spin' : ''}`} />
                             {statusConfig.label}
                         </div>
@@ -128,24 +128,24 @@ export default async function LayananDetailPage({ params }: { params: Promise<{ 
                     </div>
 
                     {/* Keterangan */}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900">Keterangan / Keperluan</h2>
-                        <div className="rounded-xl bg-slate-50 p-4 text-slate-700">
+                        <div className=" bg-slate-50 p-4 text-slate-700">
                             {layanan.keterangan || 'Tidak ada keterangan tambahan'}
                         </div>
                     </div>
 
                     {/* Lampiran */}
                     {layanan.fileLampiran && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900">Dokumen Lampiran</h2>
                             <a
                                 href={layanan.fileLampiran}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:bg-slate-50 transition-colors"
+                                className="flex items-center gap-3  border border-slate-200 p-4 hover:bg-slate-50 transition-colors"
                             >
-                                <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
+                                <div className=" bg-indigo-50 p-2 text-indigo-600">
                                     <FileText className="h-6 w-6" />
                                 </div>
                                 <div className="flex-1">
@@ -164,7 +164,7 @@ export default async function LayananDetailPage({ params }: { params: Promise<{ 
                 {/* Sidebar Info */}
                 <div className="space-y-6">
                     {/* Data Pemohon */}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                         <div className="mb-4 flex items-center gap-2">
                             <User className="h-5 w-5 text-slate-400" />
                             <h2 className="text-lg font-semibold text-slate-900">Data Pemohon</h2>
@@ -195,7 +195,7 @@ export default async function LayananDetailPage({ params }: { params: Promise<{ 
                         <div className="mt-6 pt-6 border-t border-slate-100">
                             <Link
                                 href={`/admin/penduduk/${layanan.penduduk.id}`}
-                                className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                                className="flex w-full items-center justify-center gap-2  border border-slate-200 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
                             >
                                 Lihat Profil Lengkap
                             </Link>
@@ -204,10 +204,10 @@ export default async function LayananDetailPage({ params }: { params: Promise<{ 
 
                     {/* Admin Info */}
                     {layanan.admin && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900">Diproses Oleh</h2>
                             <div className="flex items-center gap-3">
-                                <div className="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                                <div className="h-10 w-10  bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
                                     {layanan.admin.nama_user.charAt(0).toUpperCase()}
                                 </div>
                                 <div>
@@ -222,3 +222,4 @@ export default async function LayananDetailPage({ params }: { params: Promise<{ 
         </div>
     )
 }
+

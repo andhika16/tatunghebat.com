@@ -19,9 +19,9 @@ export default async function Sidebar() {
     return (
         <aside className="w-full lg:w-80 space-y-8 shrink-0">
             {/* Search Widget */}
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div className="bg-white p-3  shadow-sm border border-gray-100">
                 <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                    <Search className="w-5 h-5 text-indigo-600" />
+                    <Search className="w-3.5 h-3.5 text-indigo-600" />
                     Pencarian
                 </h3>
                 <form action="/artikel" method="GET">
@@ -30,29 +30,29 @@ export default async function Sidebar() {
                             type="text"
                             name="q"
                             placeholder="Cari artikel..."
-                            className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none text-sm"
+                            className="w-full pl-10 pr-4 py-2  border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none text-base"
                         />
-                        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="w-3 h-3 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     </div>
                 </form>
             </div>
 
             {/* Layanan Widget */}
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div className="bg-white p-3  shadow-sm border border-gray-100">
                 <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-indigo-600" />
+                    <FileText className="w-3.5 h-3.5 text-indigo-600" />
                     Layanan Mandiri
                 </h3>
                 <ul className="space-y-2">
                     <li>
-                        <Link href="/layanan" className="flex items-center gap-2 p-2 rounded-lg hover:bg-indigo-50 text-gray-600 hover:text-indigo-600 text-sm transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+                        <Link href="/layanan" className="flex items-center gap-2 p-2  hover:bg-indigo-50 text-gray-600 hover:text-indigo-600 text-base transition-colors">
+                            <span className="w-1.5 h-1.5  bg-indigo-400" />
                             Buat Surat Keterangan
                         </Link>
                     </li>
                     <li>
-                        <Link href="/cek-surat" className="flex items-center gap-2 p-2 rounded-lg hover:bg-indigo-50 text-gray-600 hover:text-indigo-600 text-sm transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+                        <Link href="/cek-surat" className="flex items-center gap-2 p-2  hover:bg-indigo-50 text-gray-600 hover:text-indigo-600 text-base transition-colors">
+                            <span className="w-1.5 h-1.5  bg-indigo-400" />
                             Cek Status Surat
                         </Link>
                     </li>
@@ -60,64 +60,64 @@ export default async function Sidebar() {
             </div>
 
             {/* Recent Announcements Widget */}
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div className="bg-white p-3  shadow-sm border border-gray-100">
                 <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                    <Newspaper className="w-5 h-5 text-indigo-600" />
+                    <Newspaper className="w-3.5 h-3.5 text-indigo-600" />
                     Pengumuman Terbaru
                 </h3>
                 <div className="space-y-4">
                     {recentPengumuman.map((item) => (
                         <Link key={item.id} href={`/pengumuman/${item.id}`} className="group block">
-                            <h4 className="text-sm font-medium text-gray-800 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                            <h4 className="text-base font-medium text-gray-800 group-hover:text-indigo-600 transition-colors line-clamp-2">
                                 {item.judul}
                             </h4>
-                            <span className="text-xs text-gray-500 mt-1 block">
+                            <span className="text-sm text-gray-500 mt-1 block">
                                 {new Date(item.tanggalBuat).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
                             </span>
                         </Link>
                     ))}
                     {recentPengumuman.length === 0 && (
-                        <p className="text-sm text-gray-500">Belum ada pengumuman.</p>
+                        <p className="text-base text-gray-500">Belum ada pengumuman.</p>
                     )}
                 </div>
             </div>
 
             {/* Recent Articles Widget */}
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div className="bg-white p-3  shadow-sm border border-gray-100">
                 <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                    <Calendar className="w-5 h-5 text-indigo-600" />
+                    <Calendar className="w-3.5 h-3.5 text-indigo-600" />
                     Artikel Terbaru
                 </h3>
                 <div className="space-y-4">
                     {recentArticles.map((article) => (
                         <Link key={article.id} href={`/artikel/${article.slug}`} className="group block">
-                            <h4 className="text-sm font-medium text-gray-800 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                            <h4 className="text-base font-medium text-gray-800 group-hover:text-indigo-600 transition-colors line-clamp-2">
                                 {article.judul}
                             </h4>
-                            <span className="text-xs text-gray-500 mt-1 block">
+                            <span className="text-sm text-gray-500 mt-1 block">
                                 {new Date(article.tanggalBuat).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
                             </span>
                         </Link>
                     ))}
                     {recentArticles.length === 0 && (
-                        <p className="text-sm text-gray-500">Belum ada artikel.</p>
+                        <p className="text-base text-gray-500">Belum ada artikel.</p>
                     )}
                 </div>
             </div>
 
             {/* Contact Widget */}
-            <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-6 rounded-xl shadow-md text-white">
+            <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-3  shadow-md text-white">
                 <h3 className="font-bold mb-4 flex items-center gap-2">
-                    <Phone className="w-5 h-5" />
+                    <Phone className="w-3.5 h-3.5" />
                     Kontak Penting
                 </h3>
-                <ul className="space-y-3 text-sm">
+                <ul className="space-y-3 text-base">
                     <li className="flex items-start gap-3">
-                        <MapPin className="w-5 h-5 shrink-0 opacity-80" />
+                        <MapPin className="w-3.5 h-3.5 shrink-0 opacity-80" />
                         <span>Jl. Raya Tatung No. 1, Balong, Ponorogo</span>
                     </li>
                     <li className="flex items-center gap-3">
-                        <Phone className="w-5 h-5 shrink-0 opacity-80" />
+                        <Phone className="w-3.5 h-3.5 shrink-0 opacity-80" />
                         <span>(0352) 1234567</span>
                     </li>
                 </ul>
@@ -125,3 +125,5 @@ export default async function Sidebar() {
         </aside>
     )
 }
+
+

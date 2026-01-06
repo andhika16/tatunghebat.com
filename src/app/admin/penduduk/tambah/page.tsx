@@ -91,7 +91,7 @@ export default function TambahPendudukPage() {
             <div className="flex items-center gap-4">
                 <Link
                     href="/admin/penduduk"
-                    className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+                    className=" border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                 >
                     <ArrowLeft className="h-5 w-5" />
                 </Link>
@@ -104,18 +104,18 @@ export default function TambahPendudukPage() {
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-6">
                 {error && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    <div className=" border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         {error}
                     </div>
                 )}
                 {details && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    <div className=" border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         {typeof details === 'string' ? details : JSON.stringify(details, null, 2)}
                     </div>
                 )}
 
                 {/* Data Identitas */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 className="mb-4 text-lg font-semibold text-slate-900">Data Identitas</h2>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div className="sm:col-span-2">
@@ -131,7 +131,7 @@ export default function TambahPendudukPage() {
                                 maxLength={16}
                                 pattern="[0-9]{16}"
                                 placeholder="16 digit NIK"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div className="sm:col-span-2">
@@ -145,7 +145,7 @@ export default function TambahPendudukPage() {
                                 onChange={handleChange}
                                 required
                                 placeholder="Nama sesuai KTP"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div>
@@ -159,7 +159,7 @@ export default function TambahPendudukPage() {
                                 onChange={handleChange}
                                 required
                                 placeholder="Kota kelahiran"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div>
@@ -172,7 +172,7 @@ export default function TambahPendudukPage() {
                                 value={form.tanggalLahir}
                                 onChange={handleChange}
                                 required
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div>
@@ -184,7 +184,7 @@ export default function TambahPendudukPage() {
                                 value={form.jenisKelamin}
                                 onChange={handleChange}
                                 required
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             >
                                 <option value="LAKI_LAKI">Laki-laki</option>
                                 <option value="PEREMPUAN">Perempuan</option>
@@ -196,7 +196,7 @@ export default function TambahPendudukPage() {
                                 name="agama"
                                 value={form.agama}
                                 onChange={handleChange}
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             >
                                 <option value="">Pilih agama</option>
                                 {AGAMA_OPTIONS.map((opt) => (
@@ -210,7 +210,7 @@ export default function TambahPendudukPage() {
                                 name="statusPerkawinan"
                                 value={form.statusPerkawinan}
                                 onChange={handleChange}
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             >
                                 <option value="">Pilih status</option>
                                 {STATUS_PERKAWINAN_OPTIONS.map((opt) => (
@@ -224,7 +224,7 @@ export default function TambahPendudukPage() {
                                 name="pendidikan"
                                 value={form.pendidikan}
                                 onChange={handleChange}
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             >
                                 <option value="">Pilih pendidikan</option>
                                 {PENDIDIKAN_OPTIONS.map((opt) => (
@@ -240,14 +240,14 @@ export default function TambahPendudukPage() {
                                 value={form.pekerjaan}
                                 onChange={handleChange}
                                 placeholder="Pekerjaan saat ini"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                     </div>
                 </div>
 
                 {/* Alamat */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 className="mb-4 text-lg font-semibold text-slate-900">Alamat</h2>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div className="sm:col-span-2">
@@ -261,7 +261,7 @@ export default function TambahPendudukPage() {
                                 required
                                 rows={2}
                                 placeholder="Jalan, Desa, Kecamatan"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div>
@@ -272,7 +272,7 @@ export default function TambahPendudukPage() {
                                 value={form.rt}
                                 onChange={handleChange}
                                 placeholder="001"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div>
@@ -283,14 +283,14 @@ export default function TambahPendudukPage() {
                                 value={form.rw}
                                 onChange={handleChange}
                                 placeholder="001"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                     </div>
                 </div>
 
                 {/* Kontak & Akun */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 className="mb-4 text-lg font-semibold text-slate-900">Kontak & Akun</h2>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div>
@@ -301,7 +301,7 @@ export default function TambahPendudukPage() {
                                 value={form.noHp}
                                 onChange={handleChange}
                                 placeholder="08xxxxxxxxxx"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div>
@@ -312,7 +312,7 @@ export default function TambahPendudukPage() {
                                 value={form.email}
                                 onChange={handleChange}
                                 placeholder="email@example.com"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                         </div>
                         <div className="sm:col-span-2">
@@ -323,7 +323,7 @@ export default function TambahPendudukPage() {
                                 value={form.password}
                                 onChange={handleChange}
                                 placeholder="Untuk login publik (opsional)"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
                             <p className="mt-1 text-xs text-slate-500">
                                 Biarkan kosong jika tidak memerlukan akun login
@@ -336,14 +336,14 @@ export default function TambahPendudukPage() {
                 <div className="flex items-center justify-end gap-3">
                     <Link
                         href="/admin/penduduk"
-                        className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        className=" border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
                     >
                         Batal
                     </Link>
                     <button
                         type="submit"
                         disabled={loading}
-                        className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                        className="inline-flex items-center gap-2  bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
                     >
                         {loading ? (
                             <>
@@ -362,3 +362,4 @@ export default function TambahPendudukPage() {
         </div>
     )
 }
+

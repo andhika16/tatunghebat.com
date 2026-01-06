@@ -30,7 +30,7 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
                 <div className="text-center">
-                    <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-indigo-600 border-t-transparent"></div>
+                    <div className="inline-block animate-spin  h-12 w-12 border-4 border-indigo-600 border-t-transparent"></div>
                     <p className="mt-4 text-slate-600 font-medium">Memuat...</p>
                 </div>
             </div>
@@ -45,3 +45,4 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
     // Render protected content
     return <>{children}</>;
 }
+

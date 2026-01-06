@@ -1,16 +1,17 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, use } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Save, AlertCircle, Loader2, Calendar, Clock, MapPin } from 'lucide-react'
 import RichTextEditor from '@/src/components/admin/RichTextEditor'
 
-export default function EditPengumumanPage({ params }: { params: { id: string } }) {
+export default function EditPengumumanPage({ params }: { params: Promise<{ id: string }> }) {
     const router = useRouter()
     const [isLoading, setIsLoading] = useState(false)
     const [isFetching, setIsFetching] = useState(true)
     const [error, setError] = useState('')
+    const {id} = use(params)    
 
     const [formData, setFormData] = useState({
         judul: '',
@@ -26,7 +27,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
     useEffect(() => {
         const fetchPengumuman = async () => {
             try {
-                const res = await fetch(`/api/pengumuman/${params.id}`)
+                const res = await fetch(`/api/pengumuman/${id}`)
                 if (!res.ok) throw new Error('Gagal mengambil data pengumuman')
                 const { data } = await res.json()
 
@@ -48,7 +49,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
         }
 
         fetchPengumuman()
-    }, [params.id])
+    }, [id])
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -56,7 +57,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
         setIsLoading(true)
 
         try {
-            const res = await fetch(`/api/pengumuman/${params.id}`, {
+            const res = await fetch(`/api/pengumuman/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData),
@@ -90,7 +91,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                 <div className="flex items-center gap-4">
                     <Link
                         href="/admin/pengumuman"
-                        className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50"
+                        className=" border border-slate-200 p-2 text-slate-500 hover:bg-slate-50"
                     >
                         <ArrowLeft className="h-5 w-5" />
                     </Link>
@@ -102,7 +103,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
             </div>
 
             {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <div className=" border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                     {error}
                 </div>
             )}
@@ -110,7 +111,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid gap-6 lg:grid-cols-3">
                     <div className="space-y-6 lg:col-span-2">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                             <label className="block text-sm font-semibold text-slate-700 mb-2">
                                 Judul Pengumuman
                             </label>
@@ -119,12 +120,12 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                                 value={formData.judul}
                                 onChange={(e) => setFormData((prev) => ({ ...prev, judul: e.target.value }))}
                                 placeholder="Contoh: Penyaluran BLT Tahap IV..."
-                                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-lg font-medium outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                className="w-full  border border-slate-200 px-4 py-3 text-lg font-medium outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                                 required
                             />
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                             <label className="block text-sm font-semibold text-slate-700 mb-2">
                                 Isi Pengumuman
                             </label>
@@ -137,7 +138,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                     </div>
 
                     <div className="space-y-6">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                             <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
                                 <AlertCircle className="h-4 w-4 text-indigo-600" />
                                 Pengaturan
@@ -150,7 +151,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                                     <select
                                         value={formData.kategori}
                                         onChange={(e) => setFormData((prev) => ({ ...prev, kategori: e.target.value }))}
-                                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                        className="w-full  border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
                                     >
                                         <option value="Umum">Umum</option>
                                         <option value="Bantuan Sosial">Bantuan Sosial</option>
@@ -161,13 +162,13 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                                     </select>
                                 </div>
 
-                                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="flex items-center gap-3 p-3  bg-slate-50 border border-slate-100">
                                     <input
                                         type="checkbox"
                                         id="penting"
                                         checked={formData.penting}
                                         onChange={(e) => setFormData((prev) => ({ ...prev, penting: e.target.checked }))}
-                                        className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                                        className="h-4 w-4  border-slate-300 text-indigo-600 focus:ring-indigo-500"
                                     />
                                     <label htmlFor="penting" className="text-sm font-medium text-slate-700 cursor-pointer">
                                         Tandai sebagai Penting
@@ -177,7 +178,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                                 <button
                                     type="submit"
                                     disabled={isLoading}
-                                    className="w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2"
+                                    className="w-full  bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2"
                                 >
                                     {isLoading ? (
                                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -189,7 +190,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                             <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
                                 <Calendar className="h-4 w-4 text-indigo-600" />
                                 Detail Pelaksanaan
@@ -205,7 +206,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                                             type="date"
                                             value={formData.tanggal}
                                             onChange={(e) => setFormData((prev) => ({ ...prev, tanggal: e.target.value }))}
-                                            className="w-full rounded-xl border border-slate-200 pl-10 pr-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            className="w-full  border border-slate-200 pl-10 pr-3 py-2 text-sm outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                 </div>
@@ -220,7 +221,7 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                                             value={formData.waktu}
                                             onChange={(e) => setFormData((prev) => ({ ...prev, waktu: e.target.value }))}
                                             placeholder="Contoh: 08:00 - Selesai"
-                                            className="w-full rounded-xl border border-slate-200 pl-10 pr-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            className="w-full  border border-slate-200 pl-10 pr-3 py-2 text-sm outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                 </div>
@@ -235,21 +236,21 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
                                             value={formData.lokasi}
                                             onChange={(e) => setFormData((prev) => ({ ...prev, lokasi: e.target.value }))}
                                             placeholder="Contoh: Balai Desa Tatung"
-                                            className="w-full rounded-xl border border-slate-200 pl-10 pr-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            className="w-full  border border-slate-200 pl-10 pr-3 py-2 text-sm outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div className=" border border-slate-200 bg-white p-6 shadow-sm">
                             <h3 className="font-semibold text-slate-900 mb-4">Penulis</h3>
                             <input
                                 type="text"
                                 value={formData.penulis}
                                 onChange={(e) => setFormData((prev) => ({ ...prev, penulis: e.target.value }))}
                                 placeholder="Nama penulis (opsional)"
-                                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                className="w-full  border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
                             />
                         </div>
                     </div>
@@ -258,3 +259,4 @@ export default function EditPengumumanPage({ params }: { params: { id: string } 
         </div>
     )
 }
+

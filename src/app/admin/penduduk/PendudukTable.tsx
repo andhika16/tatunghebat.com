@@ -92,7 +92,7 @@ export default function PendudukTable({ initialData }: { initialData: PendudukRo
             addLabel="Tambah Penduduk"
             renderItem={(p) => (
                 <div className="flex items-center gap-4 p-4 hover:bg-slate-50/60 transition-colors">
-                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl ${p.jenisKelamin === 'LAKI_LAKI' ? 'bg-blue-100 text-blue-600' : 'bg-pink-100 text-pink-600'
+                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center  ${p.jenisKelamin === 'LAKI_LAKI' ? 'bg-blue-100 text-blue-600' : 'bg-pink-100 text-pink-600'
                         }`}>
                         <User className="h-6 w-6" />
                     </div>
@@ -127,14 +127,14 @@ export default function PendudukTable({ initialData }: { initialData: PendudukRo
                     <div className="flex items-center gap-2">
                         <Link
                             href={`/admin/penduduk/${p.id}`}
-                            className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+                            className=" border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                             title="Detail"
                         >
                             <Eye className="h-4 w-4" />
                         </Link>
                         <Link
                             href={`/admin/penduduk/${p.id}/edit`}
-                            className="rounded-lg border border-indigo-200 bg-indigo-50 p-2 text-indigo-600 hover:bg-indigo-100"
+                            className=" border border-indigo-200 bg-indigo-50 p-2 text-indigo-600 hover:bg-indigo-100"
                             title="Edit"
                         >
                             <Edit2 className="h-4 w-4" />
@@ -143,7 +143,7 @@ export default function PendudukTable({ initialData }: { initialData: PendudukRo
                             type="button"
                             onClick={() => handleDelete(p.id)}
                             disabled={deletingId === p.id}
-                            className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
+                            className=" border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
                             title="Hapus"
                         >
                             <Trash2 className="h-4 w-4" />
@@ -154,3 +154,4 @@ export default function PendudukTable({ initialData }: { initialData: PendudukRo
         />
     )
 }
+

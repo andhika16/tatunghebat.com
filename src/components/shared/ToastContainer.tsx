@@ -38,7 +38,7 @@ function ToastItem({ toast }: ToastItemProps) {
 
     return (
         <div
-            className={`flex items-start space-x-3 p-4 rounded-xl border shadow-lg backdrop-blur-sm ${colors[toast.type]} animate-slideIn`}
+            className={`flex items-start space-x-3 p-4  border shadow-lg backdrop-blur-sm ${colors[toast.type]} animate-slideIn`}
             role="alert"
         >
             <div className={iconColors[toast.type]}>
@@ -79,3 +79,4 @@ export default function ToastContainer() {
         </div>
     );
 }
+

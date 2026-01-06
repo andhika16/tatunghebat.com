@@ -41,7 +41,7 @@ function ToolbarButton({ onClick, isActive, disabled, title, children }: Toolbar
             onClick={onClick}
             disabled={disabled}
             title={title}
-            className={`p-2 rounded-lg transition-colors ${isActive
+            className={`p-2  transition-colors ${isActive
                 ? 'bg-indigo-100 text-indigo-700'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 } disabled:opacity-40 disabled:cursor-not-allowed`}
@@ -83,14 +83,14 @@ export default function RichTextEditor({
 
     if (!editor) {
         return (
-            <div className="border border-slate-200 rounded-xl bg-slate-50 p-4 text-center text-sm text-slate-500">
+            <div className="border border-slate-200  bg-slate-50 p-4 text-center text-sm text-slate-500">
                 Memuat editor...
             </div>
         )
     }
 
     return (
-        <div className={`border border-slate-200 rounded-xl overflow-hidden bg-white ${className}`}>
+        <div className={`border border-slate-200  overflow-hidden bg-white ${className}`}>
             {/* Toolbar */}
             <div className="flex flex-wrap items-center gap-0.5 px-2 py-2 border-b border-slate-200 bg-slate-50">
                 {/* Undo/Redo */}
@@ -232,3 +232,4 @@ export default function RichTextEditor({
         </div>
     )
 }
+

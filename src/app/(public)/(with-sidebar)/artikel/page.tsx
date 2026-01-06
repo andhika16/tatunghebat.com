@@ -59,9 +59,9 @@ function ArtikelContent() {
 
     if (loading) {
         return (
-            <div className="flex items-center justify-center py-20">
+            <div className="flex items-center justify-center py-10">
                 <div className="text-center">
-                    <div className="inline-block animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-indigo-600"></div>
+                    <div className="inline-block animate-spin  h-16 w-16 border-t-4 border-b-4 border-indigo-600"></div>
                     <p className="mt-4 text-gray-600 text-lg">Memuat artikel...</p>
                 </div>
             </div>
@@ -70,14 +70,14 @@ function ArtikelContent() {
 
     if (error) {
         return (
-            <div className="flex items-center justify-center py-20">
-                <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md text-center border border-red-100">
+            <div className="flex items-center justify-center py-10">
+                <div className="bg-white  shadow-lg p-4 max-w-md text-center border border-red-100">
                     <div className="text-red-500 text-5xl mb-4">⚠️</div>
                     <h2 className="text-2xl font-bold text-gray-800 mb-2">Terjadi Kesalahan</h2>
-                    <p className="text-gray-600 mb-6">{error}</p>
+                    <p className="text-gray-600 mb-3">{error}</p>
                     <button
                         onClick={fetchArtikel}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold transition-all transform hover:scale-105"
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-3  font-semibold transition-all transform hover:scale-105"
                     >
                         Coba Lagi
                     </button>
@@ -92,14 +92,14 @@ function ArtikelContent() {
                 <h1 className="text-2xl font-bold text-gray-900">
                     {query ? `Hasil Pencarian: "${query}"` : 'Artikel Terkini'}
                 </h1>
-                <span className="text-sm text-gray-500">
+                <span className="text-base text-gray-500">
                     {filteredList.length} Artikel ditemukan
                 </span>
             </div>
 
             {filteredList.length === 0 ? (
-                <div className="text-center py-20 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                    <div className="text-6xl mb-4">📰</div>
+                <div className="text-center py-10 bg-white  border border-gray-100 shadow-sm">
+                    <div className="text-5xl mb-4">📰</div>
                     <h2 className="text-xl font-bold text-gray-800 mb-2">
                         {query ? 'Tidak ada artikel yang cocok' : 'Belum Ada Artikel'}
                     </h2>
@@ -108,11 +108,11 @@ function ArtikelContent() {
                     </p>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {filteredList.map((artikel) => (
                         <article
                             key={artikel.id}
-                            className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col h-full"
+                            className="bg-white  shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col h-full"
                         >
                             {/* Article Image */}
                             <div className="relative h-48 bg-gray-100 overflow-hidden shrink-0">
@@ -129,20 +129,20 @@ function ArtikelContent() {
                                         </svg>
                                     </div>
                                 )}
-                                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-indigo-600 shadow-sm">
+                                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1  text-sm font-medium text-indigo-600 shadow-sm">
                                     {formatDate(artikel.tanggalBuat)}
                                 </div>
                             </div>
 
                             {/* Article Content */}
-                            <div className="p-5 flex flex-col flex-1">
+                            <div className="p-2.5 flex flex-col flex-1">
                                 <h2 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2 hover:text-indigo-600 transition-colors">
                                     <Link href={`/artikel/${artikel.slug}`}>
                                         {artikel.judul}
                                     </Link>
                                 </h2>
 
-                                <div className="flex items-center gap-2 mb-3 text-xs text-gray-500">
+                                <div className="flex items-center gap-2 mb-3 text-sm text-gray-500">
                                     <span className="flex items-center gap-1">
                                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -151,16 +151,16 @@ function ArtikelContent() {
                                     </span>
                                 </div>
 
-                                <p className="text-sm text-gray-600 mb-4 line-clamp-3 flex-1">
+                                <p className="text-base text-gray-600 mb-4 line-clamp-3 flex-1">
                                     {truncateText(artikel.isi)}
                                 </p>
 
                                 <Link
                                     href={`/artikel/${artikel.slug}`}
-                                    className="inline-flex items-center gap-1 text-indigo-600 font-medium text-sm hover:text-indigo-700 transition-colors mt-auto"
+                                    className="inline-flex items-center gap-1 text-indigo-600 font-medium text-base hover:text-indigo-700 transition-colors mt-auto"
                                 >
                                     Baca Selengkapnya
-                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                     </svg>
                                 </Link>
@@ -175,8 +175,11 @@ function ArtikelContent() {
 
 export default function ArtikelPage() {
     return (
-        <Suspense fallback={<div className="py-20 text-center">Loading...</div>}>
+        <Suspense fallback={<div className="py-10 text-center">Loading...</div>}>
             <ArtikelContent />
         </Suspense>
     );
 }
+
+
+
