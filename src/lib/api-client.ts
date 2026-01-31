@@ -60,20 +60,27 @@ async function handleResponse<T>(response: Response): Promise<T> {
         return response.text() as any;
     }
 
-    const data: ApiResponse<T> = await response.json();
+    try {
+        const data: ApiResponse<T> = await response.json();
 
-    // Check if response is successful
-    if (isSuccessResponse(data)) {
-        return data.data;
+        // Check if response is successful
+        if (isSuccessResponse(data)) {
+            return data.data;
+        }
+
+        // Handle error response
+        if (isErrorResponse(data)) {
+            throw new ApiError(data.error, response.status, data.details);
+        }
+
+        // Fallback error
+        throw new ApiError('Unknown error occurred', response.status);
+    } catch (error: any) {
+        if (error instanceof ApiError) {
+            throw error;
+        }
+        throw new ApiError(`Failed to parse response: ${error.message}`, response.status);
     }
-
-    // Handle error response
-    if (isErrorResponse(data)) {
-        throw new ApiError(data.error, response.status, data.details);
-    }
-
-    // Fallback error
-    throw new ApiError('Unknown error occurred', response.status);
 }
 
 // ================================================================
@@ -101,8 +108,10 @@ class ApiClient {
                 'Authorization': `Bearer ${token}`,
             };
         } else {
-            const { Authorization, ...rest } = this.defaultHeaders as any;
-            this.defaultHeaders = rest;
+            // Safely remove Authorization header without destructuring errors
+            const headers = new Headers(this.defaultHeaders);
+            headers.delete('Authorization');
+            this.defaultHeaders = Object.fromEntries(headers.entries());
         }
     }
 

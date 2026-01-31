@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Menu, X, Home, Building2, Newspaper, FileText, ChevronDown, LogOut } from 'lucide-react'
+import { Menu, X, Home, Building2, Newspaper, FileText, ChevronDown, LogOut, ChartNoAxesColumnIncreasing, UserIcon } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import logo from '@/public/images/images.png'
 import { useAuthStore } from '@/src/stores/authStore'
@@ -59,7 +59,8 @@ export default function PublicHeader() {
       ]
     },
     { href: '/artikel', label: 'Artikel', icon: FileText },
-    { href: '/layanan', label: 'Layanan', icon: FileText },
+    { href: '/statistik', label: 'Infografis', icon: ChartNoAxesColumnIncreasing },
+    { href: '/layanan', label: 'Layanan', icon: UserIcon },
   ]
 
   const toggleDropdown = (label: string) => {
@@ -77,7 +78,7 @@ export default function PublicHeader() {
             </div>
             <div className="flex flex-col capitalize">
               <span className="text-xl font-bold text-gray-900">Desa tatung</span>
-              <span className="text-base font-bold text-gray-900 tracking-wide">kec.balong kab.ponorogo</span>
+              <span className="text-sm  text-gray-900 tracking-wide">kec.balong kab.ponorogo</span>
             </div>
           </Link>
 
@@ -133,7 +134,7 @@ export default function PublicHeader() {
             ) : user ? (
               <div className="hidden lg:flex items-center gap-3 pl-3 border-l border-gray-200">
                 <div className="flex flex-col items-end">
-                  <span className="text-base font-semibold text-gray-900">{user.nama}</span>
+                  <span className="text-base font-semibold text-gray-900">{user?.nama || 'User'}</span>
                   <span className="text-sm text-gray-500">Penduduk</span>
                 </div>
                 <button

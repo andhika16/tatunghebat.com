@@ -1,50 +1,84 @@
-import Link from 'next/link'
-import { ArrowRight, Clock, FileText, Users, Building2, Globe, Shield, Zap, CheckCircle2 } from 'lucide-react'
-import HeroSection from '@/src/components/public/HeroSection'
-import { prisma } from "@/src/generated/prisma"
+import { ArrowRight, Clock, FileText, Users, Building2, Globe, Shield, Zap, CheckCircle2} from 'lucide-react';
+import Link from 'next/link';
+import HeroSection from '@/src/components/public/HeroSection';
+import { prisma } from "@/src/generated/prisma";
+import Image from 'next/image';
 
 // Helper to strip HTML tags
 function stripHtml(html: string) {
     return html.replace(/<[^>]*>?/gm, '');
 }
 
+const StatCard = ({ label, value, icon: Icon }: { label: string, value: string, icon: React.ElementType }) => (
+    <div className="space-y-2">
+        <div className="inline-flex p-3 bg-white/10 mb-2">
+            <Icon className="w-4 h-4 text-indigo-300" />
+        </div>
+        <div className="text-3xl font-bold">{value}</div>
+        <div className="text-indigo-200 text-base font-medium">{label}</div>
+    </div>
+);
+
+const ServiceCard = ({ title, desc, icon: Icon, color }: { title: string, desc: string, icon: React.ElementType, color: string }) => (
+    <div className="group p-3 bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div className={`w-8 h-8 ${color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+            <Icon className="w-4 h-4" />
+        </div>
+        <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
+        <p className="text-base text-gray-600 leading-relaxed">{desc}</p>
+    </div>
+);
+
 export default async function HomePage() {
-    const articles = await prisma.artikel.findMany({
-        where: { diterbitkan: true },
-        take: 3,
-        orderBy: { tanggalBuat: 'desc' }
-    })
+    let articles = [];
+
+    try {
+        articles = await prisma.artikel.findMany({
+            where: { diterbitkan: true },
+            take: 3,
+            orderBy: { tanggalBuat: 'desc' }
+        });
+    } catch (error) {
+        console.error("Error fetching articles:", error);
+        articles = [];
+    }
 
     return (
         <div className="min-h-screen">
             <HeroSection />
 
             {/* Sambutan Kepala Desa Section */}
-            <section className="py-8 bg-gray-50">
-                <div className="max-w-screen-xl mx-auto px-2">
-                    <div className="flex flex-col md:flex-row items-center gap-6">
-                        <div className="w-full md:w-1/3">
+            <section className="py-4 bg-gray-50">
+                <div className="max-w-7xl mx-auto px-2">
+                    <div className="flex flex-col md:flex-row items-center gap-4">
+                        <div className="w-full md:w-72">
                             <div className="relative">
-                                <div className="absolute -inset-4 bg-indigo-600/10  transform rotate-3"></div>
-                                <img
+                                <div className="absolute -inset-4 bg-indigo-600/10 transform rotate-3"></div>
+
+                                {/* Image Section */}
+                                <Image
                                     src="/images/kepala-desa.png"
                                     alt="Kepala Desa"
-                                    className="relative  shadow-2xl w-full object-cover aspect-[3/4]"
+                                    width={300}  // Reduced width
+                                    height={450} // Reduced height
+                                    className="w-full h-full object-cover"
                                 />
-                                <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-2  shadow-lg border border-white/50">
+
+                                <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-2 shadow-lg border border-white/50">
                                     <h4 className="font-bold text-gray-900">Bpk. Supriyanto</h4>
                                     <p className="text-sm text-indigo-600 font-medium uppercase tracking-wider">Kepala Desa Tatung</p>
                                 </div>
                             </div>
                         </div>
-                        <div className="w-full md:w-2/3 space-y-6">
+
+                        <div className="w-full md:w-2/3 space-y-4">
                             <div>
                                 <span className="text-indigo-600 font-semibold text-sm uppercase tracking-widest">Sambutan</span>
-                                <h2 className="text-3xl font-bold text-gray-900 mt-2">Selamat Datang di Desa Tatung</h2>
-                                <div className="w-8 h-1 bg-indigo-600 mt-4 "></div>
+                                <h2 className="text-2xl font-bold text-gray-900 mt-2">Selamat Datang di Desa Tatung</h2>
+                                <div className="w-10 h-1 bg-indigo-600 mt-4"></div>
                             </div>
                             <p className="text-gray-600 leading-relaxed text-lg italic">
-                                "Kami berkomitmen untuk memberikan pelayanan terbaik bagi seluruh warga Desa Tatung melalui inovasi digital. Website ini hadir sebagai sarana informasi dan pelayanan publik yang transparan, akuntabel, dan mudah diakses oleh siapa saja, di mana saja."
+                                Kami berkomitmen untuk memberikan pelayanan terbaik bagi seluruh warga Desa Tatung melalui inovasi digital. Website ini hadir sebagai sarana informasi dan pelayanan publik yang transparan, akuntabel, dan mudah diakses oleh siapa saja, di mana saja.
                             </p>
                             <div className="pt-4">
                                 <Link
@@ -60,59 +94,34 @@ export default async function HomePage() {
                 </div>
             </section>
 
+
             {/* Layanan Unggulan Section */}
             <section className="py-8 bg-white">
                 <div className="max-w-screen-xl mx-auto px-2">
                     <div className="text-center mb-6">
                         <span className="text-indigo-600 font-semibold text-sm uppercase tracking-widest">Pelayanan Publik</span>
                         <h2 className="text-3xl font-bold text-gray-900 mt-2">Layanan Unggulan</h2>
-                        <div className="w-20 h-1 bg-indigo-600 mx-auto mt-4 "></div>
+                        <div className="w-20 h-1 bg-indigo-600 mx-auto mt-4"></div>
                     </div>
 
                     <div className="grid md:grid-cols-4 gap-3">
                         {[
-                            {
-                                icon: FileText,
-                                title: 'Surat Keterangan',
-                                desc: 'Pengurusan surat domisili, tidak mampu, & lainnya.',
-                                color: 'bg-blue-50 text-blue-600'
-                            },
-                            {
-                                icon: Users,
-                                title: 'Kependudukan',
-                                desc: 'Layanan administrasi kependudukan & catatan sipil.',
-                                color: 'bg-indigo-50 text-indigo-600'
-                            },
-                            {
-                                icon: Building2,
-                                title: 'Profil Desa',
-                                desc: 'Informasi lengkap sejarah & struktur organisasi desa.',
-                                color: 'bg-purple-50 text-purple-600'
-                            },
-                            {
-                                icon: Globe,
-                                title: 'Informasi Publik',
-                                desc: 'Akses berita, pengumuman, & transparansi desa.',
-                                color: 'bg-emerald-50 text-emerald-600'
-                            }
+                            { icon: FileText, title: 'Surat Keterangan', desc: 'Pengurusan surat domisili, tidak mampu, & lainnya.', color: 'bg-blue-50 text-blue-600' },
+                            { icon: Users, title: 'Kependudukan', desc: 'Layanan administrasi kependudukan & catatan sipil.', color: 'bg-indigo-50 text-indigo-600' },
+                            { icon: Building2, title: 'Profil Desa', desc: 'Informasi lengkap sejarah & struktur organisasi desa.', color: 'bg-purple-50 text-purple-600' },
+                            { icon: Globe, title: 'Informasi Publik', desc: 'Akses berita, pengumuman, & transparansi desa.', color: 'bg-emerald-50 text-emerald-600' }
                         ].map((item, i) => (
-                            <div key={i} className="group p-3 bg-white  border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                                <div className={`w-8 h-8 ${item.color}  flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                                    <item.icon className="w-4 h-4" />
-                                </div>
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-                                <p className="text-base text-gray-600 leading-relaxed">{item.desc}</p>
-                            </div>
+                            <ServiceCard key={i} title={item.title} desc={item.desc} icon={item.icon} color={item.color} />
                         ))}
                     </div>
                 </div>
             </section>
 
             {/* Statistik Section */}
-            <section className="py-8 bg-indigo-900 text-white relative overflow-hidden">
+            <section className="py-8 bg-indigo-800 text-white relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10">
-                    <div className="absolute top-0 left-0 w-64 h-64 bg-white  blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-                    <div className="absolute bottom-0 right-0 w-64 h-64 bg-indigo-400  blur-3xl translate-x-1/2 translate-y-1/2"></div>
+                    <div className="absolute top-0 left-0 w-64 h-64 bg-white blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+                    <div className="absolute bottom-0 right-0 w-64 h-64 bg-indigo-600 blur-3xl translate-x-1/2 translate-y-1/2"></div>
                 </div>
 
                 <div className="max-w-screen-xl mx-auto px-2 relative z-10">
@@ -123,17 +132,12 @@ export default async function HomePage() {
                             { label: 'Program Desa', value: '24', icon: Zap },
                             { label: 'Keamanan', value: '100%', icon: Shield }
                         ].map((stat, i) => (
-                            <div key={i} className="space-y-2">
-                                <div className="inline-flex p-3 bg-white/10  mb-2">
-                                    <stat.icon className="w-4 h-4 text-indigo-300" />
-                                </div>
-                                <div className="text-3xl font-bold">{stat.value}</div>
-                                <div className="text-indigo-200 text-base font-medium">{stat.label}</div>
-                            </div>
+                            <StatCard key={i} label={stat.label} value={stat.value} icon={stat.icon} />
                         ))}
                     </div>
                 </div>
             </section>
+
 
             {/* Potensi Desa Section */}
             <section className="py-8 bg-white">
@@ -141,28 +145,16 @@ export default async function HomePage() {
                     <div className="text-center mb-6">
                         <span className="text-indigo-600 font-semibold text-sm uppercase tracking-widest">Kekayaan Desa</span>
                         <h2 className="text-3xl font-bold text-gray-900 mt-2">Potensi Desa Tatung</h2>
-                        <div className="w-20 h-1 bg-indigo-600 mx-auto mt-4 "></div>
+                        <div className="w-20 h-1 bg-indigo-600 mx-auto mt-4"></div>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-4">
                         {[
-                            {
-                                title: 'Pertanian Unggul',
-                                desc: 'Lahan pertanian yang subur menghasilkan padi dan palawija berkualitas tinggi sebagai penopang ekonomi.',
-                                icon: '🌾'
-                            },
-                            {
-                                title: 'UMKM Kreatif',
-                                desc: 'Berbagai produk kerajinan dan kuliner khas hasil karya warga desa yang berdaya saing.',
-                                icon: '🎨'
-                            },
-                            {
-                                title: 'Wisata Budaya',
-                                desc: 'Pelestarian adat istiadat dan seni budaya yang menjadi identitas dan daya tarik wisatawan.',
-                                icon: '🎭'
-                            }
+                            { title: 'Pertanian Unggul', desc: 'Lahan pertanian yang subur menghasilkan padi dan palawija berkualitas tinggi sebagai penopang ekonomi.', icon: '🌾' },
+                            { title: 'UMKM Kreatif', desc: 'Berbagai produk kerajinan dan kuliner khas hasil karya warga desa yang berdaya saing.', icon: '🎨' },
+                            { title: 'Wisata Budaya', desc: 'Pelestarian adat istiadat dan seni budaya yang menjadi identitas dan daya tarik wisatawan.', icon: '🎭' }
                         ].map((potensi, i) => (
-                            <div key={i} className="group relative overflow-hidden  bg-gray-50 p-4 hover:bg-indigo-600 transition-colors duration-500">
+                            <div key={i} className="group relative overflow-hidden bg-gray-50 p-4 hover:bg-indigo-600 transition-colors duration-500">
                                 <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-500">{potensi.icon}</div>
                                 <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-white transition-colors">{potensi.title}</h3>
                                 <p className="text-gray-600 group-hover:text-indigo-100 transition-colors leading-relaxed">
@@ -174,6 +166,7 @@ export default async function HomePage() {
                 </div>
             </section>
 
+            {/* Berita & Informasi Section */}
             <section className="py-5 bg-gray-50">
                 <div className="max-w-screen-xl mx-auto px-2">
                     <div className="flex justify-between items-end mb-3">
@@ -190,33 +183,43 @@ export default async function HomePage() {
                         </Link>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-4">
+                    <div className="grid md:grid-cols-3 gap-6">
                         {articles.map((article) => (
-                            <article key={article.id} className="bg-white  shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100 flex flex-col">
+                            <article
+                                key={article.id}
+                                className="bg-white shadow-sm hover:shadow-lg transition-shadow overflow-hidden border border-gray-100 flex flex-col"
+                            >
                                 <Link
                                     href={`/artikel/${article.slug}`}
-                                    key={article.id}
-                                    className="bg-white  shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100 flex flex-col"
+                                    className="bg-white shadow-sm hover:shadow-lg transition-shadow overflow-hidden border border-gray-100 flex flex-col"
                                 >
-                                    <div className="h-32 bg-gradient-to-br from-blue-500 to-indigo-600 relative">
+                                    <div className="h-48 bg-gradient-to-br from-blue-500 to-indigo-600 relative">
                                         {article.gambar && (
-                                            <img src={article.gambar} alt={article.judul} className="w-full h-full object-cover absolute inset-0" />
+                                            <Image
+                                                src={article.gambar}
+                                                alt={article.judul}
+                                                width={600}
+                                                height={300}  // Increased height for a larger image
+                                                className="w-full h-full object-cover absolute inset-0"
+                                            />
                                         )}
                                     </div>
-                                    <div className="p-2 flex-1 flex flex-col">
+                                    <div className="p-4 flex-1 flex flex-col">
                                         <div className="flex items-center text-sm text-gray-500 mb-2">
                                             <Clock className="w-3 h-3 mr-1" />
                                             <span>{new Date(article.tanggalBuat).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                                         </div>
-                                        <h3 className="text-base font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-indigo-600 transition-colors">
+                                        <h3 className="text-md font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-indigo-600 transition-colors">
                                             {article.judul}
                                         </h3>
-                                        <p className="text-sm text-gray-600 mb-3 line-clamp-2 flex-1">
+                                        <p className="text-xs text-gray-600 mb-3 line-clamp-2 flex-1">
                                             {stripHtml(article.isi).substring(0, 100)}...
                                         </p>
 
-                                        Baca Selengkapnya
-                                        <ArrowRight className="w-3 h-3" />
+                                        <div className="flex text-xs items-center gap-2 text-indigo-600 font-medium">
+                                            <span>Baca Selengkapnya</span>
+                                            <ArrowRight className="w-3 h-3" />
+                                        </div>
                                     </div>
                                 </Link>
                             </article>
@@ -228,6 +231,7 @@ export default async function HomePage() {
                             </div>
                         )}
                     </div>
+
 
                     <div className="mt-6 text-center md:hidden">
                         <Link
@@ -259,7 +263,7 @@ export default async function HomePage() {
                                     { icon: '✉️', label: 'Email', value: 'info@tatung.desa.id' },
                                     { icon: '⏰', label: 'Jam Kerja', value: 'Senin - Jumat, 08:00 - 15:00 WIB' }
                                 ].map((item, i) => (
-                                    <div key={i} className="flex gap-4 p-2  bg-gray-50 border border-gray-100">
+                                    <div key={i} className="flex gap-4 p-2 bg-gray-50 border border-gray-100">
                                         <div className="text-2xl">{item.icon}</div>
                                         <div>
                                             <div className="text-sm font-bold text-gray-400 uppercase tracking-wider">{item.label}</div>
@@ -270,7 +274,7 @@ export default async function HomePage() {
                             </div>
                         </div>
 
-                        <div className="h-[400px] bg-gray-100  overflow-hidden relative shadow-inner border border-gray-200">
+                        <div className="h-[400px] bg-gray-100 overflow-hidden relative shadow-inner border border-gray-200">
                             {/* Placeholder for Map */}
                             <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400 p-4 text-center">
                                 <div className="text-5xl mb-4">🗺️</div>
@@ -287,10 +291,5 @@ export default async function HomePage() {
                 </div>
             </section>
         </div>
-    )
+    );
 }
-
-
-
-
-

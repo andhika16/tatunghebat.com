@@ -69,7 +69,8 @@ function AjukanForm() {
             // Using fetch directly because apiClient might not support FormData automatically depending on implementation
             // or we can try to use apiClient if it supports it. 
             // Let's assume standard fetch for FormData to be safe with boundaries.
-            const token = localStorage.getItem('desa_digital_penduduk_token');
+            const hasLocalStorage = typeof window !== 'undefined' && typeof localStorage !== 'undefined';
+            const token = hasLocalStorage ? localStorage.getItem('desa_digital_penduduk_token') : null;
 
             const response = await fetch('/api/layanan', {
                 method: 'POST',
@@ -79,10 +80,29 @@ function AjukanForm() {
                 body: formData,
             });
 
-            const data = await response.json();
-
+            // Check response status before parsing
             if (!response.ok) {
-                throw new Error(data.message || 'Gagal mengajukan layanan');
+                let errorMessage = 'Gagal mengajukan layanan';
+                try {
+                    const errorData = await response.json();
+                    errorMessage = errorData.message || errorData.error || errorMessage;
+                } catch {
+                    // If response is not JSON, get text
+                    try {
+                        const text = await response.text();
+                        errorMessage = text.substring(0, 100) || errorMessage;
+                    } catch {
+                        errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+                    }
+                }
+                throw new Error(errorMessage);
+            }
+
+            let data;
+            try {
+                data = await response.json();
+            } catch (jsonError: any) {
+                throw new Error(`Invalid response format: ${jsonError.message}`);
             }
 
             success('Pengajuan layanan berhasil dikirim!');

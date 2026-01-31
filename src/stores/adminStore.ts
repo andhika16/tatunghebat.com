@@ -93,6 +93,8 @@ export const useAdminStore = create<AdminState>()(
           if (response.token) {
             apiClient.setAuthToken(response.token);
           }
+        } catch (error: any) {
+          throw error;
         } finally {
           set({ isLoading: false });
         }
